@@ -3,374 +3,6 @@ window.MENU = {
  "generated": "2026-11-26",
  "categories": [
   {
-   "id": "salads",
-   "title": "Салаты",
-   "groups": [
-    {
-     "title": null,
-     "cards": [
-      {
-       "id": "seledka-pod-shuboy",
-       "name": "Селёдка под шубой",
-       "img": "seledka-pod-shuboy",
-       "price": {
-        "from": 1198,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": true,
-       "ny": true
-      },
-      {
-       "id": "lesnaya-polyana-s-marinovannymi-opyatami",
-       "name": "«Лесная поляна» с маринованными опятами",
-       "img": "lesnaya-polyana",
-       "price": {
-        "from": 1198,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": true,
-       "ny": false
-      },
-      {
-       "id": "olive-s-govyadinoy",
-       "name": "Оливье с говядиной",
-       "img": "olive-s-govyadinoy",
-       "price": {
-        "from": 1295,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": true,
-       "ny": true
-      },
-      {
-       "id": "olive-tsarskoe-s-lososem-i-krasnoy-ikroy",
-       "name": "Оливье «Царское» с лососем и красной икрой",
-       "img": "olive-s-lososem",
-       "price": {
-        "from": 1395,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": false,
-       "ny": false
-      },
-      {
-       "id": "muzhskoy-s-govyadinoy",
-       "name": "«Мужской» с говядиной",
-       "img": "muzhskoy-s-telyatinoy",
-       "price": {
-        "from": 1295,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": false,
-       "ny": false
-      },
-      {
-       "id": "olive-s-tsyplenkom-i-yablokom",
-       "name": "Оливье с цыплёнком и яблоком",
-       "img": "olive-s-tsyplenkom",
-       "price": {
-        "from": 1198,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": true,
-       "ny": false
-      },
-      {
-       "id": "funchoza",
-       "name": "Фунчоза",
-       "img": "funchoza",
-       "price": {
-        "from": 999,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": false,
-       "ny": false
-      },
-      {
-       "id": "vitaminnyy",
-       "name": "«Витаминный»",
-       "img": "vitaminnyy",
-       "price": {
-        "from": 899,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": false,
-       "ny": false
-      },
-      {
-       "id": "mimoza-s-gorbushey",
-       "name": "«Мимоза» с горбушей",
-       "img": "mimoza-s-gorbushey",
-       "price": {
-        "from": 1198,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": false,
-       "ny": false
-      },
-      {
-       "id": "tiffani-s-kurochkoy",
-       "name": "«Тиффани» с курочкой",
-       "img": "tiffani",
-       "price": {
-        "from": 1099,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": false,
-       "ny": false
-      },
-      {
-       "id": "granatovyy-braslet",
-       "name": "«Гранатовый браслет»",
-       "img": "granatovyy-braslet",
-       "price": {
-        "from": 1198,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": true,
-       "ny": true
-      },
-      {
-       "id": "ananasovyy-ray",
-       "name": "«Ананасовый рай»",
-       "img": "ananasovyy-ray",
-       "price": {
-        "from": 1099,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": false,
-       "ny": false
-      },
-      {
-       "id": "pechenochnyy-iz-govyazhey-pecheni",
-       "name": "«Печёночный» из говяжьей печени",
-       "img": "pechenochnyy",
-       "price": {
-        "from": 1099,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": false,
-       "ny": false
-      },
-      {
-       "id": "grecheskiy",
-       "name": "«Греческий»",
-       "img": "grecheskiy",
-       "price": {
-        "from": 995,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": false,
-       "ny": false
-      },
-      {
-       "id": "tsezar-s-tsyplenkom",
-       "name": "«Цезарь» с цыплёнком",
-       "img": "tsezar-s-tsyplenkom",
-       "price": {
-        "from": 1099,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": false,
-       "ny": false
-      },
-      {
-       "id": "tsezar-s-krevetkoy",
-       "name": "«Цезарь» с креветкой",
-       "img": "tsezar-s-krevetkami",
-       "price": {
-        "from": 1099,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": false,
-       "ny": false
-      },
-      {
-       "id": "nezhnost-s-kuritsey-i-chernoslivom",
-       "name": "«Нежность» с курицей и черносливом",
-       "img": "nezhnost-s-tsyplenkom-i-chernoslivom",
-       "price": {
-        "from": 1198,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": false,
-       "ny": false
-      },
-      {
-       "id": "kavkazskiy-s-govyadinoy",
-       "name": "«Кавказский» с говядиной",
-       "img": "kavkazskiy-s-govyadinoy",
-       "price": {
-        "from": 1299,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": false,
-       "ny": false
-      },
-      {
-       "id": "ministerskiy-s-tsyplenkom",
-       "name": "«Министерский» с цыплёнком",
-       "img": "ministerskiy-s-tsyplenkom",
-       "price": {
-        "from": 1099,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": false,
-       "ny": false
-      },
-      {
-       "id": "izumrudnyy-braslet",
-       "name": "«Изумрудный браслет»",
-       "img": "izumrudnyy-braslet",
-       "price": {
-        "from": 1099,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": true,
-       "ny": true
-      },
-      {
-       "id": "gnezdo-gluharya",
-       "name": "«Гнездо глухаря»",
-       "img": "gnezdo-gluharya",
-       "price": {
-        "from": 1198,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "шт",
-       "min": 1,
-       "step": 1,
-       "unitNote": "600–850 г",
-       "hit": false,
-       "ny": false
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "kanape",
    "title": "Канапе и брускетты",
    "groups": [
@@ -1382,6 +1014,487 @@ window.MENU = {
    ]
   },
   {
+   "id": "assorti",
+   "title": "Ассорти",
+   "groups": [
+    {
+     "title": null,
+     "cards": [
+      {
+       "id": "assorti-myasnoe",
+       "name": "Ассорти мясное",
+       "img": "myasnoe-assorti",
+       "price": {
+        "from": 2800,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "бокс",
+       "min": 1,
+       "step": 1,
+       "unitNote": "бокс",
+       "hit": false,
+       "ny": false
+      },
+      {
+       "id": "assorti-syrnoe",
+       "name": "Ассорти сырное",
+       "img": "assorti-syrnoe",
+       "price": {
+        "from": 2700,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "бокс",
+       "min": 1,
+       "step": 1,
+       "unitNote": "бокс",
+       "hit": false,
+       "ny": false
+      },
+      {
+       "id": "assorti-rybnoe",
+       "name": "Ассорти рыбное",
+       "img": "assorti-rybnoe",
+       "price": {
+        "from": 3900,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "бокс",
+       "min": 1,
+       "step": 1,
+       "unitNote": "бокс",
+       "hit": false,
+       "ny": false
+      },
+      {
+       "id": "assorti-ovoschnoe",
+       "name": "Ассорти овощное",
+       "img": "assorti-ovoschnoe",
+       "price": {
+        "from": 2400,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "бокс",
+       "min": 1,
+       "step": 1,
+       "unitNote": "бокс",
+       "hit": false,
+       "ny": false
+      },
+      {
+       "id": "assorti-iz-sezonnyh-fruktov",
+       "name": "Ассорти из сезонных фруктов",
+       "img": "fruktovoe-assorti",
+       "price": {
+        "from": 2500,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "бокс",
+       "min": 1,
+       "step": 1,
+       "unitNote": "бокс",
+       "hit": false,
+       "ny": false
+      },
+      {
+       "id": "assorti-k-vodochke",
+       "name": "Ассорти «К водочке»",
+       "img": "assorti-k-vodke",
+       "price": {
+        "from": 2850,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "бокс",
+       "min": 1,
+       "step": 1,
+       "unitNote": "бокс",
+       "hit": false,
+       "ny": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "salads",
+   "title": "Салаты",
+   "groups": [
+    {
+     "title": null,
+     "cards": [
+      {
+       "id": "seledka-pod-shuboy",
+       "name": "Селёдка под шубой",
+       "img": "seledka-pod-shuboy",
+       "price": {
+        "from": 1198,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": true,
+       "ny": true
+      },
+      {
+       "id": "lesnaya-polyana-s-marinovannymi-opyatami",
+       "name": "«Лесная поляна» с маринованными опятами",
+       "img": "lesnaya-polyana",
+       "price": {
+        "from": 1198,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": true,
+       "ny": false
+      },
+      {
+       "id": "olive-s-govyadinoy",
+       "name": "Оливье с говядиной",
+       "img": "olive-s-govyadinoy",
+       "price": {
+        "from": 1295,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": true,
+       "ny": true
+      },
+      {
+       "id": "olive-tsarskoe-s-lososem-i-krasnoy-ikroy",
+       "name": "Оливье «Царское» с лососем и красной икрой",
+       "img": "olive-s-lososem",
+       "price": {
+        "from": 1395,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": false,
+       "ny": false
+      },
+      {
+       "id": "muzhskoy-s-govyadinoy",
+       "name": "«Мужской» с говядиной",
+       "img": "muzhskoy-s-telyatinoy",
+       "price": {
+        "from": 1295,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": false,
+       "ny": false
+      },
+      {
+       "id": "olive-s-tsyplenkom-i-yablokom",
+       "name": "Оливье с цыплёнком и яблоком",
+       "img": "olive-s-tsyplenkom",
+       "price": {
+        "from": 1198,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": true,
+       "ny": false
+      },
+      {
+       "id": "funchoza",
+       "name": "Фунчоза",
+       "img": "funchoza",
+       "price": {
+        "from": 999,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": false,
+       "ny": false
+      },
+      {
+       "id": "vitaminnyy",
+       "name": "«Витаминный»",
+       "img": "vitaminnyy",
+       "price": {
+        "from": 899,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": false,
+       "ny": false
+      },
+      {
+       "id": "mimoza-s-gorbushey",
+       "name": "«Мимоза» с горбушей",
+       "img": "mimoza-s-gorbushey",
+       "price": {
+        "from": 1198,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": false,
+       "ny": false
+      },
+      {
+       "id": "tiffani-s-kurochkoy",
+       "name": "«Тиффани» с курочкой",
+       "img": "tiffani",
+       "price": {
+        "from": 1099,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": false,
+       "ny": false
+      },
+      {
+       "id": "granatovyy-braslet",
+       "name": "«Гранатовый браслет»",
+       "img": "granatovyy-braslet",
+       "price": {
+        "from": 1198,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": true,
+       "ny": true
+      },
+      {
+       "id": "ananasovyy-ray",
+       "name": "«Ананасовый рай»",
+       "img": "ananasovyy-ray",
+       "price": {
+        "from": 1099,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": false,
+       "ny": false
+      },
+      {
+       "id": "pechenochnyy-iz-govyazhey-pecheni",
+       "name": "«Печёночный» из говяжьей печени",
+       "img": "pechenochnyy",
+       "price": {
+        "from": 1099,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": false,
+       "ny": false
+      },
+      {
+       "id": "grecheskiy",
+       "name": "«Греческий»",
+       "img": "grecheskiy",
+       "price": {
+        "from": 995,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": false,
+       "ny": false
+      },
+      {
+       "id": "tsezar-s-tsyplenkom",
+       "name": "«Цезарь» с цыплёнком",
+       "img": "tsezar-s-tsyplenkom",
+       "price": {
+        "from": 1099,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": false,
+       "ny": false
+      },
+      {
+       "id": "tsezar-s-krevetkoy",
+       "name": "«Цезарь» с креветкой",
+       "img": "tsezar-s-krevetkami",
+       "price": {
+        "from": 1099,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": false,
+       "ny": false
+      },
+      {
+       "id": "nezhnost-s-kuritsey-i-chernoslivom",
+       "name": "«Нежность» с курицей и черносливом",
+       "img": "nezhnost-s-tsyplenkom-i-chernoslivom",
+       "price": {
+        "from": 1198,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": false,
+       "ny": false
+      },
+      {
+       "id": "kavkazskiy-s-govyadinoy",
+       "name": "«Кавказский» с говядиной",
+       "img": "kavkazskiy-s-govyadinoy",
+       "price": {
+        "from": 1299,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": false,
+       "ny": false
+      },
+      {
+       "id": "ministerskiy-s-tsyplenkom",
+       "name": "«Министерский» с цыплёнком",
+       "img": "ministerskiy-s-tsyplenkom",
+       "price": {
+        "from": 1099,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": false,
+       "ny": false
+      },
+      {
+       "id": "izumrudnyy-braslet",
+       "name": "«Изумрудный браслет»",
+       "img": "izumrudnyy-braslet",
+       "price": {
+        "from": 1099,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": true,
+       "ny": true
+      },
+      {
+       "id": "gnezdo-gluharya",
+       "name": "«Гнездо глухаря»",
+       "img": "gnezdo-gluharya",
+       "price": {
+        "from": 1198,
+        "to": null,
+        "per": null,
+        "perCount": null
+       },
+       "unit": "шт",
+       "min": 1,
+       "step": 1,
+       "unitNote": "600–850 г",
+       "hit": false,
+       "ny": false
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "hot",
    "title": "Горячее",
    "groups": [
@@ -1532,119 +1645,6 @@ window.MENU = {
        "hit": false,
        "ny": false,
        "placeholder": true
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "assorti",
-   "title": "Ассорти",
-   "groups": [
-    {
-     "title": null,
-     "cards": [
-      {
-       "id": "assorti-myasnoe",
-       "name": "Ассорти мясное",
-       "img": "myasnoe-assorti",
-       "price": {
-        "from": 2800,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "бокс",
-       "min": 1,
-       "step": 1,
-       "unitNote": "бокс",
-       "hit": false,
-       "ny": false
-      },
-      {
-       "id": "assorti-syrnoe",
-       "name": "Ассорти сырное",
-       "img": "assorti-syrnoe",
-       "price": {
-        "from": 2700,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "бокс",
-       "min": 1,
-       "step": 1,
-       "unitNote": "бокс",
-       "hit": false,
-       "ny": false
-      },
-      {
-       "id": "assorti-rybnoe",
-       "name": "Ассорти рыбное",
-       "img": "assorti-rybnoe",
-       "price": {
-        "from": 3900,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "бокс",
-       "min": 1,
-       "step": 1,
-       "unitNote": "бокс",
-       "hit": false,
-       "ny": false
-      },
-      {
-       "id": "assorti-ovoschnoe",
-       "name": "Ассорти овощное",
-       "img": "assorti-ovoschnoe",
-       "price": {
-        "from": 2400,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "бокс",
-       "min": 1,
-       "step": 1,
-       "unitNote": "бокс",
-       "hit": false,
-       "ny": false
-      },
-      {
-       "id": "assorti-iz-sezonnyh-fruktov",
-       "name": "Ассорти из сезонных фруктов",
-       "img": "fruktovoe-assorti",
-       "price": {
-        "from": 2500,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "бокс",
-       "min": 1,
-       "step": 1,
-       "unitNote": "бокс",
-       "hit": false,
-       "ny": false
-      },
-      {
-       "id": "assorti-k-vodochke",
-       "name": "Ассорти «К водочке»",
-       "img": "assorti-k-vodke",
-       "price": {
-        "from": 2850,
-        "to": null,
-        "per": null,
-        "perCount": null
-       },
-       "unit": "бокс",
-       "min": 1,
-       "step": 1,
-       "unitNote": "бокс",
-       "hit": false,
-       "ny": false
       }
      ]
     }

@@ -11,7 +11,7 @@ window.SETTINGS = {
   max: "",               // ссылка на MAX — пусто = кнопки нет
   siteUrl: "https://glkdop.github.io/worldoffood54", // адрес сайта после публикации (нужен для ссылки на заказ)
 
-  // Сезон оформления: "newyear" — ёлка, снег, гирлянда; "festive" — праздничное без снега; "none" — без декора
+  // Сезон оформления: "newyear" — лёгкий декор и плашка дедлайна; "festive" — праздничное без снега; "none" — без декора
   season: "newyear",
   newYearDeadline: "2026-12-27", // последний день приёма новогодних заказов
 
@@ -32,16 +32,21 @@ window.SETTINGS = {
   ],
 
   // Онлайн-заявка через Яндекс Формы (пошаговая инструкция — «Инструкция_запуск_сайта», часть 1).
-  // Вставьте между кавычками ссылку на форму, например: url: "https://forms.yandex.ru/u/67c9047ae010db669234f549/",
-  // Пока пусто — вместо формы клиент видит кнопки «Скопировать заказ и открыть ВК» и телефон.
-  // Строку fields не меняйте: это «Идентификаторы вопросов», которые нужно задать скрытым полям в форме.
+  // Строку fields не меняйте: это «Идентификаторы вопросов», которые заданы скрытым полям в форме.
   yandexForm: {
     url: "https://forms.yandex.ru/u/6abe6752493639754f196b9d/",
-    height: 900,
+    height: 820,
     fields: { order: "order", total: "total", id: "order_id", link: "order_link", date: "date", guests: "guests", zone: "zone" }
   },
 
-  metrikaId: null, // номер счётчика Яндекс Метрики, например 98765432
+  metrikaId: null, // номер счётчика Яндекс Метрики (заполнить на Этапе 2B)
+
+  // Документы 152-ФЗ и реквизиты оператора (заполнить на Этапе 2B — пока пусто, ссылки на сайте не рисуются)
+  legal: {
+    privacyUrl: "",
+    consentUrl: "",
+    operatorNote: ""
+  },
 
   // Калькулятор «Сколько заказать?»: граммы и число разных позиций на гостя
   calc: [
@@ -50,26 +55,25 @@ window.SETTINGS = {
     { id: "long", title: "3–4 часа", gFrom: 600, gTo: 800, pFrom: 12, pTo: 15 }
   ],
 
-  // Наборы на компанию: состав и цену Ирина подбирает под число гостей.
-  // menuCat — продублировать набор карточкой в этой категории меню (hot = «Горячее»)
+  // Наборы на компанию: на Этапе 2B можно добавить price (число, ₽), guestsHint и weight без перевёрстки
   sets: [
-    { id: "salatov", title: "Набор салатов", img: "nabor-salatov", text: "Несколько салатов в одном боксе — классика и хиты новогоднего стола." },
-    { id: "goryachego", title: "Набор горячего", img: "nabor-goryachego", menuCat: "hot", text: "Куриные рулеты в беконе, фаршированные шампиньоны, картофель и другое горячее в одном боксе — удобно подать на компанию." },
-    { id: "zakusok", title: "Набор закусок", img: "nabor-zakusok", text: "Канапе, брускетты, тарталетки и профитроли — ассорти для фуршета." },
-    { id: "tartaletok", title: "Набор сырных тарталеток", img: "nabor-tartaletok", text: "Ассорти сырных тарталеток шести видов (куриный паштет, икра, форель, креветка, яичный мусс, груша). Фиксированный бокс 36 шт есть в меню от 3 696 ₽ — или соберём объём под ваших гостей." }
+    { id: "salatov", title: "Набор салатов", img: "nabor-salatov", price: null, guestsHint: "", weight: "", text: "Четыре салата в одном боксе — классика и хиты праздничного стола." },
+    { id: "goryachego", title: "Набор горячего", img: "nabor-goryachego", menuCat: "hot", price: null, guestsHint: "", weight: "", text: "Куриные рулеты в беконе, фаршированные шампиньоны, картофель и люля в одном боксе." },
+    { id: "zakusok", title: "Набор закусок", img: "nabor-zakusok", price: null, guestsHint: "", weight: "", text: "Канапе, брускетты, тарталетки и профитроли — готовое фуршетное ассорти в крафт-боксах." },
+    { id: "tartaletok", title: "Набор сырных тарталеток", img: "nabor-tartaletok", price: null, guestsHint: "", weight: "", text: "Ассорти сырных тарталеток шести видов. Фиксированный бокс 36 шт есть в меню от 3 696 ₽ — или соберём объём под гостей." }
   ],
   setGuests: ["5–10", "10–20", "20–40", "больше 40"],
 
-  // Food box — отдельный блок под меню. id не меняйте (он из прайса). items — что входит в бокс.
-  // photos — до 4 фото из папки img/menu (имя файла без .webp); extras — клетки с рисунком, если фото не хватает
+  // Food box — отдельный блок под наборами. id не меняйте (он из прайса).
+  // На Этапе 2B при появлении цены в Прайс_для_сайта.xlsx или здесь — подставится автоматически.
   boxes: [
-    { id: "food-box-1-lyulya-shashlychki-dolki-luk", title: "Food box №1", tagline: "Люля и шашлычки",
+    { id: "food-box-1-lyulya-shashlychki-dolki-luk", title: "Food box №1", tagline: "Люля и шашлычки", price: null, weight: "", guestsHint: "",
       items: ["Люля-кебаб", "Шашлычки из свинины и курицы", "Картофельные дольки", "Маринованный лук", "Салат «Витаминный»", "Соусы"],
       photos: ["mini-lyulya-kebab", "mini-shashlychok-iz-svininy", "zapechennye-kartofelnye-dolki", "vitaminnyy"] },
-    { id: "food-box-2-kupaty-shashlyki-shampinony-s", title: "Food box №2", tagline: "Купаты и шашлыки",
+    { id: "food-box-2-kupaty-shashlyki-shampinony-s", title: "Food box №2", tagline: "Купаты и шашлыки", price: null, weight: "", guestsHint: "",
       items: ["Купаты", "Шашлыки из свинины и курицы", "Шампиньоны", "Салат «Витаминный»", "Соусы"],
       photos: ["shashlychok-iz-tsyplenka-s-tomatami", "mini-shashlychok-iz-svininy", "farshirovannye-shampinony", "vitaminnyy"] },
-    { id: "food-box-3-ovoschi-gril", title: "Food box №3", tagline: "Овощи гриль",
+    { id: "food-box-3-ovoschi-gril", title: "Food box №3", tagline: "Овощи гриль", price: null, weight: "", guestsHint: "",
       items: ["Шампиньоны", "Кабачок", "Кукуруза", "Картофель", "Болгарский перец", "Соусы"],
       photos: ["kukuruza-gril", "ovoschi-gril", "farshirovannye-shampinony", "zapechennye-kartofelnye-dolki"] }
   ]
