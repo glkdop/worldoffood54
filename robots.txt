@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /zakaz.html
-Disallow: /tools/
-Sitemap: https://worldoffood54.ru/sitemap.xml
+Sitemap: https://glkdop.github.io/worldoffood54/sitemap.xml

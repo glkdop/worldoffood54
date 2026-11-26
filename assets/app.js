@@ -221,6 +221,31 @@
     var input = $("#menuSearch"); if (input && input.value) { input.value = ""; $("#searchResults").hidden = true; $("#menuBody").hidden = false; }
     if (scroll) { var m = $(".menu-layout"), top = m.getBoundingClientRect().top; if (top < 0 || top > innerHeight * .6) window.scrollTo({ top: scrollY + top - 90, behavior: reduceMotion ? "auto" : "smooth" }); }
   }
+  function renderBoxSearchCard(b) {
+    var photo = b.photos && b.photos[0] ? imgSrc(b.photos[0]) : null;
+    var el = document.createElement("article");
+    el.className = "card";
+    var media = photo
+      ? '<a class="card-media" href="#boxes" aria-label="Перейти к ' + esc(b.title) + '"><img loading="lazy" decoding="async" width="600" height="600" alt="' + esc(b.title) + '" src="' + photo + '"><span class="badges"><span class="badge badge-set">Food box</span></span><span class="card-peek">К набору</span></a>'
+      : '<a class="card-media" href="#boxes" aria-label="Перейти к ' + esc(b.title) + '"><span class="placeholder">' + ICON("i-box") + "Food box</span></a>";
+    el.innerHTML = media + '<div class="card-body"><h4 class="card-name"><a class="card-link" href="#boxes">' + esc(b.title + (b.tagline ? " — " + b.tagline : "")) + '</a></h4>' +
+      '<p class="card-compo">' + esc((b.items || []).join(", ")) + '</p><div class="card-foot"><p class="card-price req">Цена обсуждается</p><div class="card-ctrl"></div></div></div>';
+    var ctrl = $(".card-ctrl", el), img = $(".card-media img", el);
+    function upd() {
+      var q = qtyOf(b.id);
+      var html = q ? '<div class="stepper"><button type="button" data-d="-1" aria-label="Меньше">' + ICON("i-minus") + '</button><span class="q" aria-live="polite">' + q + " " + plural(q, ["бокс", "бокса", "боксов"]) + '</span><button type="button" data-d="1" aria-label="Больше">' + ICON("i-plus") + "</button></div>"
+        : '<button class="plus-btn" type="button" aria-label="Добавить в заказ: ' + esc(b.title) + '">' + ICON("i-plus") + "</button>";
+      if (ctrl.dataset.state !== (q ? "s" : "p")) { ctrl.innerHTML = html; ctrl.dataset.state = q ? "s" : "p"; }
+      else if (q) $(".q", ctrl).textContent = q + " " + plural(q, ["бокс", "бокса", "боксов"]);
+    }
+    ctrl.addEventListener("click", function (e) {
+      var btn = e.target.closest("button"); if (!btn) return;
+      if (btn.classList.contains("plus-btn")) { setQty(b.id, 1); flyToCart(img || el, photo); showAdded({ imgSrc: photo, name: b.title }, b.title + (b.tagline ? " · " + b.tagline : "")); }
+      else setQty(b.id, Math.max(0, qtyOf(b.id) + (+btn.dataset.d)));
+    });
+    upd(); cardUpdaters.push(upd);
+    return el;
+  }
   function setupSearch() {
     var input = $("#menuSearch"), out = $("#searchResults"), body = $("#menuBody"), timer, label = input && input.closest(".search");
     if (!input) return;
@@ -231,16 +256,24 @@
       timer = setTimeout(function () {
         var q = norm(input.value.trim());
         if (q.length < 2) { out.hidden = true; out.innerHTML = ""; body.hidden = false; return; }
+        var words = q.split(/\s+/);
         var found = CARDS.filter(function (e) {
           var txt = e.card.name + " " + (e.card.variants ? e.card.variants.map(function (v) { return v.name; }).join(" ") : "") + " " + e.cat.title + " " + (e.group.title || "");
-          return q.split(/\s+/).every(function (w) { return norm(txt).indexOf(w) >= 0; });
+          return words.every(function (w) { return norm(txt).indexOf(w) >= 0; });
         });
         var foundSets = (S.sets || []).filter(function (s) {
-          return s.menuCat && q.split(/\s+/).every(function (w) { return norm(s.title + " " + s.text + " набор на компанию").indexOf(w) >= 0; });
+          return words.every(function (w) { return norm(s.title + " " + s.text + " набор на компанию").indexOf(w) >= 0; });
         });
-        out.innerHTML = '<p class="group-title">Найдено: ' + (found.length + foundSets.length) + "</p>";
-        if (!found.length && !foundSets.length) out.innerHTML += '<p class="search-empty">Ничего не нашли. Попробуйте другое слово или напишите Ирине — возможно, приготовим на заказ.</p>';
+        var foundBoxes = (S.boxes || []).filter(function (b) {
+          if (!ITEMS[b.id]) return false;
+          var txt = b.title + " " + (b.tagline || "") + " " + (b.items || []).join(" ") + " food box бокс горячее";
+          return words.every(function (w) { return norm(txt).indexOf(w) >= 0; });
+        });
+        var totalFound = found.length + foundSets.length + foundBoxes.length;
+        out.innerHTML = '<p class="group-title">Найдено: ' + totalFound + "</p>";
+        if (!totalFound) out.innerHTML += '<p class="search-empty">Ничего не нашли. Попробуйте другое слово или напишите Ирине — возможно, приготовим на заказ.</p>';
         var grid = document.createElement("div"); grid.className = "grid";
+        foundBoxes.forEach(function (b) { grid.appendChild(renderBoxSearchCard(b)); });
         foundSets.forEach(function (s) { grid.appendChild(renderSetCard(s)); });
         found.forEach(function (e) { grid.appendChild(renderCard(e.card)); });
         out.appendChild(grid); out.hidden = false; body.hidden = true;
@@ -437,11 +470,12 @@
   function take(list, n) { if (!list.length) return []; var out = [], k = quiz.offset % list.length; for (var i = 0; i < Math.min(n, list.length); i++) out.push(list[(k + i) % list.length]); return out; }
   function buildQuiz() {
     var g = quiz.guests, res = [];
-    var salads = pool(function (it) { return it.cat === "salads"; });
+    var salads = pool(function (it) { return it.cat === "salads" && it.price; });
     var pcs = mixGroups(pool(function (it) { return (it.cat === "kanape" || it.cat === "snacks") && it.unit === "шт" && it.min >= 4 && it.price; }));
     var boxes = mixGroups(pool(function (it) { return it.cat === "tart" && it.unit === "бокс" && it.price; }));
-    var hot = pool(function (it) { return it.cat === "hot"; });
-    var assorti = pool(function (it) { return it.cat === "assorti"; });
+    var hot = pool(function (it) { return it.cat === "hot" && it.price; });
+    if (!hot.length) hot = pool(function (it) { return it.groupTitle === "Горячие мини-закуски" && it.price; });
+    var assorti = pool(function (it) { return it.cat === "assorti" && it.price; });
     function add(it, q) { res.push({ it: it, q: q }); }
     if (quiz.fmt === "buffet") {
       var kinds = clamp(Math.round(g / 4) + 3, 4, 9);
@@ -499,7 +533,7 @@
       var b = document.createElement("button"); b.type = "button"; b.innerHTML = "<span><b>" + esc(f.t) + "</b><small>" + esc(f.s) + "</small></span>";
       b.addEventListener("click", function () { quiz.fmt = f.id; quizStep(4); }); fmtBox.appendChild(b);
     });
-    var setG = function (v) { quiz.guests = clamp(v, 2, 80); $("#qgOut").textContent = quiz.guests; $("#qgRange").value = quiz.guests; };
+    var setG = function (v) { quiz.guests = clamp(v, 2, 100); $("#qgOut").textContent = quiz.guests; $("#qgRange").value = quiz.guests; };
     $("#qgMinus").addEventListener("click", function () { setG(quiz.guests - 1); });
     $("#qgPlus").addEventListener("click", function () { setG(quiz.guests + 1); });
     $("#qgRange").addEventListener("input", function (e) { setG(+e.target.value); });
@@ -561,7 +595,11 @@
     });
     var html = '<div class="sum-row"><span>Предварительно</span><span class="sum-total">' + (t.sum ? "от " + fmt(t.sum) + " ₽" : "—") + "</span></div>";
     if (t.req) html += '<p class="sum-note">+ ' + t.req + " " + plural(t.req, ["позиция", "позиции", "позиций"]) + " по запросу — цену назовёт Ирина</p>";
-    if (S.minOrder && t.sum < S.minOrder && !t.req) html += '<p class="warn">Минимальный заказ — ' + fmt(S.minOrder) + " ₽. Добавьте ещё на " + fmt(S.minOrder - t.sum) + " ₽.</p>";
+    if (S.minOrder && t.sum < S.minOrder) {
+      html += t.req
+        ? '<p class="warn">Сумма по фиксированным позициям меньше ' + fmt(S.minOrder) + " ₽ — итоговую стоимость с учётом позиций по запросу уточнит Ирина.</p>"
+        : '<p class="warn">Минимальный заказ — ' + fmt(S.minOrder) + " ₽. Добавьте ещё на " + fmt(S.minOrder - t.sum) + " ₽.</p>";
+    }
     if (S.freeDeliveryFrom) {
       var pct = clamp(t.sum / S.freeDeliveryFrom * 100, 0, 100);
       html += t.sum >= S.freeDeliveryFrom ? '<p class="ok">' + ICON("i-truck") + " Доставка бесплатная</p>" :
