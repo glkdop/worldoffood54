@@ -61,6 +61,12 @@
   function lineSum(it, q) { var p = effectivePrice(it); return p ? p.from * q : null; }
   function variantLabel(v) { return String(v.variant || "").replace(/^Food box\s*/i, ""); }
   function splitCompo(label) { var i = label.indexOf(" — "); return i > 0 ? [label.slice(0, i), label.slice(i + 3)] : [label, ""]; }
+  function shortChipLabel(s) {
+    return String(s || "")
+      .replace(/\s+и\s+хрустящими\s+огурчиками$/i, "")
+      .replace(/\s+и\s+соусом\s+«Цезарь»$/i, "")
+      .trim();
+  }
   function roundQty(it, x) { return Math.max(it.min, Math.ceil(x / it.step) * it.step); }
 
   /* ================= Теги фильтрации (проверено по составу) ================= */
@@ -195,9 +201,10 @@
     var mx = (ex - sx) * 0.5, my = Math.min(ey - sy, 0) - 90;
     f.animate([
       { transform: "translate(0,0) scale(1)", opacity: 1 },
-      { transform: "translate(" + mx + "px," + my + "px) scale(.8)", opacity: 1, offset: .45 },
-      { transform: "translate(" + (ex - sx) + "px," + (ey - sy) + "px) scale(.25)", opacity: .6 }
-    ], { duration: 700, easing: "cubic-bezier(.5,0,.3,1)" }).onfinish = function () { f.remove(); bump(); };
+      { transform: "translate(" + mx + "px," + my + "px) scale(.7)", opacity: .9, offset: .45 },
+      { transform: "translate(" + (ex - sx) + "px," + (ey - sy) + "px) scale(.24)", opacity: 0, offset: .82 },
+      { transform: "translate(" + (ex - sx) + "px," + (ey - sy) + "px) scale(.15)", opacity: 0 }
+    ], { duration: 480, easing: "cubic-bezier(.5,0,.3,1)" }).onfinish = function () { f.remove(); bump(); };
   }
   var addedTimer;
   function hideAdded() {
@@ -212,7 +219,6 @@
     $("#addedName").textContent = label || it.name;
     var t = totals();
     $("#addedSum").textContent = "В заказе " + t.count + " " + plural(t.count, ["позиция", "позиции", "позиций"]) + (t.sum ? " · от " + fmt(t.sum) + " ₽" : "");
-    hideNY(true);
     document.body.classList.add("has-added");
     a.hidden = false; a.style.animation = "none"; void a.offsetWidth; a.style.animation = "";
     clearTimeout(addedTimer); addedTimer = setTimeout(hideAdded, 4200);
@@ -229,25 +235,25 @@
   var HERO_MODES = {
     all: {
       lead: "Готовим для корпоративных мероприятий в офисе и домашних праздников. Привозим в крафт-боксах, полностью готовых к подаче на стол.",
-      main: "img/sets/lg/nabor-zakusok.webp",
-      mainSet: "img/sets/nabor-zakusok.webp 600w, img/sets/lg/nabor-zakusok.webp 1200w",
-      mainAlt: "Ассорти фуршетных закусок World of Food",
-      sub: "img/sets/nabor-goryachego.webp",
-      subAlt: "Горячее в крафт-боксах World of Food"
+      main: "img/menu/lg/brusketta-s-krasnoy-ryboy.webp",
+      mainSet: "img/menu/brusketta-s-krasnoy-ryboy.webp 600w, img/menu/lg/brusketta-s-krasnoy-ryboy.webp 1200w",
+      mainAlt: "Мини-брускетты с красной рыбой World of Food",
+      sub: "img/menu/shashlychok-iz-krevetok-s-ananasom.webp",
+      subAlt: "Горячие шашлычки из тигровых креветок World of Food"
     },
     corp: {
       lead: "Фуршет в офис, деловую встречу или корпоратив: канапе, брускетты, тарталетки и мини-круассаны в крафт-боксах — удобно подать без приборов. Поможем рассчитать смету.",
-      main: "img/sets/lg/nabor-tartaletok.webp",
-      mainSet: "img/sets/nabor-tartaletok.webp 600w, img/sets/lg/nabor-tartaletok.webp 1200w",
-      mainAlt: "Набор сырных тарталеток для офиса и фуршета",
-      sub: "img/sets/nabor-zakusok.webp",
-      subAlt: "Фуршетное ассорти для корпоратива"
+      main: "img/menu/lg/mini-kruassan-s-rostbifom.webp",
+      mainSet: "img/menu/mini-kruassan-s-rostbifom.webp 600w, img/menu/lg/mini-kruassan-s-rostbifom.webp 1200w",
+      mainAlt: "Мини-круассаны с ростбифом для офиса и фуршета",
+      sub: "img/menu/kanape-s-syrom-bri-i-klubnikoy.webp",
+      subAlt: "Канапе с сыром Бри и клубникой"
     },
     home: {
-      lead: "Для семейного застолья и Нового года: классические и авторские салаты, закуски и горячие боксы, чтобы не стоять у плиты. Доставка или самовывоз в Ленинском районе.",
-      main: "img/sets/lg/nabor-salatov.webp",
-      mainSet: "img/sets/nabor-salatov.webp 600w, img/sets/lg/nabor-salatov.webp 1200w",
-      mainAlt: "Набор праздничных салатов для домашнего стола",
+      lead: "Для семейного застолья и праздников: классические и авторские салаты, закуски и горячие боксы, чтобы не стоять у плиты. Доставка или самовывоз в Ленинском районе.",
+      main: "img/menu/lg/olive-s-govyadinoy.webp",
+      mainSet: "img/menu/olive-s-govyadinoy.webp 600w, img/menu/lg/olive-s-govyadinoy.webp 1200w",
+      mainAlt: "Салат Оливье с говядиной для домашнего стола",
       sub: "img/menu/mini-profitroli-s-ikroy.webp",
       subAlt: "Мини-профитроли с икрой"
     }
@@ -288,7 +294,7 @@
       var distinctImg = card.variants.some(function (v) { return v.img && v.img !== card.variants[0].img; });
       chipsHTML = '<div class="variant-chips" role="radiogroup" aria-label="Начинка: ' + esc(card.name) + '">' +
         card.variants.map(function (v) {
-          var lbl = splitCompo(variantLabel(v))[0];
+          var lbl = shortChipLabel(splitCompo(variantLabel(v))[0]);
           var cls = "vchip" + (distinctImg && v.img ? "" : " no-img");
           return '<button type="button" class="' + cls + '" role="radio" aria-checked="' + (v === cur ? "true" : "false") + '" data-vid="' + esc(v.id) + '">' +
             (distinctImg && v.img ? '<img src="' + imgSrc(v.img) + '" alt="" width="24" height="24" loading="lazy">' : "") +
@@ -302,7 +308,8 @@
 
     function update() {
       var it = cur, q = qtyOf(it.id);
-      var compo = isVar ? splitCompo(variantLabel(it))[1] : "";
+      var fullLbl = isVar ? variantLabel(it) : "", parts = splitCompo(fullLbl), shortLbl = shortChipLabel(parts[0]);
+      var compo = isVar ? (parts[1] || (shortLbl !== parts[0] ? fullLbl : "")) : "";
       var cp = $(".card-compo", el); cp.textContent = compo; cp.hidden = !compo;
       var meta = $(".card-meta", el); meta.textContent = it.unitNote || ""; meta.hidden = !it.unitNote;
       var pp = priceParts(it), pr = $(".card-price", el), perPcs = $(".card-per-pcs", el);
@@ -364,12 +371,50 @@
     return el;
   }
 
-  /* ================= Меню, вкладки, фильтры, поиск ================= */
+  /* ================= Меню, плитки разделов, вкладки, фильтры, поиск ================= */
   var activeCat = null, activeFilter = "all";
+  function catCount(cat) {
+    var n = setsFor(cat.id).length;
+    cat.groups.forEach(function (g) { n += g.cards.filter(function (c) { return !c.placeholder; }).length; });
+    return n;
+  }
+  function catThumb(cat) {
+    for (var i = 0; i < cat.groups.length; i++) {
+      var cards = cat.groups[i].cards;
+      for (var j = 0; j < cards.length; j++) {
+        var c = cards[j];
+        if (c.placeholder) continue;
+        if (c.img) return imgSrc(c.img);
+        if (c.variants && c.variants[0] && c.variants[0].img) return imgSrc(c.variants[0].img);
+      }
+    }
+    return null;
+  }
+  function renderCatTiles() {
+    var box = $("#catTiles"); if (!box) return;
+    box.innerHTML = "";
+    M.categories.forEach(function (cat) {
+      var n = catCount(cat), thumb = catThumb(cat);
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "cat-tile"; btn.dataset.catTile = cat.id; btn.setAttribute("aria-pressed", "false");
+      btn.innerHTML = (thumb ? '<img src="' + thumb + '" alt="" width="80" height="80" loading="lazy">' : "") +
+        '<span class="cat-tile-txt"><b>' + esc(cat.title) + "</b><span>" + n + " " + plural(n, ["позиция", "позиции", "позиций"]) + "</span></span>";
+      btn.addEventListener("click", function () { setFilter("all"); showCat(cat.id, true); });
+      box.appendChild(btn);
+    });
+    if ($("#solutions")) {
+      var a = document.createElement("a");
+      a.className = "cat-tile cat-tile-sol"; a.href = "#solutions";
+      a.innerHTML = '<img src="img/sets/nabor-tartaletok.webp" alt="" width="80" height="80" loading="lazy">' +
+        '<span class="cat-tile-txt"><b>Наборы и Food box</b><span>Готовые решения</span></span>';
+      box.appendChild(a);
+    }
+  }
   function renderMenu() {
     var body = $("#menuBody"), tabs = $("#tabs"); if (!body) return;
+    renderCatTiles();
     M.categories.forEach(function (cat) {
-      var n = setsFor(cat.id).length; cat.groups.forEach(function (g) { n += g.cards.filter(function (c) { return !c.placeholder; }).length; });
+      var n = catCount(cat);
       var sec = document.createElement("section");
       sec.className = "cat"; sec.id = "cat-" + cat.id; sec.setAttribute("role", "tabpanel"); sec.setAttribute("aria-labelledby", "tab-" + cat.id);
       sec.innerHTML = '<h3 class="cat-title">' + esc(cat.title) + "<small>" + n + " " + plural(n, ["блюдо", "блюда", "блюд"]) + "</small></h3>";
@@ -395,6 +440,11 @@
     activeCat = id;
     $$(".cat").forEach(function (s) { s.classList.toggle("active", s.id === "cat-" + id); });
     $$("#mnavCats button").forEach(function (b) { b.classList.toggle("active", b.dataset.cat === id); });
+    $$("[data-cat-tile]").forEach(function (b) {
+      var on = activeFilter === "all" && b.dataset.catTile === id;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
     $$(".tab").forEach(function (t) {
       var on = activeFilter === "all" && t.dataset.cat === id;
       t.setAttribute("aria-selected", on ? "true" : "false");
@@ -425,6 +475,11 @@
     activeFilter = tag;
     $$(".fchip").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.filter === tag ? "true" : "false"); });
     $$(".tab").forEach(function (t) { t.setAttribute("aria-selected", tag === "all" && t.dataset.cat === activeCat ? "true" : "false"); });
+    $$("[data-cat-tile]").forEach(function (b) {
+      var on = tag === "all" && b.dataset.catTile === activeCat;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
     var out = $("#filterResults");
     if (tag === "all") { out.innerHTML = ""; syncMenuView(); return; }
     var matched = CARDS.filter(function (e) { return cardMatchesFilter(e.card, e.cat.id, tag); });
@@ -603,7 +658,7 @@
   var qv = { card: null, item: null, qty: 1 };
   function openDialog(d) {
     if (!d || typeof d.showModal !== "function") return false;
-    closeNav(); hideAdded(); hideNY(true);
+    closeNav(); hideAdded();
     if (!d.open) { d.showModal(); document.documentElement.style.overflow = "hidden"; ovOpen(d.id, function () { d.close(); }); }
     return true;
   }
@@ -733,7 +788,8 @@
     if (opts.guests) quiz.guests = opts.guests;
     else if (cart.meta.guests) quiz.guests = +cart.meta.guests || quiz.guests;
     $("#qgOut").textContent = quiz.guests; $("#qgRange").value = quiz.guests;
-    quiz.offset = 0; quizStep(1);
+    quiz.offset = 0;
+    if (opts.occ) { quiz.occ = opts.occ; quizStep(2); } else quizStep(1);
     closeCart(true);
     if (!openDialog($("#quiz"))) location.hash = "#menu";
   }
@@ -763,7 +819,7 @@
       saveCart(); d.close(); bump(); toast("Набор добавлен — проверьте количество в корзине");
       setTimeout(openCart, 200);
     });
-    document.addEventListener("click", function (e) { var b = e.target.closest("[data-open-quiz]"); if (b) { e.preventDefault(); hideNY(); openQuiz(); } });
+    document.addEventListener("click", function (e) { var b = e.target.closest("[data-open-quiz]"); if (b) { e.preventDefault(); openQuiz(); } });
   }
 
   /* ================= Даты ================= */
@@ -907,6 +963,17 @@
         '<p class="sum-note">До бесплатной доставки — ' + fmt(S.freeDeliveryFrom - t.sum) + ' ₽</p><div class="meter"><span style="width:' + pct + '%"></span></div>';
     }
     $("#cartSummary").innerHTML = html;
+    var sf = $("#cartStickyFoot");
+    if (sf) {
+      sf.hidden = empty;
+      if (!empty) {
+        $("#cartStickySum").textContent = t.sum ? "от " + fmt(t.sum) + " ₽" : "по запросу";
+        var note = t.count + " " + plural(t.count, ["позиция", "позиции", "позиций"]);
+        if (S.minOrder && t.sum < S.minOrder) note += t.req ? " · мин. " + fmt(S.minOrder) + " ₽" : " · ещё +" + fmt(S.minOrder - t.sum) + " ₽";
+        else if (S.freeDeliveryFrom && t.sum < S.freeDeliveryFrom) note += " · беспл. доставка от " + fmt(S.freeDeliveryFrom) + " ₽";
+        $("#cartStickyNote").textContent = note;
+      }
+    }
   }
   listeners.push(renderCart);
 
@@ -1033,7 +1100,7 @@
   var lastFocus = null, pastHero = false;
   function openCart() {
     var drawer = $("#cart"), back = $("#drawerBackdrop");
-    closeNav(); hideAdded(); hideNY(true);
+    closeNav(); hideAdded();
     lastFocus = document.activeElement; showStep(1); back.hidden = false; drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false");
     ovOpen("cart", function () { closeCart(true); });
     document.documentElement.style.overflow = "hidden"; renderCart();
@@ -1079,6 +1146,12 @@
       cart.meta.orderId = newOrderId(cart.meta.date); store.set("wof-cart", cart); goContacts();
     });
     $("#backToStep1").addEventListener("click", function () { showStep(1); });
+    var sfGo = $("#cartStickyGo");
+    if (sfGo) sfGo.addEventListener("click", function () {
+      var form = $("#orderForm");
+      if (form) form.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      if (fDate && !fDate.value) setTimeout(function () { fDate.focus(); }, 220);
+    });
     $("#copyToVk").addEventListener("click", function () { copyText(orderText(), $("#orderText")); try { window.open(S.vkMessage || S.vk, "_blank", "noopener"); } catch (e) { /* ссылка */ } });
     $("#clearCart").addEventListener("click", function () { cart = { lines: {}, sets: {}, meta: { zone: cart.meta.zone } }; saveCart(); closeCart(); toast("Корзина очищена. Спасибо за заказ!"); });
     checkDate();
@@ -1089,7 +1162,7 @@
   function openQuickRequest(opts) {
     opts = opts || {};
     var d = $("#quickRequest"); if (!d) return;
-    closeCart(true); closeNav(); hideNY(true); hideAdded();
+    closeCart(true); closeNav(); hideAdded();
     $("#qrStep1").hidden = false; $("#qrStep2").hidden = true;
     var qDate = $("#qrDate"), qGuests = $("#qrGuests"), qBudget = $("#qrBudget"), qContact = $("#qrContact");
     qDate.min = iso(new Date());
@@ -1208,46 +1281,34 @@
   var toastTimer;
   function toast(msg) { var t = $("#toast"); if (!t) return; t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, 2800); }
 
-  /* ================= Лёгкий новогодний декор ================= */
-  function setupSnow() {
-    var c = $("#snow"), btn = $("#snowToggle"), hero = $("#hero");
-    if (!c || S.season !== "newyear" || reduceMotion) return;
-    var on = store.get("wof-snow", true);
-    var ctx = c.getContext("2d"), flakes = [], raf = null, visible = true, last = 0,
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5), W = 0, H = 0;
-    var spr = document.createElement("canvas"); spr.width = spr.height = 24;
-    var sc = spr.getContext("2d"), g = sc.createRadialGradient(12, 12, 0, 12, 12, 12);
-    g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(.5, "rgba(255,255,255,.6)"); g.addColorStop(1, "rgba(255,255,255,0)");
-    sc.fillStyle = g; sc.fillRect(0, 0, 24, 24);
-    function size() {
-      var r = c.getBoundingClientRect(); if (!r.width) return;
-      if (Math.round(r.width * dpr) === W && Math.abs(Math.round(r.height * dpr) - H) < 80) return;
-      W = c.width = Math.round(r.width * dpr); H = c.height = Math.round(r.height * dpr);
-      var n = Math.round(finePointer ? clamp(r.width / 32, 18, 42) : clamp(r.width / 36, 10, 20));
-      flakes = []; for (var i = 0; i < n; i++) flakes.push(mk(true));
+  /* ================= Новогоднее меню (сезонная секция) ================= */
+  function renderNYSection() {
+    var sec = $("#newyear"), grid = $("#nyGrid");
+    if (!sec || !grid || S.season !== "newyear") return;
+    var badge = $("#nyDeadlineBadge"), left = daysToDeadline();
+    if (badge) {
+      if (left > 0) badge.textContent = "До " + human(S.newYearDeadline) + " · осталось " + left + " " + plural(left, ["день", "дня", "дней"]);
+      else if (left === 0) badge.textContent = "Последний день приёма заказов";
+      else badge.textContent = "Приём до " + human(S.newYearDeadline);
     }
-    function mk(any) { return { x: Math.random() * W, y: any ? Math.random() * H : -8, r: (1.2 + Math.random() * 2.2) * dpr, s: (0.28 + Math.random() * 0.7) * dpr, w: Math.random() * 6.28, o: 0.35 + Math.random() * 0.45 }; }
-    function frame(t) {
-      var k = last ? Math.min((t - last) / 16.7, 3) : 1; last = t;
-      ctx.clearRect(0, 0, W, H);
-      for (var i = 0; i < flakes.length; i++) {
-        var f = flakes[i];
-        f.y += f.s * k; f.w += 0.012 * k; f.x += Math.sin(f.w) * 0.25 * dpr * k;
-        if (f.y > H + 10) f = flakes[i] = mk(false);
-        ctx.globalAlpha = f.o; ctx.drawImage(spr, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2);
-      }
-      raf = requestAnimationFrame(frame);
-    }
-    function run() { if (raf) cancelAnimationFrame(raf); raf = null; last = 0; if (on && visible && !document.hidden) raf = requestAnimationFrame(frame); else ctx.clearRect(0, 0, W, H); }
-    function label() { if (!btn) return; btn.setAttribute("aria-pressed", on ? "true" : "false"); $("span", btn).textContent = on ? "Снег: вкл" : "Снег: выкл"; }
-    size(); label(); run();
-    var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(size, 160); });
-    document.addEventListener("visibilitychange", run);
-    if ("IntersectionObserver" in window && hero) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; run(); }).observe(c);
-    if (btn) btn.addEventListener("click", function () { on = !on; store.set("wof-snow", on); label(); run(); });
+    var hits = [];
+    M.categories.forEach(function (cat) {
+      cat.groups.forEach(function (g) {
+        g.cards.forEach(function (c) {
+          if (c.placeholder) return;
+          var v0 = c.variants ? c.variants[0] : c;
+          var hasNy = c.ny || (c.variants && c.variants.some(function (v) { return v.ny; }));
+          if (hasNy && effectivePrice(v0)) hits.push(c);
+        });
+      });
+    });
+    grid.innerHTML = "";
+    hits.slice(0, 6).forEach(function (c) { grid.appendChild(renderCard(c)); });
+    var btn = $("#nyQuizBtn");
+    if (btn) btn.addEventListener("click", function () { openQuiz({ occ: "ny" }); });
   }
 
-  /* ================= Плавающие виджеты без перекрытий ================= */
+  /* ================= Плавающая кнопка связи ================= */
   function setupFab() {
     var fab = $("#fab"), btn = $("#fabBtn"), menu = $("#fabMenu"); if (!fab) return;
     function set(open) { fab.classList.toggle("open", open); menu.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false"); }
@@ -1255,32 +1316,6 @@
     document.addEventListener("click", function (e) { if (!fab.contains(e.target)) set(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
     menu.addEventListener("click", function (e) { if (e.target.closest("a,button")) setTimeout(function () { set(false); }, 50); });
-  }
-  var nyShown = false, nyHideTimer = null;
-  function hideNY(keepSession) {
-    clearTimeout(nyHideTimer);
-    var c = $("#nyCard");
-    document.body.classList.remove("ny-visible");
-    if (c && !c.hidden) { c.hidden = true; if (!keepSession) store.sset("wof-ny", "1"); }
-  }
-  function setupNYCard() {
-    var c = $("#nyCard"); if (!c || S.season !== "newyear") return;
-    var left = daysToDeadline(); if (left <= 0 || store.sget("wof-ny")) return;
-    $("#nyCardText").innerHTML = "Приём новогодних заказов — до " + human(S.newYearDeadline) + ". Осталось <b>" + left + " " + plural(left, ["день", "дня", "дней"]) + "</b>.";
-    function show() {
-      var calc = $("#calc");
-      var triggerY = calc ? calc.getBoundingClientRect().top + scrollY - innerHeight * 0.5 : document.body.scrollHeight * 0.55;
-      if (nyShown || scrollY < triggerY || $("#cart").classList.contains("open") || $$("dialog[open]").length || totals().count || document.body.classList.contains("has-added")) return;
-      nyShown = true; c.hidden = false; document.body.classList.add("ny-visible");
-      nyHideTimer = setTimeout(function () { hideNY(true); }, 12000);
-    }
-    window.addEventListener("scroll", function onS() {
-      var calc = $("#calc");
-      var triggerY = calc ? calc.getBoundingClientRect().top + scrollY - innerHeight * 0.5 : document.body.scrollHeight * 0.55;
-      if (scrollY >= triggerY) { show(); window.removeEventListener("scroll", onS); }
-    }, { passive: true });
-    $("#nyClose").addEventListener("click", function () { hideNY(false); });
-    $("#nyLater").addEventListener("click", function () { hideNY(false); });
   }
 
   /* ================= Навигация: меню разделов, якоря, кнопка «Назад» ================= */
@@ -1326,7 +1361,7 @@
     var n = $("#mnav"); if (!n || n.classList.contains("open")) return;
     $$("dialog[open]").forEach(function (d) { d.close(); });
     if ($("#cart").classList.contains("open")) closeCart(true);
-    hideNY(true); hideAdded();
+    hideAdded();
     n.classList.add("open"); n.setAttribute("aria-hidden", "false"); $("#mnavBackdrop").hidden = false;
     document.documentElement.style.overflow = "hidden";
     $$("[data-open-nav]").forEach(function (b) { b.setAttribute("aria-expanded", "true"); });
@@ -1418,17 +1453,6 @@
     if ($("#contactExtra")) $("#contactExtra").innerHTML = extra;
     if ($("#fabExtra")) $("#fabExtra").innerHTML = fx;
 
-    var promo = $("#promo"), left = daysToDeadline();
-    if (promo) {
-      if (left > 0) $("#promoText").innerHTML = "Новогодние заказы — до " + human(S.newYearDeadline) + '<span class="opt"> включительно</span> · осталось ' + left + " " + plural(left, ["день", "дня", "дней"]);
-      else promo.hidden = true;
-    }
-    var hd = $("#heroDeadline");
-    if (hd) {
-      if (left > 0) hd.textContent = "Новогодние заказы — до " + human(S.newYearDeadline);
-      else hd.hidden = true;
-    }
-
     // Точка подключения документов 152-ФЗ (заполняется на Этапе 2B в settings.legal)
     var leg = S.legal || {}, links = [];
     if (leg.privacyUrl) links.push('<a href="' + esc(leg.privacyUrl) + '">Политика конфиденциальности</a>');
@@ -1462,9 +1486,8 @@
   setupQV();
   setupQuiz();
   setupCalc();
-  setupSnow();
+  renderNYSection();
   setupFab();
-  setupNYCard();
   setupNav();
   setupAnchors();
   setupFormHeight();
