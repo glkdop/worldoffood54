@@ -1,6 +1,6 @@
 /* Сгенерировано из Прайс_для_сайта.xlsx скриптом tools/build_menu.mjs — правьте прайс, а не этот файл */
 window.MENU = {
- "generated": "2026-11-26",
+ "generated": "2026-11-27",
  "categories": [
   {
    "id": "salads",

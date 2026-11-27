@@ -1,27 +1,38 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Заказ — World of Food</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#161714">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script>
+  document.documentElement.className += " js";
+  (function () {
+    var t = "dark";
+    try { var s = localStorage.getItem("wof-theme"); if (s === "light" || s === "dark") t = s; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", t === "light" ? "#FAF7F0" : "#161714");
+  })();
+</script>
 <link rel="stylesheet" href="assets/styles.css">
 <style>
   .z-wrap{max-width:860px;margin-inline:auto;padding:24px var(--gutter) 64px}
   .z-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
-  .z-head h1{font-size:clamp(2.2rem,1.6rem + 2vw,3rem);color:var(--spruce)}
+  .z-head h1{font-size:clamp(2.2rem,1.6rem + 2vw,3rem);color:var(--ink-strong)}
   .z-meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:15px;margin-bottom:18px}
-  .z-meta b{color:var(--ink)}
-  .z-table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .z-meta b{color:var(--ink-strong)}
+  .z-table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
   .z-table th,.z-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;font-size:14.5px}
-  .z-table th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--milk)}
+  .z-table th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--surface-soft)}
   .z-table td.num,.z-table th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   .z-table td:first-child,.z-table th:first-child{width:72px}
-  .z-table img{display:block;width:48px;height:48px;max-width:none;border-radius:10px;object-fit:cover;background:var(--stone)}
-  .z-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;padding:14px 16px;background:var(--paper);border-radius:16px;border:1px solid var(--line)}
-  .z-total b{font:600 2rem/1 var(--f-head);color:var(--spruce);font-variant-numeric:lining-nums tabular-nums}
+  .z-table img{display:block;width:48px;height:48px;max-width:none;border-radius:10px;object-fit:cover;background:var(--surface-2);border:1px solid var(--line)}
+  .z-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;padding:14px 16px;background:var(--surface);border-radius:16px;border:1px solid var(--line)}
+  .z-total b{font:600 2rem/1 var(--f-head);color:var(--accent-text);font-variant-numeric:lining-nums tabular-nums}
   .z-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
   .z-actions .btn{padding-inline:20px}
   @media (max-width:560px){.z-table td:first-child,.z-table th:first-child{width:56px;padding-right:0}.z-table img{width:40px;height:40px}.z-actions .btn{flex:1 1 calc(50% - 5px);padding-inline:10px;font-size:14px}.z-table th,.z-table td{padding:10px 7px;font-size:13.5px}.z-table th{font-size:11px;letter-spacing:.06em}}
@@ -32,15 +43,49 @@
 </head>
 <body class="season-none">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.3M12 19.2v2.3M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.8A8.3 8.3 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
 </svg>
-<header class="site-header"><div class="wrap header-row"><a class="logo" href="index.html"><img class="logo-img" src="img/logo.svg" alt="" width="58" height="58"><span class="logo-text"><span class="logo-mark">World of Food</span><span class="logo-sub">Заказ</span></span></a></div></header>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="logo" href="index.html">
+      <img class="logo-img theme-logo" src="img/logo-light.svg" data-logo-dark="img/logo-light.svg" data-logo-light="img/logo.svg" alt="" width="54" height="54">
+      <span class="logo-text"><span class="logo-mark">World of Food</span><span class="logo-sub">Накладная заказа</span></span>
+    </a>
+    <button class="theme-toggle" type="button" id="zThemeToggle" aria-pressed="true" aria-label="Переключить тему оформления">
+      <svg class="ic ic-sun"><use href="#i-sun"/></svg><svg class="ic ic-moon"><use href="#i-moon"/></svg><span class="theme-toggle-lbl" id="zThemeLabel">Светлая</span>
+    </button>
+  </div>
+</header>
 <main class="z-wrap" id="z"></main>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script src="data/settings.js"></script>
 <script src="data/menu.js"></script>
 <script>
 (function(){
+  function syncZTheme(t){
+    document.documentElement.setAttribute("data-theme",t);
+    var m=document.querySelector('meta[name="theme-color"]');
+    if(m)m.setAttribute("content",t==="light"?"#FAF7F0":"#161714");
+    Array.prototype.forEach.call(document.querySelectorAll(".theme-logo"),function(img){
+      img.src=t==="dark"?(img.dataset.logoDark||"img/logo-light.svg"):(img.dataset.logoLight||"img/logo.svg");
+    });
+    var btn=document.getElementById("zThemeToggle"),lbl=document.getElementById("zThemeLabel");
+    if(btn){
+      btn.setAttribute("aria-pressed",t==="dark"?"true":"false");
+      btn.setAttribute("aria-label",t==="dark"?"Переключить на светлую тему":"Переключить на графитовую тему");
+    }
+    if(lbl)lbl.textContent=t==="dark"?"Светлая":"Графит";
+  }
+  syncZTheme(document.documentElement.getAttribute("data-theme")||"dark");
+  var zt=document.getElementById("zThemeToggle");
+  if(zt)zt.addEventListener("click",function(){
+    var next=(document.documentElement.getAttribute("data-theme")==="dark")?"light":"dark";
+    try{localStorage.setItem("wof-theme",next);}catch(e){}
+    syncZTheme(next);
+  });
+
   var S=window.SETTINGS||{},M=window.MENU||{categories:[]},ITEMS={};
   M.categories.forEach(function(c){c.groups.forEach(function(g){g.cards.forEach(function(card){(card.variants||[card]).forEach(function(v){ITEMS[v.id]=v;});});});});
   var SETS={};(S.sets||[]).forEach(function(s){SETS[s.id]=s;});

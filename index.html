@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>World of Food — фуршеты, закуски и салаты с доставкой в Новосибирске</title>
 <meta name="description" content="Фуршеты для офиса и корпоративов, закуски, салаты, горячее и наборы на компанию в крафт-боксах с доставкой по Новосибирску, в Академгородок и Бердск. Стаж более 10 лет.">
-<meta name="theme-color" content="#1E3A31">
+<meta name="theme-color" content="#161714">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -17,8 +17,17 @@
 <link rel="canonical" href="https://glkdop.github.io/worldoffood54/">
 <link rel="preload" href="fonts/cormorant-garamond-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  document.documentElement.className += " js";
+  (function () {
+    var t = "dark";
+    try { var s = localStorage.getItem("wof-theme"); if (s === "light" || s === "dark") t = s; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", t === "light" ? "#FAF7F0" : "#161714");
+  })();
+</script>
 <link rel="stylesheet" href="assets/styles.css">
-<script>document.documentElement.className += " js";</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,52 +48,60 @@
 <body class="season-newyear">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6c0 1.2-1 2.1-2.2 2A17.5 17.5 0 0 1 4.6 5.7c-.1-1.2.8-2.2 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.3M12 19.2v2.3M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.8A8.3 8.3 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6c0 1.2-1 2.1-2.2 2A17.5 17.5 0 0 1 4.6 5.7c-.1-1.2.8-2.2 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   <symbol id="i-vk" viewBox="0 0 24 24"><path d="M3.5 7.5h3c.5 3.2 1.9 5 3.3 5.4V7.5h2.8v2.9c1.4-.2 2.8-1.6 3.3-2.9h2.7c-.4 1.9-1.9 3.6-3 4.3 1.1.6 2.9 2 3.6 4.4h-3c-.6-1.6-1.9-2.9-3.6-3.1v3.1h-.4c-5.5 0-8.4-3.7-8.7-8.7Z" fill="currentColor"/></symbol>
-  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M4 6h16l-1.6 9.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8L4 6Zm4 0V5a4 4 0 0 1 8 0v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M12 5l-2-2m2 2 2-2m-2 16-2 2m2-2 2 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-box" viewBox="0 0 48 48"><path d="M6 16 24 8l18 8v18l-18 8-18-8V16Zm0 0 18 8 18-8M24 24v18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 12l18 8" stroke="currentColor" stroke-width="2"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5v-3.5h-1A1.5 1.5 0 0 1 3 16V7a1.5 1.5 0 0 1 1.5-1.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10.5h8M8 13.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 9h19v-3h-19Zm9.5-3v14.5M12 6c-2-3.5-6-3.5-6-1s4 1 6 1Zm0 0c2-3.5 6-3.5 6-1s-4 1-6 1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5Z" fill="currentColor"/><path d="M19 15.5c.3 2 1.3 3 3 3.2-1.7.3-2.7 1.3-3 3.3-.3-2-1.3-3-3-3.3 1.7-.2 2.7-1.2 3-3.2Z" fill="currentColor"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v9H3zM14 9.5h4l3 3v3h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-  <symbol id="i-chef" viewBox="0 0 24 24"><path d="M7 14.5V19h10v-4.5M7 14.5a4 4 0 0 1-1.2-7.8A4.5 4.5 0 0 1 12 4a4.5 4.5 0 0 1 6.2 2.7A4 4 0 0 1 17 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 16.5h10" stroke="currentColor" stroke-width="1.8"/></symbol>
-  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M7 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-  <symbol id="i-dish" viewBox="0 0 24 24"><path d="M3 17.5h18M4.5 17.5a7.5 7.5 0 0 1 15 0M12 7.2V5.5m-1.5 0h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 7.5h7M8.5 12h1m2.5 0h1m2.5 0h0M8.5 16h1m2.5 0h1m2.5 0h0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
-  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9.5 6.5h10M9.5 12h10M9.5 17.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="5" cy="6.5" r="1.3" fill="currentColor"/><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="5" cy="17.5" r="1.3" fill="currentColor"/></symbol>
-  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.1" fill="currentColor"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12h18" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M4 6h16l-1.6 9.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8L4 6Zm4 0V5a4 4 0 0 1 8 0v1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.3l16.4 9.4M3.8 16.7 20.2 7.3M12 5.2 10 3.2m2 2 2-2m-2 15.6-2 2m2-2 2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-box" viewBox="0 0 48 48"><path d="M6 16 24 8l18 8v18l-18 8-18-8V16Zm0 0 18 8 18-8M24 24v18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 12l18 8" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-craft" viewBox="0 0 24 24"><path d="M3.5 8.5 12 4.5l8.5 4v8L12 20.5l-8.5-4v-8Zm0 0L12 12.5l8.5-4M12 12.5v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4.5v15M6.5 19.5h11M5 7.5h14M6.5 7.5 4 13a2.6 2.6 0 0 0 5 0l-2.5-5.5Zm11 0L15 13a2.6 2.6 0 0 0 5 0l-2.5-5.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-steps" viewBox="0 0 24 24"><path d="M4.5 6.5h4v4h4v4h4v4h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5v-3.5h-1A1.5 1.5 0 0 1 3 16V7a1.5 1.5 0 0 1 1.5-1.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 10.5h8M8 13.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 9h19v-3h-19Zm9.5-3v14.5M12 6c-2-3.5-6-3.5-6-1s4 1 6 1Zm0 0c2-3.5 6-3.5 6-1s-4 1-6 1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v9H3zM14 9.5h4l3 3v3h-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-chef" viewBox="0 0 24 24"><path d="M7 14.5V19h10v-4.5M7 14.5a4 4 0 0 1-1.2-7.8A4.5 4.5 0 0 1 12 4a4.5 4.5 0 0 1 6.2 2.7A4 4 0 0 1 17 14.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 16.5h10" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18M7 15h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dish" viewBox="0 0 24 24"><path d="M3 17.5h18M4.5 17.5a7.5 7.5 0 0 1 15 0M12 7.2V5.5m-1.5 0h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 7.5h7M8.5 12h1m2.5 0h1m2.5 0h0M8.5 16h1m2.5 0h1m2.5 0h0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9.5 6.5h10M9.5 12h10M9.5 17.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="5" cy="6.5" r="1.2" fill="currentColor"/><circle cx="5" cy="12" r="1.2" fill="currentColor"/><circle cx="5" cy="17.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12h18" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
 </svg>
 
 <header class="site-header" id="top">
   <div class="wrap header-row">
     <a class="logo" href="#top" aria-label="World of Food — на главную">
-      <img class="logo-img" src="img/logo.svg" alt="" width="54" height="54">
+      <img class="logo-img theme-logo" src="img/logo-light.svg" data-logo-dark="img/logo-light.svg" data-logo-light="img/logo.svg" alt="" width="50" height="50">
       <span class="logo-text"><span class="logo-mark">World of Food</span><span class="logo-sub" id="brandSub">Новосибирск · 54</span></span>
     </a>
     <nav class="nav" aria-label="Разделы">
+      <a href="#boxes">Food box</a>
       <a href="#menu">Меню</a>
-      <a href="#solutions">Наборы</a>
-      <a href="#calc">Калькулятор</a>
+      <a href="#calc">Наборы и расчёт</a>
       <a href="#newyear" class="ny-only">Новый год</a>
       <a href="#about">О нас</a>
-      <a href="#delivery">Доставка</a>
+      <a href="#delivery">Условия</a>
       <a href="#contacts">Контакты</a>
     </nav>
+    <button class="theme-toggle" type="button" id="themeToggle" data-theme-toggle aria-pressed="true" aria-label="Переключить оформление: сейчас графитовая тема">
+      <svg class="ic ic-sun"><use href="#i-sun"/></svg><svg class="ic ic-moon"><use href="#i-moon"/></svg><span class="theme-toggle-lbl" data-theme-label>Светлая</span>
+    </button>
     <a class="header-phone" data-phone href="tel:+79669919699"><svg class="ic"><use href="#i-phone"/></svg><span data-phone-text>+7 (966) 991-96-99</span></a>
     <button class="cart-btn" type="button" data-open-cart aria-label="Открыть корзину">
       <svg class="ic"><use href="#i-cart"/></svg><span class="cart-count" data-cart-count>0</span><span class="cart-sum" data-cart-sum></span>
@@ -98,10 +115,10 @@
     <div class="wrap hero-grid">
       <div class="hero-text">
         <div class="hero-top-meta hero-in" style="--i:0">
-          <span class="hero-pill">Стаж 10+ лет · Новосибирск</span>
+          <span class="hero-pill">World of Food · Стаж 10+ лет · Новосибирск</span>
         </div>
         <h1 id="heroTitle" class="hero-in" style="--i:1">Фуршеты, закуски и&nbsp;салаты с&nbsp;доставкой по&nbsp;Новосибирску</h1>
-        <p class="lead hero-in" id="heroLead" style="--i:2">Готовим для корпоративных мероприятий в офисе и домашних праздников. Привозим в крафт-боксах, полностью готовых к подаче на стол.</p>
+        <p class="lead hero-in" id="heroLead" style="--i:2">Готовим для корпоративных фуршетов в офисе и праздников дома: канапе, тарталетки, салаты, горячее и наборы в крафт-боксах, сразу готовых к подаче.</p>
         <div class="hero-switch hero-in" style="--i:3" role="group" aria-label="Сценарий праздника">
           <button type="button" class="hs-btn" data-hero-mode="all" aria-pressed="true">Все форматы</button>
           <button type="button" class="hs-btn" data-hero-mode="corp" aria-pressed="false">В офис и на корпоратив</button>
@@ -121,37 +138,62 @@
         </figure>
       </div>
     </div>
-    <div class="terms-strip">
-      <div class="wrap terms-strip-grid">
-        <div class="ts-item"><b>От 3 600 ₽</b><span>минимальный заказ</span></div>
-        <div class="ts-item"><b>За 24 часа</b><span>в праздники — за 3 дня</span></div>
-        <div class="ts-item"><b>Крафт-боксы и самовывоз</b><span>доставка или Ленинский р-н</span></div>
-        <div class="ts-item"><b>От 25 000 ₽ бесплатно</b><span>доставка по Новосибирску</span></div>
+
+    <div class="hero-foot">
+      <div class="wrap hero-foot-stack">
+        <ol class="hero-steps" aria-label="Как оформить заказ">
+          <li><span class="hs-n">1</span><div><b>Соберите меню или отправьте заявку</b><span>выберите блюда, квиз или форму без корзины</span></div></li>
+          <li><span class="hs-n">2</span><div><b>Укажите дату и число гостей</b><span>время, формат и район или самовывоз</span></div></li>
+          <li><span class="hs-n">3</span><div><b>Согласуем за час и привезём к столу</b><span>Ирина уточнит смету, подача в крафт-боксах</span></div></li>
+        </ol>
+        <div class="terms-strip-grid">
+          <div class="ts-item"><svg class="ic"><use href="#i-card"/></svg><div><b>От 3 600 ₽</b><span>минимальный заказ</span></div></div>
+          <div class="ts-item"><svg class="ic"><use href="#i-clock"/></svg><div><b>За 24 ч / 3 дня</b><span>предзаказ, в праздники 3 дня</span></div></div>
+          <div class="ts-item"><svg class="ic"><use href="#i-craft"/></svg><div><b>Крафт-боксы</b><span>доставка или самовывоз (Ленинский р-н)</span></div></div>
+          <div class="ts-item"><svg class="ic"><use href="#i-truck"/></svg><div><b>От 25 000 ₽ бесплатно</b><span>доставка по Новосибирску</span></div></div>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section boxes-sec" id="boxes" aria-labelledby="boxesTitle">
+    <div class="wrap">
+      <div class="boxes-head">
+        <div>
+          <p class="eyebrow"><svg class="ic"><use href="#i-craft"/></svg> Горячее на компанию</p>
+          <h2 id="boxesTitle">Food box — горячие боксы сразу на стол</h2>
+          <p class="section-note">Три готовых сочетания шашлычков, люля и овощей гриль с салатом и соусами — добавьте к меню или запросите расчёт под гостей.</p>
+        </div>
+        <div class="boxes-scroll-ctl">
+          <span class="boxes-swipe-hint">Листайте 3 бокса</span>
+          <div class="boxes-arrows">
+            <button type="button" class="round-btn round-btn-sm" data-boxes-scroll="-1" aria-label="Предыдущий бокс"><svg class="ic"><use href="#i-left"/></svg></button>
+            <button type="button" class="round-btn round-btn-sm" data-boxes-scroll="1" aria-label="Следующий бокс"><svg class="ic"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="boxes-grid" id="boxesGrid"></div>
     </div>
   </section>
 
   <section class="section menu" id="menu" aria-labelledby="menuTitle">
     <div class="wrap">
-      <div class="section-head menu-head reveal">
+      <div class="section-head row-head menu-head reveal">
         <div>
           <p class="eyebrow">Меню с ценами</p>
           <h2 id="menuTitle">Выберите блюда в крафт-боксах и поштучно</h2>
-          <p class="section-note">Все 7 разделов меню открыты ниже — нажмите на нужный раздел или на карточку блюда, чтобы посмотреть состав.</p>
+          <p class="section-note">Все 7 разделов меню переключаются одним нажатием — нажмите на блюдо, чтобы увидеть полный состав, вес и варианты.</p>
         </div>
       </div>
-      <div class="cat-tiles reveal" id="catTiles" role="region" aria-label="Разделы меню"></div>
-      <div class="menu-layout">
-        <aside class="menu-aside" id="menuAside">
+      <div class="menu-sentinel" id="menuSentinel" aria-hidden="true"></div>
+      <div class="menu-dock" id="menuDock">
+        <div class="cat-tiles" id="catTiles" role="tablist" aria-label="Разделы меню"></div>
+        <div class="menu-controls">
           <label class="search" for="menuSearch">
             <svg class="ic"><use href="#i-search"/></svg>
-            <input id="menuSearch" type="search" placeholder="Найти блюдо" autocomplete="off">
+            <input id="menuSearch" type="search" placeholder="Найти блюдо или бокс" autocomplete="off">
+            <button type="button" class="search-clear" id="menuSearchClear" aria-label="Очистить поиск" hidden><svg class="ic"><use href="#i-close"/></svg></button>
           </label>
-          <div class="tabs" id="tabs" role="tablist" aria-label="Разделы меню"></div>
-          <button class="aside-quiz" type="button" data-open-quiz><svg class="ic"><use href="#i-spark"/></svg><span><b>Подобрать меню</b>Под число гостей и повод</span></button>
-          <button class="aside-req" type="button" data-open-request><svg class="ic"><use href="#i-chat"/></svg><span><b>Нужен расчёт сметы?</b>Отправьте заявку без корзины</span></button>
-        </aside>
-        <div class="menu-main">
           <div class="menu-filters" id="menuFilters" role="group" aria-label="Быстрые фильтры меню">
             <button type="button" class="fchip" data-filter="all" aria-pressed="true">Всё</button>
             <button type="button" class="fchip" data-filter="hit" aria-pressed="false">Хиты</button>
@@ -160,82 +202,70 @@
             <button type="button" class="fchip" data-filter="veg" aria-pressed="false">Без мяса</button>
             <button type="button" class="fchip" data-filter="box" aria-pressed="false">В боксах</button>
           </div>
-          <div id="filterResults" class="search-results" hidden></div>
-          <div id="searchResults" class="search-results" hidden></div>
-          <div id="menuBody"></div>
-          <div class="menu-bridge reveal" id="menuBridge">
-            <div class="menu-bridge-text">
-              <h3>Не нашли нужное или не хочется собирать вручную?</h3>
-              <p>Подберём меню за 30 секунд в квизе по числу гостей или посчитаем смету по быстрой заявке.</p>
-            </div>
-            <div class="menu-bridge-actions">
-              <button class="btn btn-primary btn-sm btn-shine" type="button" data-open-quiz><svg class="ic"><use href="#i-spark"/></svg> Подобрать меню</button>
-              <button class="btn btn-ghost-dark btn-sm" type="button" data-open-request>Быстрая заявка</button>
-            </div>
-          </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section solutions" id="solutions" aria-labelledby="solutionsTitle">
-    <div class="wrap">
-      <div class="section-head row-head reveal">
-        <div>
-          <p class="eyebrow">Готовые решения</p>
-          <h2 id="solutionsTitle">Наборы на компанию и Food box</h2>
-          <p class="section-note">Выберите готовый формат под количество гостей или добавьте к основному меню. Если цена пока не фиксирована, Ирина рассчитает её под ваш заказ.</p>
+      <div id="filterResults" class="search-results" hidden></div>
+      <div id="searchResults" class="search-results" hidden></div>
+      <div id="menuBody"></div>
+      <div class="menu-bridge reveal" id="menuBridge">
+        <div class="menu-bridge-text">
+          <h3>Не нашли нужное или не хочется собирать вручную?</h3>
+          <p>Подберём меню за 30 секунд в квизе по числу гостей или посчитаем смету по быстрой заявке.</p>
         </div>
-        <div class="solutions-actions">
-          <button class="btn btn-primary btn-sm btn-shine" type="button" data-open-quiz><svg class="ic"><use href="#i-spark"/></svg> Подобрать меню за 30 сек</button>
+        <div class="menu-bridge-actions">
+          <button class="btn btn-primary btn-sm btn-shine" type="button" data-open-quiz><svg class="ic"><use href="#i-spark"/></svg> Подобрать меню</button>
           <button class="btn btn-ghost-dark btn-sm" type="button" data-open-request>Быстрая заявка</button>
         </div>
       </div>
-
-      <div id="sets" class="sol-block">
-        <h3 class="sol-sub">Наборы под количество гостей</h3>
-        <div class="sets-grid" id="setsGrid"></div>
-      </div>
-
-      <div id="boxes" class="sol-block">
-        <h3 class="sol-sub">Food box — горячее на компанию</h3>
-        <div class="boxes-grid" id="boxesGrid"></div>
-      </div>
     </div>
   </section>
 
-  <section class="section calc" id="calc" aria-labelledby="calcTitle">
-    <img class="deco calc-spruce ny-only" src="img/decor/spruce-2.svg" alt="" aria-hidden="true">
-    <div class="wrap calc-grid">
-      <div class="reveal">
-        <p class="eyebrow eyebrow-light">Калькулятор и подбор</p>
-        <h2 id="calcTitle">Сколько заказать на ваших гостей?</h2>
-        <p class="calc-note">Ориентир по нормам кейтеринга. Выберите число гостей и длительность события — сразу подберём меню в квизе или отправим заявку на расчёт.</p>
-      </div>
-      <form class="calc-form reveal" id="calcForm" onsubmit="return false">
-        <label class="field-label" for="calcGuests">Гостей: <output id="calcGuestsOut">20</output></label>
-        <input type="range" id="calcGuests" min="2" max="100" value="20">
-        <fieldset class="calc-dur">
-          <legend class="field-label">Сколько длится праздник</legend>
-          <div class="seg" id="calcDur"></div>
-        </fieldset>
-        <div class="calc-result" id="calcResult" aria-live="polite"></div>
-        <div class="calc-actions">
-          <button class="btn btn-primary btn-shine" type="button" id="calcToQuiz"><svg class="ic"><use href="#i-spark"/></svg><span>Подобрать меню на <span id="calcGuestsBtn">20 гостей</span></span></button>
-          <button class="btn btn-ghost" type="button" id="calcToRequest">Заявка на расчёт</button>
+  <section class="section calc-sets" id="calc" aria-labelledby="calcTitle">
+    <div class="wrap">
+      <div class="calc-grid">
+        <div class="reveal calc-intro">
+          <p class="eyebrow"><svg class="ic"><use href="#i-scale"/></svg> Калькулятор, квиз и готовые наборы</p>
+          <h2 id="calcTitle">Сколько заказать на ваших гостей?</h2>
+          <p class="calc-note">Ориентир по нормам кейтеринга. Выберите число гостей и длительность события — сразу подберём меню в квизе за 30 секунд или рассчитаем смету.</p>
+          <div class="calc-quick-links">
+            <button class="btn btn-ghost-dark btn-sm" type="button" data-open-quiz><svg class="ic"><use href="#i-spark"/></svg> Подобрать меню за 30 сек</button>
+          </div>
         </div>
-      </form>
+        <form class="calc-form reveal" id="calcForm" onsubmit="return false">
+          <label class="field-label" for="calcGuests">Гостей: <output id="calcGuestsOut">20</output></label>
+          <input type="range" id="calcGuests" min="2" max="100" value="20">
+          <fieldset class="calc-dur">
+            <legend class="field-label">Сколько длится праздник</legend>
+            <div class="seg" id="calcDur"></div>
+          </fieldset>
+          <div class="calc-result" id="calcResult" aria-live="polite"></div>
+          <div class="calc-actions">
+            <button class="btn btn-primary btn-shine" type="button" id="calcToQuiz"><svg class="ic"><use href="#i-spark"/></svg><span>Подобрать меню на <span id="calcGuestsBtn">20 гостей</span></span></button>
+            <button class="btn btn-ghost-dark" type="button" id="calcToRequest">Заявка на расчёт</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="sets-block" id="sets" aria-labelledby="setsTitle">
+        <div class="sol-sub-head">
+          <div>
+            <p class="eyebrow">Готовые наборы</p>
+            <h3 id="setsTitle">Наборы под количество гостей</h3>
+          </div>
+          <p class="section-note">Выберите ориентировочное число гостей и добавьте набор в корзину — Ирина уточнит состав и итоговую стоимость.</p>
+        </div>
+        <div class="sets-grid" id="setsGrid"></div>
+      </div>
     </div>
   </section>
 
   <section class="section newyear ny-only" id="newyear" aria-labelledby="nyTitle">
-    <div class="ny-garland" aria-hidden="true"><img src="img/decor/garland.svg" alt="" width="1200" height="44" loading="lazy"></div>
     <div class="wrap">
       <div class="section-head ny-head reveal">
         <div>
-          <p class="eyebrow eyebrow-light">Новогоднее меню · до 27 декабря</p>
+          <p class="eyebrow">Новогоднее меню · до 27 декабря</p>
           <h2 id="nyTitle">Праздничный стол к&nbsp;Новому году без хлопот</h2>
-          <p class="section-note ny-note">Классические салаты «как дома», закуски с икрой и горячие наборы в крафт-боксах. Заказы на 30–31 декабря принимаем до 27 декабря включительно.</p>
+          <p class="section-note">Классические салаты «как дома», закуски с икрой и горячие наборы в крафт-боксах. Заказы на 30–31 декабря принимаем до 27 декабря включительно.</p>
         </div>
         <div class="ny-status">
           <span class="ny-deadline-badge" id="nyDeadlineBadge">Заказы до 27 декабря</span>
@@ -244,7 +274,7 @@
       <div class="ny-grid" id="nyGrid"></div>
       <div class="ny-cta-row reveal">
         <button class="btn btn-primary btn-shine" type="button" id="nyQuizBtn"><svg class="ic"><use href="#i-spark"/></svg> Подобрать новогоднее меню</button>
-        <button class="btn btn-ghost" type="button" data-open-request="home">Заявка на Новый год</button>
+        <button class="btn btn-ghost-dark" type="button" data-open-request="home">Заявка на Новый год</button>
       </div>
     </div>
   </section>
@@ -263,17 +293,20 @@
           </div>
           <ul class="trust">
             <li><svg class="trust-ic"><use href="#i-chef"/></svg><div><h3>Авторские рецепты</h3><p>От классического оливье и «Шубы» до брускетт, профитролей и горячих шашлычков.</p></div></li>
-            <li><svg class="trust-ic"><use href="#i-gift"/></svg><div><h3>Подача в крафт-боксах</h3><p>Закуски и салаты приезжают аккуратно выложенными и сразу готовы к столу.</p></div></li>
+            <li><svg class="trust-ic"><use href="#i-craft"/></svg><div><h3>Подача в крафт-боксах</h3><p>Закуски и салаты приезжают аккуратно выложенными и сразу готовы к столу.</p></div></li>
             <li><svg class="trust-ic"><use href="#i-pin"/></svg><div><h3>Доставка и самовывоз</h3><p>Доставка по Новосибирску, Академгородку и Бердску, либо самовывоз в Ленинском районе.</p></div></li>
             <li><svg class="trust-ic"><use href="#i-clock"/></svg><div><h3>Ответ в течение часа</h3><p>Принимаем заказы каждый день с 9:00 до 22:00 и помогаем рассчитать количество блюд.</p></div></li>
           </ul>
         </div>
         <div class="about-gallery reveal" aria-label="Примеры блюд World of Food">
-          <div class="ag-card ag-tall"><img loading="lazy" src="img/menu/lg/mini-kruassan-s-rostbifom.webp" alt="Мини-круассаны с ростбифом" width="1200" height="1200"></div>
-          <div class="ag-card"><img loading="lazy" src="img/menu/kanape-s-syrom-bri-i-klubnikoy.webp" alt="Канапе с сыром Бри и клубникой" width="600" height="600"></div>
-          <div class="ag-card"><img loading="lazy" src="img/menu/mini-tartaletka-s-forelyu.webp" alt="Мини-тарталетки со слабосолёной форелью" width="600" height="600"></div>
+          <div class="ag-card ag-tall"><img loading="lazy" src="img/menu/lg/assorti-syrnoe.webp" alt="Сырное ассорти с виноградом, орехами и мёдом" width="1200" height="1200"></div>
+          <div class="ag-card"><img loading="lazy" src="img/menu/mini-tartaletka-s-krasnoy-ikroy.webp" alt="Мини-тарталетки с красной икрой" width="600" height="600"></div>
+          <div class="ag-card"><img loading="lazy" src="img/menu/ruletiki-iz-baklazhanov-s-syrnym-mussom.webp" alt="Рулетики из баклажанов с сырным муссом" width="600" height="600"></div>
         </div>
       </div>
+
+      <!-- Этап 2B: секция отзывов клиентов подключается здесь без перевёрстки (#reviewsHook) -->
+      <div id="reviewsHook" class="reviews-hook" hidden></div>
 
       <div class="about-formats" id="formats" aria-labelledby="formatsTitle">
         <div class="section-head reveal">
@@ -289,7 +322,7 @@
                 <h3>Фуршет в офис и на корпоратив</h3>
               </div>
             </div>
-            <p class="format-text">Порционные канапе, брускетты, тарталетки, мини-круассаны и сэндвичи удобно брать без приборов. Блюда привозим в аккуратных крафт-боксах — достаточно открыть крышки и расставить на столе.</p>
+            <p class="format-text">Порционные канапе, брускетты, тарталетки, мини-круассаны и сэндвичи удобно брать без приборов. Блюда привозим в крафт-боксах — достаточно открыть крышки и расставить на столе.</p>
             <ul class="format-list">
               <li><svg class="ic"><use href="#i-check"/></svg><span>Подбор состава под число сотрудников и бюджет</span></li>
               <li><svg class="ic"><use href="#i-check"/></svg><span>Расчёт сметы по заявке без долгого выбора вручную</span></li>
@@ -321,121 +354,97 @@
             </div>
           </article>
         </div>
-
-        <div class="formats-bar reveal">
-          <div class="fb-item"><svg class="ic"><use href="#i-gift"/></svg><div><b>Подача в крафт-боксах</b><span>Блюда выложены и защищены при доставке</span></div></div>
-          <div class="fb-item"><svg class="ic"><use href="#i-clock"/></svg><div><b>Ответ с 9:00 до 22:00</b><span>Ирина отвечает в течение часа после заявки</span></div></div>
-          <div class="fb-item"><svg class="ic"><use href="#i-vk"/></svg><div><b>Форма, телефон и ВК</b><span><a data-phone href="tel:+79669919699">+7 (966) 991-96-99</a> · <a data-vk-msg href="https://vk.me/world_of_food_54" target="_blank" rel="noopener">сообщения ВК</a></span></div></div>
-        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section how" id="how" aria-labelledby="howTitle">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">Как заказать</p>
-        <h2 id="howTitle">Четыре шага до готового стола</h2>
-      </div>
-      <ol class="steps">
-        <li class="reveal"><span class="step-n">1</span><svg class="step-ic"><use href="#i-cart"/></svg><h3>Выберите блюда или заявку</h3><p>Соберите корзину, подберите набор в квизе или оставьте быструю заявку под свой бюджет.</p></li>
-        <li class="reveal"><span class="step-n">2</span><svg class="step-ic"><use href="#i-chat"/></svg><h3>Укажите дату и контакты</h3><p>Передайте дату, число гостей, район и удобный способ связи через форму или ВК.</p></li>
-        <li class="reveal"><span class="step-n">3</span><svg class="step-ic"><use href="#i-phone"/></svg><h3>Согласуйте смету</h3><p>Ирина ответит <span data-reply>в течение часа</span> с <span data-hours>9:00–22:00</span>, уточнит состав и итоговую сумму.</p></li>
-        <li class="reveal"><span class="step-n">4</span><svg class="step-ic"><use href="#i-truck"/></svg><h3>Получите крафт-боксы</h3><p>После предоплаты 50% (или полной оплаты) привезём всё в крафт-боксах к нужному времени.</p></li>
-      </ol>
     </div>
   </section>
 
   <section class="section delivery" id="delivery" aria-labelledby="deliveryTitle">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">Доставка и оплата</p>
-        <h2 id="deliveryTitle">Условия заказа</h2>
+    <div class="wrap delivery-faq-grid">
+      <div class="delivery-col reveal">
+        <div class="section-head">
+          <p class="eyebrow">Доставка и оплата</p>
+          <h2 id="deliveryTitle">Условия заказа</h2>
+        </div>
+        <dl class="terms">
+          <div><dt>Минимальный заказ и сроки</dt><dd>От 3 600 ₽. Оформляем обычно за 24 часа, в праздничные дни — за 3 дня.</dd></div>
+          <div><dt>Доставка по Новосибирску</dt><dd>По тарифу Яндекс Доставки; при заказе от 25 000 ₽ по городу — бесплатно.</dd></div>
+          <div><dt>Академгородок и Бердск</dt><dd>Доставляем в дальние районы, но стоимость выше, чем по центру города.</dd></div>
+          <div><dt>Самовывоз</dt><dd>Ленинский район — точный адрес выдачи Ирина пришлёт после подтверждения заказа.</dd></div>
+          <div class="ny-only"><dt>Новогодние заказы</dt><dd>Принимаем до 27 декабря включительно.</dd></div>
+          <div><dt>Упаковка и подача</dt><dd>Блюда приезжают в крафт-боксах и сразу готовы к подаче на стол.</dd></div>
+          <div><dt>Предоплата и расчёт</dt><dd>Предоплата 50% или полная оплата переводом/наличными; для компаний условия уточняются при согласовании.</dd></div>
+        </dl>
       </div>
-      <div class="terms-grid">
-        <div class="term reveal"><span class="term-k">от 3 600 ₽</span><p>Минимальный заказ</p></div>
-        <div class="term reveal"><span class="term-k">24 часа</span><p>Срок предзаказа. В праздники — 3 дня</p></div>
-        <div class="term reveal"><span class="term-k">от 25 000 ₽</span><p>Бесплатная доставка</p></div>
-        <div class="term reveal"><span class="term-k">50%</span><p>Предоплата — или оплата сразу полностью</p></div>
-      </div>
-      <dl class="terms reveal">
-        <div><dt>Доставка по Новосибирску</dt><dd>По тарифу Яндекс Доставки — стоимость подскажет Ирина при согласовании.</dd></div>
-        <div><dt>Академгородок и Бердск</dt><dd>Доставляем, но это дальние районы — доставка дороже, чем по центру города.</dd></div>
-        <div><dt>Самовывоз</dt><dd>Ленинский район — точный адрес выдачи Ирина пришлёт после подтверждения заказа.</dd></div>
-        <div class="ny-only"><dt>Новогодние заказы</dt><dd>Принимаем до 27 декабря включительно.</dd></div>
-        <div><dt>Упаковка и подача</dt><dd>Блюда приезжают в крафт-боксах и сразу готовы к подаче на стол.</dd></div>
-        <div><dt>Оплата</dt><dd>Переводом или наличными; варианты оплаты от компаний уточняются при согласовании заявки.</dd></div>
-      </dl>
-    </div>
-  </section>
 
-  <section class="section faq" id="faq" aria-labelledby="faqTitle">
-    <div class="wrap faq-wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">Вопросы</p>
-        <h2 id="faqTitle">Частые вопросы</h2>
-      </div>
-      <div class="faq-list">
-        <details><summary>Почему на часть позиций указано «цена от» или «уточняется»?</summary><div class="faq-a"><p>Наборы на компанию, горячее и ряд позиций рассчитываются под ваш объём и пожелания. Итоговую точную смету Ирина называет до внесения предоплаты.</p></div></details>
-        <details><summary>Можно ли заказать фуршет без сборки корзины?</summary><div class="faq-a"><p>Да. Нажмите «Быстрая заявка» на первом экране или в разделе для компаний — укажите дату, число гостей и формат, и Ирина сама предложит варианты меню.</p></div></details>
-        <details><summary>В чём приезжают блюда при доставке?</summary><div class="faq-a"><p>Закуски, салаты и наборы доставляются в аккуратных крафт-боксах, полностью готовыми к подаче — можно сразу ставить на стол.</p></div></details>
-        <details><summary>Сколько стоит доставка в Академгородок и Бердск?</summary><div class="faq-a"><p>Доставка рассчитывается по тарифу Яндекс Доставки и для дальних районов выходит дороже, чем по городу. При заказе от 25 000 ₽ доставка бесплатная.</p></div></details>
-        <details><summary>Какой минимальный заказ и за сколько обращаться?</summary><div class="faq-a"><p>Минимальный заказ — от 3 600 ₽, штучные закуски готовим от 8 шт (мини-сэндвичи — по 4, 8 или 12 шт). Обычно просим оформлять заказ за 24 часа, перед праздниками — за 3 дня.</p></div></details>
-        <details><summary>Есть ли самовывоз и десерты?</summary><div class="faq-a"><p>Самовывоз есть в Ленинском районе (точный адрес Ирина отправляет после подтверждения заказа). Из десертов доступно медовое пирожное от 180 ₽.</p></div></details>
+      <div class="faq-col reveal" id="faq" aria-labelledby="faqTitle">
+        <div class="section-head">
+          <p class="eyebrow">Вопросы</p>
+          <h2 id="faqTitle">Частые вопросы</h2>
+        </div>
+        <div class="faq-list">
+          <details><summary>Почему на часть позиций указано «цена от» или «уточняется»?</summary><div class="faq-a"><p>Наборы на компанию, горячее и часть позиций рассчитываются под ваш объём и пожелания. Итоговую точную смету Ирина называет до внесения предоплаты.</p></div></details>
+          <details><summary>Можно ли заказать фуршет без сборки корзины?</summary><div class="faq-a"><p>Да. Нажмите «Быстрая заявка» на первом экране или в разделе для компаний — укажите дату, число гостей и формат, и Ирина сама предложит варианты меню.</p></div></details>
+          <details><summary>В чём приезжают блюда при доставке?</summary><div class="faq-a"><p>Закуски, салаты и наборы доставляются в аккуратных крафт-боксах, полностью готовыми к подаче — можно сразу ставить на стол.</p></div></details>
+          <details><summary>Сколько стоит доставка в Академгородок и Бердск?</summary><div class="faq-a"><p>Доставка рассчитывается по тарифу Яндекс Доставки и для дальних районов выходит дороже, чем по городу. При заказе от 25 000 ₽ по городу доставка бесплатная.</p></div></details>
+          <details><summary>Какой минимальный заказ и за сколько обращаться?</summary><div class="faq-a"><p>Минимальный заказ — от 3 600 ₽, штучные закуски готовим от 8 шт (мини-сэндвичи — по 4, 8 или 12 шт). Обычно просим оформлять заказ за 24 часа, перед праздниками — за 3 дня.</p></div></details>
+        </div>
       </div>
     </div>
   </section>
+</main>
 
-  <section class="section contacts" id="contacts" aria-labelledby="contactsTitle">
-    <div class="wrap contacts-grid">
-      <div class="reveal">
-        <p class="eyebrow eyebrow-light">Контакты</p>
+<footer class="site-footer" id="contacts" aria-labelledby="contactsTitle">
+  <div class="wrap">
+    <div class="footer-cta-band">
+      <div class="footer-cta-copy">
+        <p class="eyebrow">Контакты и оформление</p>
         <h2 id="contactsTitle">Заказы принимает Ирина</h2>
         <p class="contacts-hours">Ежедневно <span data-hours>9:00–22:00</span>, отвечаем <span data-reply>в течение часа</span></p>
         <div class="contacts-cta">
           <button class="btn btn-primary btn-shine" type="button" data-open-request>Отправить быструю заявку</button>
+          <button class="btn btn-ghost-dark" type="button" data-open-quiz>Подобрать меню</button>
         </div>
       </div>
-      <div class="contacts-actions reveal">
+      <div class="contacts-actions">
         <a class="contact-big" data-phone href="tel:+79669919699"><svg class="ic"><use href="#i-phone"/></svg><span data-phone-text>+7 (966) 991-96-99</span></a>
         <a class="contact-big" data-vk-msg href="https://vk.me/world_of_food_54" target="_blank" rel="noopener"><svg class="ic"><use href="#i-vk"/></svg><span>Написать в сообщения ВК</span></a>
         <a class="contact-sub-link" data-vk href="https://vk.ru/world_of_food_54" target="_blank" rel="noopener">Сообщество vk.ru/world_of_food_54 →</a>
         <div class="contact-extra" id="contactExtra"></div>
       </div>
     </div>
-  </section>
-</main>
 
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div>
-      <img class="footer-logo" src="img/logo-light.svg" alt="World of Food" width="112" height="112" loading="lazy">
-      <p class="footer-mark">World of Food</p>
-      <p class="footer-sub">Фуршетные закуски, салаты и горячее в крафт-боксах с доставкой по Новосибирску</p>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="footer-logo theme-logo" src="img/logo-light.svg" data-logo-dark="img/logo-light.svg" data-logo-light="img/logo.svg" alt="World of Food" width="84" height="84" loading="lazy">
+        <div>
+          <p class="footer-mark">World of Food</p>
+          <p class="footer-sub">Фуршетные закуски, салаты и горячее в крафт-боксах с доставкой по Новосибирску</p>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Разделы">
+        <a href="#boxes">Food box</a>
+        <a href="#menu">Меню</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#sets">Наборы</a>
+        <a href="#newyear" class="ny-only">К Новому году</a>
+        <a href="#about">О нас</a>
+        <a href="#formats">Для компаний и дома</a>
+        <a href="#delivery">Доставка и оплата</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <div class="footer-contacts">
+        <a data-phone href="tel:+79669919699"><span data-phone-text>+7 (966) 991-96-99</span></a>
+        <a data-vk href="https://vk.ru/world_of_food_54" target="_blank" rel="noopener">Сообщество ВКонтакте</a>
+        <a data-vk-msg href="https://vk.me/world_of_food_54" target="_blank" rel="noopener">Сообщения ВК</a>
+        <span>Ежедневно <span data-hours>9:00–22:00</span></span>
+      </div>
     </div>
-    <nav class="footer-nav" aria-label="Разделы">
-      <a href="#menu">Меню</a>
-      <a href="#solutions">Наборы и Food box</a>
-      <a href="#calc">Калькулятор</a>
-      <a href="#newyear" class="ny-only">К Новому году</a>
-      <a href="#about">О нас</a>
-      <a href="#formats">Для компаний и дома</a>
-      <a href="#how">Как заказать</a>
-      <a href="#delivery">Доставка и оплата</a>
-      <a href="#faq">Вопросы</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-    <div class="footer-contacts">
-      <a data-phone href="tel:+79669919699"><span data-phone-text>+7 (966) 991-96-99</span></a>
-      <a data-vk href="https://vk.ru/world_of_food_54" target="_blank" rel="noopener">Сообщество ВКонтакте</a>
-      <a data-vk-msg href="https://vk.me/world_of_food_54" target="_blank" rel="noopener">Сообщения ВК</a>
-      <span>Ежедневно <span data-hours>9:00–22:00</span></span>
+
+    <div class="footer-row">
+      <p>© <span id="year">2026</span> World of Food · Новосибирск</p>
+      <p>Цены «от», итоговая сумма и условия доставки согласуются при подтверждении заказа.</p>
+      <p id="footerLegal" class="footer-legal" hidden></p>
     </div>
-  </div>
-  <div class="wrap footer-row">
-    <p>© <span id="year">2026</span> World of Food · Новосибирск</p>
-    <p>Цены «от», итоговая сумма и условия доставки согласуются при подтверждении заказа.</p>
-    <p id="footerLegal" class="footer-legal" hidden></p>
   </div>
 </footer>
 
@@ -453,23 +462,29 @@
 <div class="drawer-backdrop" id="mnavBackdrop" hidden></div>
 <aside class="mnav" id="mnav" aria-label="Разделы сайта" aria-hidden="true" tabindex="-1">
   <div class="mnav-head">
-    <a class="logo" href="#top"><img class="logo-img" src="img/logo.svg" alt="" width="44" height="44"><span class="logo-text"><span class="logo-mark">World of Food</span><span class="logo-sub">Новосибирск · 54</span></span></a>
+    <a class="logo" href="#top"><img class="logo-img theme-logo" src="img/logo-light.svg" data-logo-dark="img/logo-light.svg" data-logo-light="img/logo.svg" alt="" width="44" height="44"><span class="logo-text"><span class="logo-mark">World of Food</span><span class="logo-sub">Новосибирск · 54</span></span></a>
     <button class="icon-btn" type="button" data-close-nav aria-label="Закрыть"><svg class="ic"><use href="#i-close"/></svg></button>
   </div>
   <div class="mnav-body">
+    <div class="mnav-theme-row">
+      <span>Оформление сайта</span>
+      <button class="theme-toggle theme-toggle-pill" type="button" data-theme-toggle aria-pressed="true">
+        <svg class="ic ic-sun"><use href="#i-sun"/></svg><svg class="ic ic-moon"><use href="#i-moon"/></svg><span data-theme-label>Светлая тема</span>
+      </button>
+    </div>
     <p class="mnav-label">Меню блюд</p>
     <div class="mnav-cats" id="mnavCats"></div>
     <button class="mnav-quiz" type="button" data-open-quiz><svg class="ic"><use href="#i-spark"/></svg><span><b>Подобрать меню за 30 секунд</b><small>Повод, гости, формат — и готовый набор</small></span></button>
     <button class="mnav-quiz mnav-req" type="button" data-open-request><svg class="ic"><use href="#i-chat"/></svg><span><b>Быстрая заявка на расчёт</b><small>Без сборки корзины — укажите дату и гостей</small></span></button>
     <p class="mnav-label">Разделы сайта</p>
     <nav class="mnav-list" aria-label="Разделы">
+      <a href="#boxes"><svg class="ic"><use href="#i-craft"/></svg><span>Food box</span></a>
       <a href="#menu"><svg class="ic"><use href="#i-dish"/></svg><span>Меню блюд</span></a>
-      <a href="#solutions"><svg class="ic"><use href="#i-gift"/></svg><span>Наборы и Food box</span></a>
-      <a href="#calc"><svg class="ic"><use href="#i-calc"/></svg><span>Сколько заказать</span></a>
+      <a href="#calc"><svg class="ic"><use href="#i-calc"/></svg><span>Калькулятор</span></a>
+      <a href="#sets"><svg class="ic"><use href="#i-gift"/></svg><span>Наборы</span></a>
       <a href="#newyear" class="ny-only"><svg class="ic"><use href="#i-snow"/></svg><span>К Новому году</span></a>
       <a href="#about"><svg class="ic"><use href="#i-chef"/></svg><span>О нас</span></a>
       <a href="#formats"><svg class="ic"><use href="#i-brief"/></svg><span>Офис и дом</span></a>
-      <a href="#how"><svg class="ic"><use href="#i-list"/></svg><span>Как заказать</span></a>
       <a href="#delivery"><svg class="ic"><use href="#i-truck"/></svg><span>Доставка и оплата</span></a>
       <a href="#faq"><svg class="ic"><use href="#i-help"/></svg><span>Вопросы</span></a>
       <a href="#contacts"><svg class="ic"><use href="#i-pin"/></svg><span>Контакты</span></a>

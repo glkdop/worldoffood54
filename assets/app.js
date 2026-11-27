@@ -1,4 +1,4 @@
-/* World of Food — логика сайта: меню, фильтры, варианты, быстрая заявка, корзина, подбор меню */
+/* World of Food — логика сайта: темы, меню, фильтры, варианты, быстрая заявка, корзина, подбор меню */
 (function () {
   "use strict";
   var S = window.SETTINGS || {};
@@ -17,9 +17,44 @@
     sset: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* нет */ } }
   };
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var finePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
   var MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
   var ICON = function (id, cls) { return '<svg class="ic' + (cls ? " " + cls : "") + '"><use href="#' + id + '"/></svg>'; };
+
+  /* ================= Переключение темы (Графит / Светлая) ================= */
+  function getTheme() {
+    var attr = document.documentElement.getAttribute("data-theme");
+    return attr === "light" ? "light" : "dark";
+  }
+  function applyTheme(t, persist) {
+    var theme = t === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+    if (persist) {
+      try { localStorage.setItem("wof-theme", theme); } catch (e) { /* хранилище недоступно */ }
+    }
+    var meta = $('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "light" ? "#FAF7F0" : "#161714");
+    $$(".theme-logo").forEach(function (img) {
+      var target = theme === "dark" ? (img.dataset.logoDark || "img/logo-light.svg") : (img.dataset.logoLight || "img/logo.svg");
+      if (img.getAttribute("src") !== target) img.src = target;
+    });
+    $$("[data-theme-toggle]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      btn.setAttribute("aria-label", theme === "dark" ? "Переключить оформление: сейчас графитовая тема" : "Переключить оформление: сейчас светлая тема");
+    });
+    $$("[data-theme-label]").forEach(function (el) {
+      el.textContent = el.closest("#mnav")
+        ? (theme === "dark" ? "Светлая тема" : "Графитовая тема")
+        : (theme === "dark" ? "Светлая" : "Графит");
+    });
+  }
+  function setupTheme() {
+    applyTheme(getTheme(), false);
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-theme-toggle]");
+      if (!btn) return;
+      applyTheme(getTheme() === "dark" ? "light" : "dark", true);
+    });
+  }
 
   /* ================= Индекс блюд ================= */
   var ITEMS = {}, CARDS = [], SETS = {}, BOXES = {};
@@ -122,7 +157,7 @@
       return { g: 38, exact: false };
     }
     if (it.cat === "snacks") {
-      if (n.indexOf("рулетик") >= 0) return { g: 330, exact: false }; // порция 8 шт
+      if (n.indexOf("рулетик") >= 0) return { g: 330, exact: false };
       if (n.indexOf("такос") >= 0 && it.unit === "бокс") return { g: 1100, exact: false };
       if (n.indexOf("круассан") >= 0) return { g: 85, exact: false };
       if (n.indexOf("сэндвич") >= 0) return { g: 70, exact: false };
@@ -234,7 +269,7 @@
   var heroMode = "all";
   var HERO_MODES = {
     all: {
-      lead: "Готовим для корпоративных мероприятий в офисе и домашних праздников. Привозим в крафт-боксах, полностью готовых к подаче на стол.",
+      lead: "Готовим для корпоративных фуршетов в офисе и праздников дома: канапе, тарталетки, салаты, горячее и наборы в крафт-боксах, сразу готовых к подаче.",
       main: "img/menu/lg/brusketta-s-krasnoy-ryboy.webp",
       mainSet: "img/menu/brusketta-s-krasnoy-ryboy.webp 600w, img/menu/lg/brusketta-s-krasnoy-ryboy.webp 1200w",
       mainAlt: "Мини-брускетты с красной рыбой World of Food",
@@ -371,7 +406,7 @@
     return el;
   }
 
-  /* ================= Меню, плитки разделов, вкладки, фильтры, поиск ================= */
+  /* ================= Меню: единая навигация, липкий док, фильтры, поиск ================= */
   var activeCat = null, activeFilter = "all";
   function catCount(cat) {
     var n = setsFor(cat.id).length;
@@ -396,22 +431,23 @@
     M.categories.forEach(function (cat) {
       var n = catCount(cat), thumb = catThumb(cat);
       var btn = document.createElement("button");
-      btn.type = "button"; btn.className = "cat-tile"; btn.dataset.catTile = cat.id; btn.setAttribute("aria-pressed", "false");
+      btn.type = "button"; btn.className = "cat-tile"; btn.id = "tab-" + cat.id;
+      btn.setAttribute("role", "tab"); btn.dataset.catTile = cat.id; btn.setAttribute("aria-selected", "false");
       btn.innerHTML = (thumb ? '<img src="' + thumb + '" alt="" width="80" height="80" loading="lazy">' : "") +
-        '<span class="cat-tile-txt"><b>' + esc(cat.title) + "</b><span>" + n + " " + plural(n, ["позиция", "позиции", "позиций"]) + "</span></span>";
+        '<span class="cat-tile-txt"><b>' + esc(cat.title) + "</b><span>" + n + " <em>" + plural(n, ["позиция", "позиции", "позиций"]) + "</em></span></span>";
       btn.addEventListener("click", function () { setFilter("all"); showCat(cat.id, true); });
       box.appendChild(btn);
     });
-    if ($("#solutions")) {
+    if ($("#sets")) {
       var a = document.createElement("a");
-      a.className = "cat-tile cat-tile-sol"; a.href = "#solutions";
+      a.className = "cat-tile cat-tile-sol"; a.href = "#sets";
       a.innerHTML = '<img src="img/sets/nabor-tartaletok.webp" alt="" width="80" height="80" loading="lazy">' +
-        '<span class="cat-tile-txt"><b>Наборы и Food box</b><span>Готовые решения</span></span>';
+        '<span class="cat-tile-txt"><b>Наборы под гостей</b><span>4 решения ↓</span></span>';
       box.appendChild(a);
     }
   }
   function renderMenu() {
-    var body = $("#menuBody"), tabs = $("#tabs"); if (!body) return;
+    var body = $("#menuBody"); if (!body) return;
     renderCatTiles();
     M.categories.forEach(function (cat) {
       var n = catCount(cat);
@@ -428,35 +464,57 @@
         sec.appendChild(grid);
       });
       body.appendChild(sec);
-      var t = document.createElement("button");
-      t.type = "button"; t.className = "tab"; t.id = "tab-" + cat.id; t.setAttribute("role", "tab"); t.dataset.cat = cat.id;
-      t.innerHTML = "<span>" + esc(cat.title) + '</span><span class="n">' + n + "</span>";
-      t.addEventListener("click", function () { setFilter("all"); showCat(cat.id, true); });
-      tabs.appendChild(t);
     });
     showCat(M.categories[0] && M.categories[0].id, false);
+  }
+  function syncCatTilesUI() {
+    var tiles = $("#catTiles");
+    $$("[data-cat-tile]").forEach(function (b) {
+      var on = activeFilter === "all" && b.dataset.catTile === activeCat;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      if (on && tiles && tiles.scrollWidth > tiles.clientWidth) {
+        tiles.scrollTo({ left: b.getBoundingClientRect().left - tiles.getBoundingClientRect().left + tiles.scrollLeft - 12, behavior: reduceMotion ? "auto" : "smooth" });
+      }
+    });
   }
   function showCat(id, scroll) {
     activeCat = id;
     $$(".cat").forEach(function (s) { s.classList.toggle("active", s.id === "cat-" + id); });
     $$("#mnavCats button").forEach(function (b) { b.classList.toggle("active", b.dataset.cat === id); });
-    $$("[data-cat-tile]").forEach(function (b) {
-      var on = activeFilter === "all" && b.dataset.catTile === id;
-      b.classList.toggle("is-active", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    $$(".tab").forEach(function (t) {
-      var on = activeFilter === "all" && t.dataset.cat === id;
-      t.setAttribute("aria-selected", on ? "true" : "false");
-      if (on && t.parentNode.scrollWidth > t.parentNode.clientWidth) {
-        var pr = t.parentNode;
-        pr.scrollTo({ left: t.getBoundingClientRect().left - pr.getBoundingClientRect().left + pr.scrollLeft - 12, behavior: reduceMotion ? "auto" : "smooth" });
-      }
-    });
-    var input = $("#menuSearch");
-    if (input && input.value) { input.value = ""; $("#searchResults").hidden = true; }
+    syncCatTilesUI();
+    var input = $("#menuSearch"), clr = $("#menuSearchClear");
+    if (input && input.value) { input.value = ""; if (clr) clr.hidden = true; $("#searchResults").hidden = true; }
     syncMenuView();
-    if (scroll) { var m = $(".menu-layout"), top = m.getBoundingClientRect().top; if (top < 0 || top > innerHeight * .6) window.scrollTo({ top: scrollY + top - 90, behavior: reduceMotion ? "auto" : "smooth" }); }
+    if (scroll) {
+      var sent = $("#menuSentinel") || $("#menu");
+      if (sent) {
+        var top = sent.getBoundingClientRect().top;
+        if (top < headerOffset() - 10 || top > innerHeight * 0.65) {
+          window.scrollTo({ top: Math.max(0, scrollY + top - headerOffset() - 6), behavior: reduceMotion ? "auto" : "smooth" });
+        }
+      }
+    }
+  }
+  function setupMenuDockSticky() {
+    var dock = $("#menuDock"), sent = $("#menuSentinel"), bridge = $("#menuBridge"), menu = $("#menu");
+    if (!dock || !sent || !menu) return;
+    var stuck = false;
+    function upd() {
+      var hh = ($(".site-header") ? $(".site-header").offsetHeight : 60);
+      var sr = sent.getBoundingClientRect().top;
+      var endRef = bridge ? bridge.getBoundingClientRect().top : menu.getBoundingClientRect().bottom;
+      var inside = endRef > hh + 125;
+      var next = stuck ? (sr <= hh + 18 && inside) : (sr <= hh && inside);
+      if (next !== stuck) {
+        stuck = next;
+        dock.classList.toggle("is-stuck", stuck);
+        if (stuck) syncCatTilesUI();
+      }
+    }
+    window.addEventListener("scroll", upd, { passive: true });
+    window.addEventListener("resize", upd, { passive: true });
+    upd();
   }
   function syncMenuView() {
     var searchVal = ($("#menuSearch") && $("#menuSearch").value.trim()) || "";
@@ -474,12 +532,7 @@
   function setFilter(tag) {
     activeFilter = tag;
     $$(".fchip").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.filter === tag ? "true" : "false"); });
-    $$(".tab").forEach(function (t) { t.setAttribute("aria-selected", tag === "all" && t.dataset.cat === activeCat ? "true" : "false"); });
-    $$("[data-cat-tile]").forEach(function (b) {
-      var on = tag === "all" && b.dataset.catTile === activeCat;
-      b.classList.toggle("is-active", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-    });
+    syncCatTilesUI();
     var out = $("#filterResults");
     if (tag === "all") { out.innerHTML = ""; syncMenuView(); return; }
     var matched = CARDS.filter(function (e) { return cardMatchesFilter(e.card, e.cat.id, tag); });
@@ -504,7 +557,8 @@
       });
       out.appendChild(grid);
     }
-    var input = $("#menuSearch"); if (input && input.value) input.value = "";
+    var input = $("#menuSearch"), clr = $("#menuSearchClear");
+    if (input && input.value) { input.value = ""; if (clr) clr.hidden = true; }
     syncMenuView();
   }
   function setupFilters() {
@@ -527,7 +581,7 @@
     var el = document.createElement("article");
     el.className = "card";
     var media = photo
-      ? '<a class="card-media" href="#boxes" aria-label="Перейти к ' + esc(b.title) + '"><img loading="lazy" decoding="async" width="600" height="600" alt="' + esc(b.title) + '" src="' + photo + '"><span class="badges"><span class="badge badge-set">Food box</span></span><span class="card-peek">К набору</span></a>'
+      ? '<a class="card-media" href="#boxes" aria-label="Перейти к ' + esc(b.title) + '"><img loading="lazy" decoding="async" width="600" height="600" alt="' + esc(b.title) + '" src="' + photo + '"><span class="badges"><span class="badge badge-set">Food box</span></span><span class="card-peek">К боксам</span></a>'
       : '<a class="card-media" href="#boxes" aria-label="Перейти к ' + esc(b.title) + '"><span class="placeholder">' + ICON("i-box") + "Food box</span></a>";
     var pp = effectivePrice(ITEMS[b.id]);
     var priceHtml = pp ? "от " + fmt(pp.from) + " ₽ <small>за бокс</small>" : "Цена уточняется";
@@ -550,39 +604,43 @@
     return el;
   }
   function setupSearch() {
-    var input = $("#menuSearch"), out = $("#searchResults"), timer, label = input && input.closest(".search");
+    var input = $("#menuSearch"), out = $("#searchResults"), clr = $("#menuSearchClear"), timer, label = input && input.closest(".search");
     if (!input) return;
-    label.addEventListener("click", function () { label.classList.add("open"); input.focus(); });
+    function runSearch() {
+      if (clr) clr.hidden = !input.value;
+      var q = norm(input.value.trim());
+      if (q.length < 2) { out.innerHTML = ""; syncMenuView(); return; }
+      var words = q.split(/\s+/);
+      var found = CARDS.filter(function (e) {
+        var txt = e.card.name + " " + (e.card.variants ? e.card.variants.map(function (v) { return v.name; }).join(" ") : "") + " " + e.cat.title + " " + (e.group.title || "");
+        return words.every(function (w) { return norm(txt).indexOf(w) >= 0; });
+      });
+      var foundSets = (S.sets || []).filter(function (s) {
+        return words.every(function (w) { return norm(s.title + " " + s.text + " набор на компанию").indexOf(w) >= 0; });
+      });
+      var foundBoxes = (S.boxes || []).filter(function (b) {
+        if (!ITEMS[b.id]) return false;
+        var txt = b.title + " " + (b.tagline || "") + " " + (b.items || []).join(" ") + " food box бокс горячее";
+        return words.every(function (w) { return norm(txt).indexOf(w) >= 0; });
+      });
+      var totalFound = found.length + foundSets.length + foundBoxes.length;
+      out.innerHTML = '<p class="group-title">Найдено: ' + totalFound + "</p>";
+      if (!totalFound) out.innerHTML += '<p class="search-empty">Ничего не нашли. Попробуйте другое слово или оставьте быструю заявку — Ирина подберёт блюда.</p>';
+      var grid = document.createElement("div"); grid.className = "grid";
+      foundBoxes.forEach(function (b) { grid.appendChild(renderBoxSearchCard(b)); });
+      foundSets.forEach(function (s) { grid.appendChild(renderSetCard(s)); });
+      found.forEach(function (e) { grid.appendChild(renderCard(e.card)); });
+      out.appendChild(grid);
+      syncMenuView();
+    }
+    label.addEventListener("click", function (e) { if (e.target.closest("#menuSearchClear")) return; label.classList.add("open"); input.focus(); });
     input.addEventListener("blur", function () { if (!input.value) label.classList.remove("open"); });
     input.addEventListener("input", function () {
+      if (clr) clr.hidden = !input.value;
       clearTimeout(timer);
-      timer = setTimeout(function () {
-        var q = norm(input.value.trim());
-        if (q.length < 2) { out.innerHTML = ""; syncMenuView(); return; }
-        var words = q.split(/\s+/);
-        var found = CARDS.filter(function (e) {
-          var txt = e.card.name + " " + (e.card.variants ? e.card.variants.map(function (v) { return v.name; }).join(" ") : "") + " " + e.cat.title + " " + (e.group.title || "");
-          return words.every(function (w) { return norm(txt).indexOf(w) >= 0; });
-        });
-        var foundSets = (S.sets || []).filter(function (s) {
-          return words.every(function (w) { return norm(s.title + " " + s.text + " набор на компанию").indexOf(w) >= 0; });
-        });
-        var foundBoxes = (S.boxes || []).filter(function (b) {
-          if (!ITEMS[b.id]) return false;
-          var txt = b.title + " " + (b.tagline || "") + " " + (b.items || []).join(" ") + " food box бокс горячее";
-          return words.every(function (w) { return norm(txt).indexOf(w) >= 0; });
-        });
-        var totalFound = found.length + foundSets.length + foundBoxes.length;
-        out.innerHTML = '<p class="group-title">Найдено: ' + totalFound + "</p>";
-        if (!totalFound) out.innerHTML += '<p class="search-empty">Ничего не нашли. Попробуйте другое слово или оставьте быструю заявку — Ирина подберёт блюда.</p>';
-        var grid = document.createElement("div"); grid.className = "grid";
-        foundBoxes.forEach(function (b) { grid.appendChild(renderBoxSearchCard(b)); });
-        foundSets.forEach(function (s) { grid.appendChild(renderSetCard(s)); });
-        found.forEach(function (e) { grid.appendChild(renderCard(e.card)); });
-        out.appendChild(grid);
-        syncMenuView();
-      }, 150);
+      timer = setTimeout(runSearch, 150);
     });
+    if (clr) clr.addEventListener("click", function (e) { e.stopPropagation(); input.value = ""; clr.hidden = true; out.innerHTML = ""; syncMenuView(); label.classList.remove("open"); });
   }
 
   /* ================= Готовые наборы ================= */
@@ -621,7 +679,7 @@
     });
   }
 
-  /* ================= Food box ================= */
+  /* ================= Food box (1 горизонтальная линия до меню) ================= */
   function renderBoxes() {
     var grid = $("#boxesGrid"), sec = $("#boxes"); if (!grid) return;
     var list = (S.boxes || []).filter(function (b) { return ITEMS[b.id]; });
@@ -633,15 +691,15 @@
       var el = document.createElement("article");
       el.className = "box-card reveal"; el.style.setProperty("--rd", (i * 0.08) + "s");
       el.innerHTML = '<div class="box-media"><div class="box-tray n' + cells.length + '">' + cells.join("") + '</div><span class="box-num">' + esc(b.title.replace(/^Food box\s*/, "")) + "</span></div>" +
-        '<div class="box-body"><p class="box-kicker">' + esc(b.title) + "</p><h4>" + esc(b.tagline || "") + "</h4>" +
+        '<div class="box-body"><div class="box-title-row"><div><p class="box-kicker">' + esc(b.title) + "</p><h4>" + esc(b.tagline || "") + "</h4></div></div>" +
         '<ul class="box-list">' + (b.items || []).map(function (x) { return "<li>" + ICON("i-check") + "<span>" + esc(x) + "</span></li>"; }).join("") + "</ul>" +
-        '<div class="box-price"><b>' + (pp ? "от " + fmt(pp.from) + " ₽ за бокс" : "Цена уточняется") + "</b><span>" + (b.guestsHint ? esc(b.guestsHint) : "рассчитаем под число гостей и боксов") + "</span></div>" +
-        '<div class="box-foot"><div class="box-ctrl"></div><button class="btn btn-link" type="button" data-open-request data-req-item="' + esc(b.title + (b.tagline ? " (" + b.tagline + ")" : "")) + '">Запрос</button></div></div>';
+        '<div class="box-foot-bar"><div class="box-price' + (pp ? "" : " is-req") + '"><b>' + (pp ? "от " + fmt(pp.from) + " ₽" : "Цена уточняется") + "</b><span>" + (b.guestsHint ? esc(b.guestsHint) : "под число гостей") + '</span></div>' +
+        '<div class="box-actions"><div class="box-ctrl"></div><button class="btn btn-link" type="button" data-open-request data-req-item="' + esc(b.title + (b.tagline ? " (" + b.tagline + ")" : "")) + '">Запрос</button></div></div></div>';
       var ctrl = $(".box-ctrl", el), firstImg = $(".box-cell img", el), photoSrc = photos.length ? imgSrc(photos[0]) : null;
       function upd() {
         var q = qtyOf(b.id);
         ctrl.innerHTML = q
-          ? '<div class="stepper" role="group" aria-label="Количество боксов"><button type="button" data-d="-1" aria-label="Меньше">' + ICON("i-minus") + "</button><span class=\"q\">" + q + " " + plural(q, ["бокс", "бокса", "боксов"]) + '</span><button type="button" data-d="1" aria-label="Больше">' + ICON("i-plus") + "</button></div>"
+          ? '<div class="stepper" role="group" aria-label="Количество боксов"><button type="button" data-d="-1" aria-label="Меньше">' + ICON("i-minus") + '</button><span class="q">' + q + " " + plural(q, ["бокс", "бокса", "боксов"]) + '</span><button type="button" data-d="1" aria-label="Больше">' + ICON("i-plus") + "</button></div>"
           : '<button class="btn btn-primary btn-sm btn-shine" type="button" data-add>' + ICON("i-plus") + " В корзину</button>";
       }
       ctrl.addEventListener("click", function (e) {
@@ -651,6 +709,12 @@
       });
       cardUpdaters.push(upd); upd();
       grid.appendChild(el);
+    });
+    $$("[data-boxes-scroll]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var dir = +btn.dataset.boxesScroll || 1;
+        grid.scrollBy({ left: dir * 280, behavior: reduceMotion ? "auto" : "smooth" });
+      });
     });
   }
 
@@ -1379,12 +1443,12 @@
     var n = $("#mnav"); if (!n) return;
     var cats = $("#mnavCats");
     M.categories.forEach(function (cat) {
-      var cnt = setsFor(cat.id).length; cat.groups.forEach(function (g) { cnt += g.cards.filter(function (c) { return !c.placeholder; }).length; });
+      var cnt = catCount(cat);
       var b = document.createElement("button"); b.type = "button"; b.dataset.cat = cat.id;
       b.innerHTML = "<span>" + esc(cat.title) + '</span><span class="n">' + cnt + "</span>";
       b.addEventListener("click", function () {
         closeNav();
-        setTimeout(function () { setFilter("all"); showCat(cat.id, false); var m = $(".menu-layout"); if (m) window.scrollTo({ top: scrollY + m.getBoundingClientRect().top - headerOffset(), behavior: reduceMotion ? "auto" : "smooth" }); setHash("menu"); }, 160);
+        setTimeout(function () { setFilter("all"); showCat(cat.id, true); setHash("menu"); }, 160);
       });
       cats.appendChild(b);
     });
@@ -1448,12 +1512,11 @@
     if ($("#year")) $("#year").textContent = new Date().getFullYear();
 
     var extra = "", fx = "";
-    if (S.telegram) { extra += '<a class="btn btn-ghost" href="' + esc(S.telegram) + '" target="_blank" rel="noopener">Telegram</a>'; fx += '<a class="fab-item" href="' + esc(S.telegram) + '" target="_blank" rel="noopener">' + ICON("i-chat") + "<span><b>Telegram</b><small>написать</small></span></a>"; }
-    if (S.max) { extra += '<a class="btn btn-ghost" href="' + esc(S.max) + '" target="_blank" rel="noopener">MAX</a>'; fx += '<a class="fab-item" href="' + esc(S.max) + '" target="_blank" rel="noopener">' + ICON("i-chat") + "<span><b>MAX</b><small>написать</small></span></a>"; }
+    if (S.telegram) { extra += '<a class="btn btn-ghost-dark btn-sm" href="' + esc(S.telegram) + '" target="_blank" rel="noopener">Telegram</a>'; fx += '<a class="fab-item" href="' + esc(S.telegram) + '" target="_blank" rel="noopener">' + ICON("i-chat") + "<span><b>Telegram</b><small>написать</small></span></a>"; }
+    if (S.max) { extra += '<a class="btn btn-ghost-dark btn-sm" href="' + esc(S.max) + '" target="_blank" rel="noopener">MAX</a>'; fx += '<a class="fab-item" href="' + esc(S.max) + '" target="_blank" rel="noopener">' + ICON("i-chat") + "<span><b>MAX</b><small>написать</small></span></a>"; }
     if ($("#contactExtra")) $("#contactExtra").innerHTML = extra;
     if ($("#fabExtra")) $("#fabExtra").innerHTML = fx;
 
-    // Точка подключения документов 152-ФЗ (заполняется на Этапе 2B в settings.legal)
     var leg = S.legal || {}, links = [];
     if (leg.privacyUrl) links.push('<a href="' + esc(leg.privacyUrl) + '">Политика конфиденциальности</a>');
     if (leg.consentUrl) links.push('<a href="' + esc(leg.consentUrl) + '">Согласие на обработку ПДн</a>');
@@ -1472,11 +1535,13 @@
     }
   }
 
+  setupTheme();
   applySettings();
   setupHeroSwitch();
   renderSets();
   renderBoxes();
   renderMenu();
+  setupMenuDockSticky();
   setupFilters();
   setupSearch();
   setupCart();
@@ -1495,5 +1560,5 @@
   setupReveal();
   setupFaq();
   renderCart();
-  window.WOF = { cart: function () { return cart; }, ITEMS: ITEMS, orderText: orderText, orderLink: orderLink, openQuiz: openQuiz, openQV: openQV, openQuickRequest: openQuickRequest, setFilter: setFilter, CARDS: CARDS };
+  window.WOF = { cart: function () { return cart; }, ITEMS: ITEMS, orderText: orderText, orderLink: orderLink, openQuiz: openQuiz, openQV: openQV, openQuickRequest: openQuickRequest, setFilter: setFilter, CARDS: CARDS, setTheme: function (t) { applyTheme(t, true); } };
 })();
