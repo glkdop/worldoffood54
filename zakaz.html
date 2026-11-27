@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="ru" data-theme="dark">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Заказ — World of Food</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#161714">
+<meta name="theme-color" content="#FAF7F0">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script>
   document.documentElement.className += " js";
   (function () {
-    var t = "dark";
+    var t = "light";
     try { var s = localStorage.getItem("wof-theme"); if (s === "light" || s === "dark") t = s; } catch (e) {}
     document.documentElement.setAttribute("data-theme", t);
     var m = document.querySelector('meta[name="theme-color"]');
@@ -50,11 +50,11 @@
 <header class="site-header">
   <div class="wrap header-row">
     <a class="logo" href="index.html">
-      <img class="logo-img theme-logo" src="img/logo-light.svg" data-logo-dark="img/logo-light.svg" data-logo-light="img/logo.svg" alt="" width="54" height="54">
+      <img class="logo-img theme-logo" src="img/logo.svg" data-logo-dark="img/logo-light.svg" data-logo-light="img/logo.svg" alt="" width="54" height="54">
       <span class="logo-text"><span class="logo-mark">World of Food</span><span class="logo-sub">Накладная заказа</span></span>
     </a>
-    <button class="theme-toggle" type="button" id="zThemeToggle" aria-pressed="true" aria-label="Переключить тему оформления">
-      <svg class="ic ic-sun"><use href="#i-sun"/></svg><svg class="ic ic-moon"><use href="#i-moon"/></svg><span class="theme-toggle-lbl" id="zThemeLabel">Светлая</span>
+    <button class="theme-toggle" type="button" id="zThemeToggle" aria-pressed="false" aria-label="Переключить оформление: сейчас светлая тема">
+      <svg class="ic ic-sun"><use href="#i-sun"/></svg><svg class="ic ic-moon"><use href="#i-moon"/></svg><span class="theme-toggle-lbl" id="zThemeLabel">Графит</span>
     </button>
   </div>
 </header>
@@ -78,7 +78,7 @@
     }
     if(lbl)lbl.textContent=t==="dark"?"Светлая":"Графит";
   }
-  syncZTheme(document.documentElement.getAttribute("data-theme")||"dark");
+  syncZTheme(document.documentElement.getAttribute("data-theme")||"light");
   var zt=document.getElementById("zThemeToggle");
   if(zt)zt.addEventListener("click",function(){
     var next=(document.documentElement.getAttribute("data-theme")==="dark")?"light":"dark";

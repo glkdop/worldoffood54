@@ -20,10 +20,10 @@
   var MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
   var ICON = function (id, cls) { return '<svg class="ic' + (cls ? " " + cls : "") + '"><use href="#' + id + '"/></svg>'; };
 
-  /* ================= Переключение темы (Графит / Светлая) ================= */
+  /* ================= Переключение темы (Светлая по умолчанию / Графит) ================= */
   function getTheme() {
     var attr = document.documentElement.getAttribute("data-theme");
-    return attr === "light" ? "light" : "dark";
+    return attr === "dark" ? "dark" : "light";
   }
   function applyTheme(t, persist) {
     var theme = t === "light" ? "light" : "dark";
@@ -269,28 +269,34 @@
   var heroMode = "all";
   var HERO_MODES = {
     all: {
-      lead: "Готовим для корпоративных фуршетов в офисе и праздников дома: канапе, тарталетки, салаты, горячее и наборы в крафт-боксах, сразу готовых к подаче.",
+      lead: "Берём на себя весь стол — от фуршетных канапе, брускетт и салатов до горячих боксов. Блюда приезжают в крафт-боксах готовыми к подаче: вам остаётся только открыть коробки и встретить гостей.",
       main: "img/menu/lg/brusketta-s-krasnoy-ryboy.webp",
       mainSet: "img/menu/brusketta-s-krasnoy-ryboy.webp 600w, img/menu/lg/brusketta-s-krasnoy-ryboy.webp 1200w",
       mainAlt: "Мини-брускетты с красной рыбой World of Food",
-      sub: "img/menu/shashlychok-iz-krevetok-s-ananasom.webp",
-      subAlt: "Горячие шашлычки из тигровых креветок World of Food"
+      sub1: "img/menu/assorti-syrnoe.webp",
+      sub1Alt: "Сырное ассорти с виноградом, орехами и мёдом",
+      sub2: "img/menu/shashlychok-iz-krevetok-s-ananasom.webp",
+      sub2Alt: "Горячие шашлычки из тигровых креветок World of Food"
     },
     corp: {
-      lead: "Фуршет в офис, деловую встречу или корпоратив: канапе, брускетты, тарталетки и мини-круассаны в крафт-боксах — удобно подать без приборов. Поможем рассчитать смету.",
+      lead: "Фуршет в офис, на переговоры или корпоратив — всё продумано без посуды и лишних хлопот. Привезём аккуратные канапе, брускетты и круассаны в крафт-боксах и поможем составить смету.",
       main: "img/menu/lg/mini-kruassan-s-rostbifom.webp",
       mainSet: "img/menu/mini-kruassan-s-rostbifom.webp 600w, img/menu/lg/mini-kruassan-s-rostbifom.webp 1200w",
       mainAlt: "Мини-круассаны с ростбифом для офиса и фуршета",
-      sub: "img/menu/kanape-s-syrom-bri-i-klubnikoy.webp",
-      subAlt: "Канапе с сыром Бри и клубникой"
+      sub1: "img/menu/kanape-s-syrom-bri-i-klubnikoy.webp",
+      sub1Alt: "Канапе с сыром Бри и клубникой",
+      sub2: "img/menu/mini-tartaletka-s-krasnoy-ikroy.webp",
+      sub2Alt: "Мини-тарталетка с красной икрой для фуршета"
     },
     home: {
-      lead: "Для семейного застолья и праздников: классические и авторские салаты, закуски и горячие боксы, чтобы не стоять у плиты. Доставка или самовывоз в Ленинском районе.",
+      lead: "Праздничный стол без часов у плиты — домашние и авторские салаты, закуски и горячие боксы уже готовы к подаче. Доставим по городу или подготовим самовывоз в Ленинском районе.",
       main: "img/menu/lg/olive-s-govyadinoy.webp",
       mainSet: "img/menu/olive-s-govyadinoy.webp 600w, img/menu/lg/olive-s-govyadinoy.webp 1200w",
       mainAlt: "Салат Оливье с говядиной для домашнего стола",
-      sub: "img/menu/mini-profitroli-s-ikroy.webp",
-      subAlt: "Мини-профитроли с икрой"
+      sub1: "img/menu/mini-profitroli-s-ikroy.webp",
+      sub1Alt: "Мини-профитроли с икрой",
+      sub2: "img/menu/ruletiki-iz-baklazhanov-s-syrnym-mussom.webp",
+      sub2Alt: "Рулетики из баклажанов с сырным муссом"
     }
   };
   function setupHeroSwitch() {
@@ -300,10 +306,11 @@
         heroMode = b.dataset.heroMode || "all";
         btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
         var m = HERO_MODES[heroMode] || HERO_MODES.all;
-        var lead = $("#heroLead"), im1 = $("#heroImgMain"), im2 = $("#heroImgSub");
+        var lead = $("#heroLead"), im1 = $("#heroImgMain"), im2 = $("#heroImgSub1"), im3 = $("#heroImgSub2");
         if (lead) lead.textContent = m.lead;
         if (im1) { im1.src = m.main; im1.srcset = m.mainSet; im1.alt = m.mainAlt; }
-        if (im2) { im2.src = m.sub; im2.alt = m.subAlt; }
+        if (im2) { im2.src = m.sub1; im2.alt = m.sub1Alt; }
+        if (im3) { im3.src = m.sub2; im3.alt = m.sub2Alt; }
         var reqBtn = $("#heroReqBtn");
         if (reqBtn) reqBtn.dataset.openRequest = heroMode === "all" ? "" : heroMode;
       });
@@ -487,9 +494,9 @@
     if (input && input.value) { input.value = ""; if (clr) clr.hidden = true; $("#searchResults").hidden = true; }
     syncMenuView();
     if (scroll) {
-      var sent = $("#menuSentinel") || $("#menu");
-      if (sent) {
-        var top = sent.getBoundingClientRect().top;
+      var slot = $("#menuDockSlot") || $("#menu");
+      if (slot) {
+        var top = slot.getBoundingClientRect().top;
         if (top < headerOffset() - 10 || top > innerHeight * 0.65) {
           window.scrollTo({ top: Math.max(0, scrollY + top - headerOffset() - 6), behavior: reduceMotion ? "auto" : "smooth" });
         }
@@ -497,23 +504,50 @@
     }
   }
   function setupMenuDockSticky() {
-    var dock = $("#menuDock"), sent = $("#menuSentinel"), bridge = $("#menuBridge"), menu = $("#menu");
-    if (!dock || !sent || !menu) return;
-    var stuck = false;
+    var slot = $("#menuDockSlot"), dock = $("#menuDock"), bridge = $("#menuBridge"), menu = $("#menu"), header = $(".site-header");
+    if (!slot || !dock || !menu) return;
+    var stuck = false, restH = dock.offsetHeight || 0;
+    function measure() {
+      if (stuck) {
+        dock.classList.remove("is-stuck");
+        restH = dock.offsetHeight || restH;
+        slot.style.height = restH + "px";
+        dock.classList.add("is-stuck");
+      } else {
+        slot.style.height = "";
+        restH = dock.offsetHeight || restH;
+      }
+    }
     function upd() {
-      var hh = ($(".site-header") ? $(".site-header").offsetHeight : 60);
-      var sr = sent.getBoundingClientRect().top;
+      var hh = header ? Math.round(header.getBoundingClientRect().bottom) : 60;
+      var slotTop = slot.getBoundingClientRect().top;
       var endRef = bridge ? bridge.getBoundingClientRect().top : menu.getBoundingClientRect().bottom;
-      var inside = endRef > hh + 125;
-      var next = stuck ? (sr <= hh + 18 && inside) : (sr <= hh && inside);
+      var inZone = endRef > hh + 135;
+      var next = stuck ? (slotTop <= hh + 12 && inZone) : (slotTop <= hh && inZone);
       if (next !== stuck) {
-        stuck = next;
-        dock.classList.toggle("is-stuck", stuck);
-        if (stuck) syncCatTilesUI();
+        if (next) {
+          restH = dock.offsetHeight || restH;
+          if (restH) slot.style.height = restH + "px";
+          dock.style.top = hh + "px";
+          dock.classList.add("is-stuck");
+          stuck = true;
+          syncCatTilesUI();
+        } else {
+          dock.classList.remove("is-stuck");
+          dock.style.top = "";
+          slot.style.height = "";
+          stuck = false;
+        }
+      } else if (stuck) {
+        dock.style.top = hh + "px";
       }
     }
     window.addEventListener("scroll", upd, { passive: true });
-    window.addEventListener("resize", upd, { passive: true });
+    window.addEventListener("resize", function () { measure(); upd(); }, { passive: true });
+    if (header) header.addEventListener("transitionend", upd);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { measure(); upd(); });
+    }
     upd();
   }
   function syncMenuView() {

@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="ru" data-theme="dark">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>World of Food — фуршеты, закуски и салаты с доставкой в Новосибирске</title>
-<meta name="description" content="Фуршеты для офиса и корпоративов, закуски, салаты, горячее и наборы на компанию в крафт-боксах с доставкой по Новосибирску, в Академгородок и Бердск. Стаж более 10 лет.">
-<meta name="theme-color" content="#161714">
+<title>World of Food — кейтеринг, фуршеты и салаты с доставкой в Новосибирске</title>
+<meta name="description" content="Кейтеринг в Новосибирске: фуршеты для офиса и корпоративов, закуски, салаты, горячее и наборы на компанию в крафт-боксах. Доставка по городу, в Академгородок и Бердск. Стаж более 10 лет.">
+<meta name="theme-color" content="#FAF7F0">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="World of Food — фуршеты и праздничный стол в Новосибирске">
+<meta property="og:title" content="World of Food — кейтеринг и праздничный стол в Новосибирске">
 <meta property="og:description" content="Закуски, салаты, горячее и готовые наборы в крафт-боксах для офиса, корпоративов и домашних праздников.">
 <meta property="og:image" content="https://glkdop.github.io/worldoffood54/img/og.jpg">
 <meta property="og:url" content="https://glkdop.github.io/worldoffood54/">
@@ -20,7 +20,7 @@
 <script>
   document.documentElement.className += " js";
   (function () {
-    var t = "dark";
+    var t = "light";
     try { var s = localStorage.getItem("wof-theme"); if (s === "light" || s === "dark") t = s; } catch (e) {}
     document.documentElement.setAttribute("data-theme", t);
     var m = document.querySelector('meta[name="theme-color"]');
@@ -87,7 +87,7 @@
 <header class="site-header" id="top">
   <div class="wrap header-row">
     <a class="logo" href="#top" aria-label="World of Food — на главную">
-      <img class="logo-img theme-logo" src="img/logo-light.svg" data-logo-dark="img/logo-light.svg" data-logo-light="img/logo.svg" alt="" width="50" height="50">
+      <img class="logo-img theme-logo" src="img/logo.svg" data-logo-dark="img/logo-light.svg" data-logo-light="img/logo.svg" alt="" width="50" height="50">
       <span class="logo-text"><span class="logo-mark">World of Food</span><span class="logo-sub" id="brandSub">Новосибирск · 54</span></span>
     </a>
     <nav class="nav" aria-label="Разделы">
@@ -95,12 +95,12 @@
       <a href="#menu">Меню</a>
       <a href="#calc">Наборы и расчёт</a>
       <a href="#newyear" class="ny-only">Новый год</a>
-      <a href="#about">О нас</a>
+      <a href="#formats">Форматы</a>
       <a href="#delivery">Условия</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <button class="theme-toggle" type="button" id="themeToggle" data-theme-toggle aria-pressed="true" aria-label="Переключить оформление: сейчас графитовая тема">
-      <svg class="ic ic-sun"><use href="#i-sun"/></svg><svg class="ic ic-moon"><use href="#i-moon"/></svg><span class="theme-toggle-lbl" data-theme-label>Светлая</span>
+    <button class="theme-toggle" type="button" id="themeToggle" data-theme-toggle aria-pressed="false" aria-label="Переключить оформление: сейчас светлая тема">
+      <svg class="ic ic-sun"><use href="#i-sun"/></svg><svg class="ic ic-moon"><use href="#i-moon"/></svg><span class="theme-toggle-lbl" data-theme-label>Графит</span>
     </button>
     <a class="header-phone" data-phone href="tel:+79669919699"><svg class="ic"><use href="#i-phone"/></svg><span data-phone-text>+7 (966) 991-96-99</span></a>
     <button class="cart-btn" type="button" data-open-cart aria-label="Открыть корзину">
@@ -114,11 +114,12 @@
   <section class="hero" id="hero" aria-labelledby="heroTitle">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <div class="hero-top-meta hero-in" style="--i:0">
-          <span class="hero-pill">World of Food · Стаж 10+ лет · Новосибирск</span>
+        <div class="hero-brand-proof hero-in" style="--i:0">
+          <p class="eyebrow">World of Food · Новосибирск</p>
+          <p class="big-num hero-big-num"><b>10+</b><span>лет в&nbsp;кейтеринге</span></p>
         </div>
-        <h1 id="heroTitle" class="hero-in" style="--i:1">Фуршеты, закуски и&nbsp;салаты с&nbsp;доставкой по&nbsp;Новосибирску</h1>
-        <p class="lead hero-in" id="heroLead" style="--i:2">Готовим для корпоративных фуршетов в офисе и праздников дома: канапе, тарталетки, салаты, горячее и наборы в крафт-боксах, сразу готовых к подаче.</p>
+        <h1 id="heroTitle" class="hero-in" style="--i:1"><span class="hero-catering">Кейтеринг</span> для офиса и&nbsp;дома</h1>
+        <p class="lead hero-in" id="heroLead" style="--i:2">Берём на себя весь стол — от фуршетных канапе, брускетт и салатов до горячих боксов. Блюда приезжают в крафт-боксах готовыми к подаче: вам остаётся только открыть коробки и встретить гостей.</p>
         <div class="hero-switch hero-in" style="--i:3" role="group" aria-label="Сценарий праздника">
           <button type="button" class="hs-btn" data-hero-mode="all" aria-pressed="true">Все форматы</button>
           <button type="button" class="hs-btn" data-hero-mode="corp" aria-pressed="false">В офис и на корпоратив</button>
@@ -127,14 +128,25 @@
         <div class="hero-cta hero-in" style="--i:4">
           <a class="btn btn-primary btn-shine" href="#menu">Смотреть меню <svg class="ic"><use href="#i-arrow"/></svg></a>
           <button class="btn btn-ghost" type="button" data-open-request id="heroReqBtn"><svg class="ic"><use href="#i-spark"/></svg> Быстрая заявка</button>
+          <a class="btn btn-link hero-vk-link" data-vk href="https://vk.ru/world_of_food_54" target="_blank" rel="noopener"><svg class="ic"><use href="#i-vk"/></svg> ВКонтакте</a>
         </div>
+        <ul class="trust hero-trust hero-in" style="--i:5">
+          <li><svg class="trust-ic"><use href="#i-chef"/></svg><div><h3>Авторские рецепты</h3><p>От оливье и «Шубы» до брускетт, профитролей и горячих шашлычков.</p></div></li>
+          <li><svg class="trust-ic"><use href="#i-craft"/></svg><div><h3>Подача в крафт-боксах</h3><p>Закуски аккуратно выложены и сразу готовы к столу.</p></div></li>
+          <li><svg class="trust-ic"><use href="#i-pin"/></svg><div><h3>Доставка и самовывоз</h3><p>По Новосибирску, в Академгородок, Бердск и Ленинский р-н.</p></div></li>
+          <li><svg class="trust-ic"><use href="#i-clock"/></svg><div><h3>Ответ в течение часа</h3><p>Принимаем заказы ежедневно 9:00–22:00 и помогаем со сметой.</p></div></li>
+        </ul>
       </div>
-      <div class="hero-art hero-in" id="heroArt" style="--i:2" aria-hidden="true">
-        <figure class="hero-frame hero-frame-main">
-          <img id="heroImgMain" src="img/menu/lg/brusketta-s-krasnoy-ryboy.webp" srcset="img/menu/brusketta-s-krasnoy-ryboy.webp 600w, img/menu/lg/brusketta-s-krasnoy-ryboy.webp 1200w" sizes="(max-width: 880px) 92vw, 480px" alt="Мини-брускетты с красной рыбой World of Food" width="1200" height="1200" fetchpriority="high" decoding="async">
+
+      <div class="hero-gallery hero-in" id="heroArt" style="--i:2" aria-label="Примеры блюд World of Food">
+        <figure class="ag-card ag-tall">
+          <img id="heroImgMain" src="img/menu/lg/brusketta-s-krasnoy-ryboy.webp" srcset="img/menu/brusketta-s-krasnoy-ryboy.webp 600w, img/menu/lg/brusketta-s-krasnoy-ryboy.webp 1200w" sizes="(max-width: 900px) 92vw, 540px" alt="Мини-брускетты с красной рыбой World of Food" width="1200" height="1200" fetchpriority="high" decoding="async">
         </figure>
-        <figure class="hero-frame hero-frame-sub">
-          <img id="heroImgSub" src="img/menu/shashlychok-iz-krevetok-s-ananasom.webp" alt="Горячие шашлычки из тигровых креветок World of Food" width="600" height="600" decoding="async">
+        <figure class="ag-card">
+          <img id="heroImgSub1" src="img/menu/assorti-syrnoe.webp" alt="Сырное ассорти с виноградом, орехами и мёдом" width="600" height="600" decoding="async">
+        </figure>
+        <figure class="ag-card">
+          <img id="heroImgSub2" src="img/menu/shashlychok-iz-krevetok-s-ananasom.webp" alt="Горячие шашлычки из тигровых креветок World of Food" width="600" height="600" decoding="async">
         </figure>
       </div>
     </div>
@@ -142,15 +154,15 @@
     <div class="hero-foot">
       <div class="wrap hero-foot-stack">
         <ol class="hero-steps" aria-label="Как оформить заказ">
-          <li><span class="hs-n">1</span><div><b>Соберите меню или отправьте заявку</b><span>выберите блюда, квиз или форму без корзины</span></div></li>
-          <li><span class="hs-n">2</span><div><b>Укажите дату и число гостей</b><span>время, формат и район или самовывоз</span></div></li>
-          <li><span class="hs-n">3</span><div><b>Согласуем за час и привезём к столу</b><span>Ирина уточнит смету, подача в крафт-боксах</span></div></li>
+          <li><span class="hs-n">1</span><div><b>Соберите меню или отправьте заявку</b><span>корзина, квиз или быстрая форма</span></div></li>
+          <li><span class="hs-n">2</span><div><b>Укажите дату и число гостей</b><span>время, формат и район доставки</span></div></li>
+          <li><span class="hs-n">3</span><div><b>Согласуем за час и привезём к столу</b><span>Ирина уточнит смету, подача в боксах</span></div></li>
         </ol>
         <div class="terms-strip-grid">
           <div class="ts-item"><svg class="ic"><use href="#i-card"/></svg><div><b>От 3 600 ₽</b><span>минимальный заказ</span></div></div>
-          <div class="ts-item"><svg class="ic"><use href="#i-clock"/></svg><div><b>За 24 ч / 3 дня</b><span>предзаказ, в праздники 3 дня</span></div></div>
-          <div class="ts-item"><svg class="ic"><use href="#i-craft"/></svg><div><b>Крафт-боксы</b><span>доставка или самовывоз (Ленинский р-н)</span></div></div>
-          <div class="ts-item"><svg class="ic"><use href="#i-truck"/></svg><div><b>От 25 000 ₽ бесплатно</b><span>доставка по Новосибирску</span></div></div>
+          <div class="ts-item"><svg class="ic"><use href="#i-clock"/></svg><div><b>За 24 ч / 3 дня</b><span>предзаказ к дате</span></div></div>
+          <div class="ts-item"><svg class="ic"><use href="#i-craft"/></svg><div><b>Крафт-боксы</b><span>доставка или самовывоз</span></div></div>
+          <div class="ts-item"><svg class="ic"><use href="#i-truck"/></svg><div><b>От 25 000 ₽ бесплатно</b><span>доставка по городу</span></div></div>
         </div>
       </div>
     </div>
@@ -185,22 +197,25 @@
           <p class="section-note">Все 7 разделов меню переключаются одним нажатием — нажмите на блюдо, чтобы увидеть полный состав, вес и варианты.</p>
         </div>
       </div>
-      <div class="menu-sentinel" id="menuSentinel" aria-hidden="true"></div>
-      <div class="menu-dock" id="menuDock">
-        <div class="cat-tiles" id="catTiles" role="tablist" aria-label="Разделы меню"></div>
-        <div class="menu-controls">
-          <label class="search" for="menuSearch">
-            <svg class="ic"><use href="#i-search"/></svg>
-            <input id="menuSearch" type="search" placeholder="Найти блюдо или бокс" autocomplete="off">
-            <button type="button" class="search-clear" id="menuSearchClear" aria-label="Очистить поиск" hidden><svg class="ic"><use href="#i-close"/></svg></button>
-          </label>
-          <div class="menu-filters" id="menuFilters" role="group" aria-label="Быстрые фильтры меню">
-            <button type="button" class="fchip" data-filter="all" aria-pressed="true">Всё</button>
-            <button type="button" class="fchip" data-filter="hit" aria-pressed="false">Хиты</button>
-            <button type="button" class="fchip" data-filter="buffet" aria-pressed="false">Фуршет</button>
-            <button type="button" class="fchip" data-filter="hearty" aria-pressed="false">Сытное</button>
-            <button type="button" class="fchip" data-filter="veg" aria-pressed="false">Без мяса</button>
-            <button type="button" class="fchip" data-filter="box" aria-pressed="false">В боксах</button>
+      <div class="menu-dock-slot" id="menuDockSlot">
+        <div class="menu-dock" id="menuDock">
+          <div class="menu-dock-inner">
+            <div class="cat-tiles" id="catTiles" role="tablist" aria-label="Разделы меню"></div>
+            <div class="menu-controls">
+              <label class="search" for="menuSearch">
+                <svg class="ic"><use href="#i-search"/></svg>
+                <input id="menuSearch" type="search" placeholder="Найти блюдо или бокс" autocomplete="off">
+                <button type="button" class="search-clear" id="menuSearchClear" aria-label="Очистить поиск" hidden><svg class="ic"><use href="#i-close"/></svg></button>
+              </label>
+              <div class="menu-filters" id="menuFilters" role="group" aria-label="Быстрые фильтры меню">
+                <button type="button" class="fchip" data-filter="all" aria-pressed="true">Всё</button>
+                <button type="button" class="fchip" data-filter="hit" aria-pressed="false">Хиты</button>
+                <button type="button" class="fchip" data-filter="buffet" aria-pressed="false">Фуршет</button>
+                <button type="button" class="fchip" data-filter="hearty" aria-pressed="false">Сытное</button>
+                <button type="button" class="fchip" data-filter="veg" aria-pressed="false">Без мяса</button>
+                <button type="button" class="fchip" data-filter="box" aria-pressed="false">В боксах</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -279,82 +294,56 @@
     </div>
   </section>
 
-  <section class="section about" id="about" aria-labelledby="aboutTitle">
+  <section class="section formats" id="formats" aria-labelledby="formatsTitle">
     <div class="wrap">
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p class="eyebrow">О нас</p>
-          <h2 id="aboutTitle">Готовим более 10 лет для офиса и дома</h2>
-          <p class="big-num"><b>10+</b><span>лет в кейтеринге</span></p>
-          <p>World of Food — кейтеринг из Новосибирска. Делаем фуршетные закуски, классические и авторские салаты, горячее и готовые наборы в крафт-боксах, чтобы на празднике вам оставалось только поставить блюда на стол.</p>
-          <div class="about-links">
-            <a class="btn btn-ghost-dark btn-sm" data-vk href="https://vk.ru/world_of_food_54" target="_blank" rel="noopener"><svg class="ic"><use href="#i-vk"/></svg> Сообщество ВКонтакте</a>
-            <button class="btn btn-link" type="button" data-open-request>Обсудить ваше мероприятие</button>
+      <div class="section-head reveal">
+        <p class="eyebrow">Два формата работы</p>
+        <h2 id="formatsTitle">Корпоративные и домашние заказы</h2>
+      </div>
+      <div class="formats-grid">
+        <article class="format-card format-corp reveal">
+          <div class="format-head">
+            <svg class="format-ic" aria-hidden="true"><use href="#i-brief"/></svg>
+            <div>
+              <p class="format-kicker">B2B и офисные команды</p>
+              <h3>Фуршет в офис и на корпоратив</h3>
+            </div>
           </div>
-          <ul class="trust">
-            <li><svg class="trust-ic"><use href="#i-chef"/></svg><div><h3>Авторские рецепты</h3><p>От классического оливье и «Шубы» до брускетт, профитролей и горячих шашлычков.</p></div></li>
-            <li><svg class="trust-ic"><use href="#i-craft"/></svg><div><h3>Подача в крафт-боксах</h3><p>Закуски и салаты приезжают аккуратно выложенными и сразу готовы к столу.</p></div></li>
-            <li><svg class="trust-ic"><use href="#i-pin"/></svg><div><h3>Доставка и самовывоз</h3><p>Доставка по Новосибирску, Академгородку и Бердску, либо самовывоз в Ленинском районе.</p></div></li>
-            <li><svg class="trust-ic"><use href="#i-clock"/></svg><div><h3>Ответ в течение часа</h3><p>Принимаем заказы каждый день с 9:00 до 22:00 и помогаем рассчитать количество блюд.</p></div></li>
+          <p class="format-text">Порционные канапе, брускетты, тарталетки, мини-круассаны и сэндвичи удобно брать без приборов. Блюда привозим в крафт-боксах — достаточно открыть крышки и расставить на столе.</p>
+          <ul class="format-list">
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Подбор состава под число сотрудников и бюджет</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Расчёт сметы по заявке без долгого выбора вручную</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Варианты оплаты для компаний обсуждаются с Ириной при заказе</span></li>
           </ul>
-        </div>
-        <div class="about-gallery reveal" aria-label="Примеры блюд World of Food">
-          <div class="ag-card ag-tall"><img loading="lazy" src="img/menu/lg/assorti-syrnoe.webp" alt="Сырное ассорти с виноградом, орехами и мёдом" width="1200" height="1200"></div>
-          <div class="ag-card"><img loading="lazy" src="img/menu/mini-tartaletka-s-krasnoy-ikroy.webp" alt="Мини-тарталетки с красной икрой" width="600" height="600"></div>
-          <div class="ag-card"><img loading="lazy" src="img/menu/ruletiki-iz-baklazhanov-s-syrnym-mussom.webp" alt="Рулетики из баклажанов с сырным муссом" width="600" height="600"></div>
-        </div>
+          <div class="format-actions">
+            <button class="btn btn-primary btn-sm btn-shine" type="button" data-open-request="corp">Рассчитать фуршет в офис</button>
+            <a class="btn btn-ghost-dark btn-sm" href="#menu" data-jump-cat="kanape">Смотреть фуршетное меню</a>
+          </div>
+        </article>
+
+        <article class="format-card format-home reveal">
+          <div class="format-head">
+            <svg class="format-ic" aria-hidden="true"><use href="#i-home"/></svg>
+            <div>
+              <p class="format-kicker">Семья и друзья</p>
+              <h3>Домашний праздник и Новый год</h3>
+            </div>
+          </div>
+          <p class="format-text">Салаты по 600–850 г, рулетики, мясные и сырные ассорти, горячие боксы и десерт к праздничному столу. Привезём к согласованному часу или передадим самовывозом в Ленинском районе.</p>
+          <ul class="format-list">
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Классические и авторские салаты, канапе и горячее</span></li>
+            <li class="ny-only"><svg class="ic"><use href="#i-check"/></svg><span>Новогодние заказы принимаем до 27 декабря включительно</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Помощник соберёт ориентировочный стол за 30 секунд</span></li>
+          </ul>
+          <div class="format-actions">
+            <button class="btn btn-primary btn-sm btn-shine" type="button" data-open-request="home">Запросить расчёт на дом</button>
+            <button class="btn btn-ghost-dark btn-sm" type="button" data-open-quiz>Подобрать меню</button>
+          </div>
+        </article>
       </div>
 
       <!-- Этап 2B: секция отзывов клиентов подключается здесь без перевёрстки (#reviewsHook) -->
       <div id="reviewsHook" class="reviews-hook" hidden></div>
-
-      <div class="about-formats" id="formats" aria-labelledby="formatsTitle">
-        <div class="section-head reveal">
-          <p class="eyebrow">Два формата работы</p>
-          <h3 class="formats-subhead" id="formatsTitle">Корпоративные и домашние заказы</h3>
-        </div>
-        <div class="formats-grid">
-          <article class="format-card format-corp reveal">
-            <div class="format-head">
-              <svg class="format-ic" aria-hidden="true"><use href="#i-brief"/></svg>
-              <div>
-                <p class="format-kicker">B2B и офисные команды</p>
-                <h3>Фуршет в офис и на корпоратив</h3>
-              </div>
-            </div>
-            <p class="format-text">Порционные канапе, брускетты, тарталетки, мини-круассаны и сэндвичи удобно брать без приборов. Блюда привозим в крафт-боксах — достаточно открыть крышки и расставить на столе.</p>
-            <ul class="format-list">
-              <li><svg class="ic"><use href="#i-check"/></svg><span>Подбор состава под число сотрудников и бюджет</span></li>
-              <li><svg class="ic"><use href="#i-check"/></svg><span>Расчёт сметы по заявке без долгого выбора вручную</span></li>
-              <li><svg class="ic"><use href="#i-check"/></svg><span>Варианты оплаты для компаний обсуждаются с Ириной при заказе</span></li>
-            </ul>
-            <div class="format-actions">
-              <button class="btn btn-primary btn-sm btn-shine" type="button" data-open-request="corp">Рассчитать фуршет в офис</button>
-              <a class="btn btn-ghost-dark btn-sm" href="#menu" data-jump-cat="kanape">Смотреть фуршетное меню</a>
-            </div>
-          </article>
-
-          <article class="format-card format-home reveal">
-            <div class="format-head">
-              <svg class="format-ic" aria-hidden="true"><use href="#i-home"/></svg>
-              <div>
-                <p class="format-kicker">Семья и друзья</p>
-                <h3>Домашний праздник и Новый год</h3>
-              </div>
-            </div>
-            <p class="format-text">Салаты по 600–850 г, рулетики, мясные и сырные ассорти, горячие боксы и десерт к праздничному столу. Привезём к согласованному часу или передадим самовывозом в Ленинском районе.</p>
-            <ul class="format-list">
-              <li><svg class="ic"><use href="#i-check"/></svg><span>Классические и авторские салаты, канапе и горячее</span></li>
-              <li class="ny-only"><svg class="ic"><use href="#i-check"/></svg><span>Новогодние заказы принимаем до 27 декабря включительно</span></li>
-              <li><svg class="ic"><use href="#i-check"/></svg><span>Помощник соберёт ориентировочный стол за 30 секунд</span></li>
-            </ul>
-            <div class="format-actions">
-              <button class="btn btn-primary btn-sm btn-shine" type="button" data-open-request="home">Запросить расчёт на дом</button>
-              <button class="btn btn-ghost-dark btn-sm" type="button" data-open-quiz>Подобрать меню</button>
-            </div>
-          </article>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -415,10 +404,10 @@
 
     <div class="footer-grid">
       <div class="footer-brand">
-        <img class="footer-logo theme-logo" src="img/logo-light.svg" data-logo-dark="img/logo-light.svg" data-logo-light="img/logo.svg" alt="World of Food" width="84" height="84" loading="lazy">
+        <img class="footer-logo theme-logo" src="img/logo.svg" data-logo-dark="img/logo-light.svg" data-logo-light="img/logo.svg" alt="World of Food" width="84" height="84" loading="lazy">
         <div>
           <p class="footer-mark">World of Food</p>
-          <p class="footer-sub">Фуршетные закуски, салаты и горячее в крафт-боксах с доставкой по Новосибирску</p>
+          <p class="footer-sub">Кейтеринг и доставка фуршетных закусок, салатов и горячего в крафт-боксах по Новосибирску</p>
         </div>
       </div>
       <nav class="footer-nav" aria-label="Разделы">
@@ -427,7 +416,6 @@
         <a href="#calc">Калькулятор</a>
         <a href="#sets">Наборы</a>
         <a href="#newyear" class="ny-only">К Новому году</a>
-        <a href="#about">О нас</a>
         <a href="#formats">Для компаний и дома</a>
         <a href="#delivery">Доставка и оплата</a>
         <a href="#faq">Вопросы</a>
@@ -462,14 +450,14 @@
 <div class="drawer-backdrop" id="mnavBackdrop" hidden></div>
 <aside class="mnav" id="mnav" aria-label="Разделы сайта" aria-hidden="true" tabindex="-1">
   <div class="mnav-head">
-    <a class="logo" href="#top"><img class="logo-img theme-logo" src="img/logo-light.svg" data-logo-dark="img/logo-light.svg" data-logo-light="img/logo.svg" alt="" width="44" height="44"><span class="logo-text"><span class="logo-mark">World of Food</span><span class="logo-sub">Новосибирск · 54</span></span></a>
+    <a class="logo" href="#top"><img class="logo-img theme-logo" src="img/logo.svg" data-logo-dark="img/logo-light.svg" data-logo-light="img/logo.svg" alt="" width="44" height="44"><span class="logo-text"><span class="logo-mark">World of Food</span><span class="logo-sub">Новосибирск · 54</span></span></a>
     <button class="icon-btn" type="button" data-close-nav aria-label="Закрыть"><svg class="ic"><use href="#i-close"/></svg></button>
   </div>
   <div class="mnav-body">
     <div class="mnav-theme-row">
       <span>Оформление сайта</span>
-      <button class="theme-toggle theme-toggle-pill" type="button" data-theme-toggle aria-pressed="true">
-        <svg class="ic ic-sun"><use href="#i-sun"/></svg><svg class="ic ic-moon"><use href="#i-moon"/></svg><span data-theme-label>Светлая тема</span>
+      <button class="theme-toggle theme-toggle-pill" type="button" data-theme-toggle aria-pressed="false">
+        <svg class="ic ic-sun"><use href="#i-sun"/></svg><svg class="ic ic-moon"><use href="#i-moon"/></svg><span data-theme-label>Графитовая тема</span>
       </button>
     </div>
     <p class="mnav-label">Меню блюд</p>
@@ -483,7 +471,6 @@
       <a href="#calc"><svg class="ic"><use href="#i-calc"/></svg><span>Калькулятор</span></a>
       <a href="#sets"><svg class="ic"><use href="#i-gift"/></svg><span>Наборы</span></a>
       <a href="#newyear" class="ny-only"><svg class="ic"><use href="#i-snow"/></svg><span>К Новому году</span></a>
-      <a href="#about"><svg class="ic"><use href="#i-chef"/></svg><span>О нас</span></a>
       <a href="#formats"><svg class="ic"><use href="#i-brief"/></svg><span>Офис и дом</span></a>
       <a href="#delivery"><svg class="ic"><use href="#i-truck"/></svg><span>Доставка и оплата</span></a>
       <a href="#faq"><svg class="ic"><use href="#i-help"/></svg><span>Вопросы</span></a>
