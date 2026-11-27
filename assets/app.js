@@ -433,19 +433,30 @@
     return null;
   }
   function renderCatTiles() {
-    var box = $("#catTiles"); if (!box) return;
-    box.innerHTML = "";
+    var box = $("#catTiles"), pills = $("#catPills");
+    if (box) box.innerHTML = "";
+    if (pills) pills.innerHTML = "";
     M.categories.forEach(function (cat) {
       var n = catCount(cat), thumb = catThumb(cat);
-      var btn = document.createElement("button");
-      btn.type = "button"; btn.className = "cat-tile"; btn.id = "tab-" + cat.id;
-      btn.setAttribute("role", "tab"); btn.dataset.catTile = cat.id; btn.setAttribute("aria-selected", "false");
-      btn.innerHTML = (thumb ? '<img src="' + thumb + '" alt="" width="80" height="80" loading="lazy">' : "") +
-        '<span class="cat-tile-txt"><b>' + esc(cat.title) + "</b><span>" + n + " <em>" + plural(n, ["позиция", "позиции", "позиций"]) + "</em></span></span>";
-      btn.addEventListener("click", function () { setFilter("all"); showCat(cat.id, true); });
-      box.appendChild(btn);
+      if (box) {
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "cat-tile"; btn.id = "tab-" + cat.id;
+        btn.setAttribute("role", "tab"); btn.dataset.catTile = cat.id; btn.setAttribute("aria-selected", "false");
+        btn.innerHTML = (thumb ? '<img src="' + thumb + '" alt="" width="80" height="80" loading="lazy">' : "") +
+          '<span class="cat-tile-txt"><b>' + esc(cat.title) + "</b><span>" + n + " <em>" + plural(n, ["позиция", "позиции", "позиций"]) + "</em></span></span>";
+        btn.addEventListener("click", function () { setFilter("all"); showCat(cat.id, true); });
+        box.appendChild(btn);
+      }
+      if (pills) {
+        var pb = document.createElement("button");
+        pb.type = "button"; pb.className = "cat-pill";
+        pb.setAttribute("role", "tab"); pb.dataset.catPill = cat.id; pb.setAttribute("aria-selected", "false");
+        pb.innerHTML = "<b>" + esc(cat.title) + "</b><span>" + n + "</span>";
+        pb.addEventListener("click", function () { setFilter("all"); showCat(cat.id, true); });
+        pills.appendChild(pb);
+      }
     });
-    if ($("#sets")) {
+    if (box && $("#sets")) {
       var a = document.createElement("a");
       a.className = "cat-tile cat-tile-sol"; a.href = "#sets";
       a.innerHTML = '<img src="img/sets/nabor-tartaletok.webp" alt="" width="80" height="80" loading="lazy">' +
@@ -475,13 +486,18 @@
     showCat(M.categories[0] && M.categories[0].id, false);
   }
   function syncCatTilesUI() {
-    var tiles = $("#catTiles");
+    var pills = $("#catPills");
     $$("[data-cat-tile]").forEach(function (b) {
       var on = activeFilter === "all" && b.dataset.catTile === activeCat;
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
-      if (on && tiles && tiles.scrollWidth > tiles.clientWidth) {
-        tiles.scrollTo({ left: b.getBoundingClientRect().left - tiles.getBoundingClientRect().left + tiles.scrollLeft - 12, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+    $$("[data-cat-pill]").forEach(function (b) {
+      var on = activeFilter === "all" && b.dataset.catPill === activeCat;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      if (on && pills && pills.scrollWidth > pills.clientWidth) {
+        pills.scrollTo({ left: b.getBoundingClientRect().left - pills.getBoundingClientRect().left + pills.scrollLeft - 12, behavior: reduceMotion ? "auto" : "smooth" });
       }
     });
   }
@@ -677,6 +693,16 @@
     if (clr) clr.addEventListener("click", function (e) { e.stopPropagation(); input.value = ""; clr.hidden = true; out.innerHTML = ""; syncMenuView(); label.classList.remove("open"); });
   }
 
+  function bindCarouselScroll(grid, attr) {
+    if (!grid) return;
+    $$("[" + attr + "]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var dir = +(btn.getAttribute(attr)) || 1;
+        grid.scrollBy({ left: dir * 280, behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    });
+  }
+
   /* ================= Готовые наборы ================= */
   function renderSets() {
     var grid = $("#setsGrid"); if (!grid) return;
@@ -711,6 +737,7 @@
       listeners.push(upd); upd();
       grid.appendChild(el);
     });
+    bindCarouselScroll(grid, "data-sets-scroll");
   }
 
   /* ================= Food box (1 горизонтальная линия до меню) ================= */
@@ -744,12 +771,7 @@
       cardUpdaters.push(upd); upd();
       grid.appendChild(el);
     });
-    $$("[data-boxes-scroll]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var dir = +btn.dataset.boxesScroll || 1;
-        grid.scrollBy({ left: dir * 280, behavior: reduceMotion ? "auto" : "smooth" });
-      });
-    });
+    bindCarouselScroll(grid, "data-boxes-scroll");
   }
 
   /* ================= Быстрый просмотр ================= */

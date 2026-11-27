@@ -114,10 +114,7 @@
   <section class="hero" id="hero" aria-labelledby="heroTitle">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <div class="hero-brand-proof hero-in" style="--i:0">
-          <p class="eyebrow">World of Food · Новосибирск</p>
-          <p class="big-num hero-big-num"><b>10+</b><span>лет в&nbsp;кейтеринге</span></p>
-        </div>
+        <p class="eyebrow hero-eyebrow hero-in" style="--i:0">World of Food · Новосибирск</p>
         <h1 id="heroTitle" class="hero-in" style="--i:1"><span class="hero-catering">Кейтеринг</span> для офиса и&nbsp;дома</h1>
         <p class="lead hero-in" id="heroLead" style="--i:2">Берём на себя весь стол — от фуршетных канапе, брускетт и салатов до горячих боксов. Блюда приезжают в крафт-боксах готовыми к подаче: вам остаётся только открыть коробки и встретить гостей.</p>
         <div class="hero-switch hero-in" style="--i:3" role="group" aria-label="Сценарий праздника">
@@ -130,12 +127,15 @@
           <button class="btn btn-ghost" type="button" data-open-request id="heroReqBtn"><svg class="ic"><use href="#i-spark"/></svg> Быстрая заявка</button>
           <a class="btn btn-link hero-vk-link" data-vk href="https://vk.ru/world_of_food_54" target="_blank" rel="noopener"><svg class="ic"><use href="#i-vk"/></svg> ВКонтакте</a>
         </div>
-        <ul class="trust hero-trust hero-in" style="--i:5">
-          <li><svg class="trust-ic"><use href="#i-chef"/></svg><div><h3>Авторские рецепты</h3><p>От оливье и «Шубы» до брускетт, профитролей и горячих шашлычков.</p></div></li>
-          <li><svg class="trust-ic"><use href="#i-craft"/></svg><div><h3>Подача в крафт-боксах</h3><p>Закуски аккуратно выложены и сразу готовы к столу.</p></div></li>
-          <li><svg class="trust-ic"><use href="#i-pin"/></svg><div><h3>Доставка и самовывоз</h3><p>По Новосибирску, в Академгородок, Бердск и Ленинский р-н.</p></div></li>
-          <li><svg class="trust-ic"><use href="#i-clock"/></svg><div><h3>Ответ в течение часа</h3><p>Принимаем заказы ежедневно 9:00–22:00 и помогаем со сметой.</p></div></li>
-        </ul>
+        <div class="hero-proof-band hero-in" style="--i:5">
+          <p class="big-num hero-big-num"><b>10+</b><span>лет в&nbsp;кейтеринге · более 80&nbsp;позиций и&nbsp;готовые наборы</span></p>
+          <ul class="trust hero-trust">
+            <li><svg class="trust-ic"><use href="#i-chef"/></svg><div><h3>Авторские рецепты</h3><p>От оливье и «Шубы» до брускетт, профитролей и горячих шашлычков.</p></div></li>
+            <li><svg class="trust-ic"><use href="#i-craft"/></svg><div><h3>Подача в крафт-боксах</h3><p>Закуски аккуратно выложены и сразу готовы к столу.</p></div></li>
+            <li><svg class="trust-ic"><use href="#i-pin"/></svg><div><h3>Доставка и самовывоз</h3><p>По Новосибирску, в Академгородок, Бердск и Ленинский р-н.</p></div></li>
+            <li><svg class="trust-ic"><use href="#i-clock"/></svg><div><h3>Ответ в течение часа</h3><p>Принимаем заказы ежедневно 9:00–22:00 и помогаем со сметой.</p></div></li>
+          </ul>
+        </div>
       </div>
 
       <div class="hero-gallery hero-in" id="heroArt" style="--i:2" aria-label="Примеры блюд World of Food">
@@ -197,10 +197,11 @@
           <p class="section-note">Все 7 разделов меню переключаются одним нажатием — нажмите на блюдо, чтобы увидеть полный состав, вес и варианты.</p>
         </div>
       </div>
+      <div class="cat-tiles" id="catTiles" role="tablist" aria-label="Разделы меню"></div>
       <div class="menu-dock-slot" id="menuDockSlot">
         <div class="menu-dock" id="menuDock">
           <div class="menu-dock-inner">
-            <div class="cat-tiles" id="catTiles" role="tablist" aria-label="Разделы меню"></div>
+            <div class="cat-pills" id="catPills" role="tablist" aria-label="Быстрый выбор раздела"></div>
             <div class="menu-controls">
               <label class="search" for="menuSearch">
                 <svg class="ic"><use href="#i-search"/></svg>
@@ -266,8 +267,15 @@
           <div>
             <p class="eyebrow">Готовые наборы</p>
             <h3 id="setsTitle">Наборы под количество гостей</h3>
+            <p class="section-note">Выберите ориентировочное число гостей и добавьте набор в корзину — Ирина уточнит состав и итоговую стоимость.</p>
           </div>
-          <p class="section-note">Выберите ориентировочное число гостей и добавьте набор в корзину — Ирина уточнит состав и итоговую стоимость.</p>
+          <div class="boxes-scroll-ctl" aria-hidden="true">
+            <span class="boxes-swipe-hint">Листайте 4 набора</span>
+            <div class="boxes-arrows">
+              <button type="button" class="round-btn round-btn-sm" data-sets-scroll="-1" aria-label="Предыдущий набор"><svg class="ic"><use href="#i-left"/></svg></button>
+              <button type="button" class="round-btn round-btn-sm" data-sets-scroll="1" aria-label="Следующий набор"><svg class="ic"><use href="#i-right"/></svg></button>
+            </div>
+          </div>
         </div>
         <div class="sets-grid" id="setsGrid"></div>
       </div>
