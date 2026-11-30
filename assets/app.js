@@ -445,7 +445,7 @@
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
       if (on && pills && pills.scrollWidth > pills.clientWidth) {
-        pills.scrollTo({ left: b.getBoundingClientRect().left - pills.getBoundingClientRect().left + pills.scrollLeft - 12, behavior: reduceMotion ? "auto" : "smooth" });
+        pills.scrollTo({ left: Math.max(0, b.offsetLeft - pills.offsetLeft), behavior: reduceMotion ? "auto" : "smooth" });
       }
     });
   }
@@ -543,7 +543,7 @@
     });
     var labels = { hit: "Хиты продаж", buffet: "Фуршетные закуски", hearty: "Сытные блюда", veg: "Блюда без мяса", box: "В боксах" };
     var total = matched.length + boxesMatched.length;
-    out.innerHTML = '<p class="group-title">' + esc(labels[tag] || tag) + ": " + total + "</p>";
+    out.innerHTML = '<h3 class="group-title">' + esc(labels[tag] || tag) + ": " + total + "</h3>";
     if (!total) {
       out.innerHTML += '<p class="search-empty">По этому фильтру блюд пока нет.</p>';
     } else {
@@ -622,7 +622,7 @@
         return words.every(function (w) { return norm(txt).indexOf(w) >= 0; });
       });
       var totalFound = found.length + foundSets.length + foundBoxes.length;
-      out.innerHTML = '<p class="group-title">Найдено: ' + totalFound + "</p>";
+      out.innerHTML = '<h3 class="group-title">Найдено: ' + totalFound + "</h3>";
       if (!totalFound) out.innerHTML += '<p class="search-empty">Ничего не нашли. Попробуйте другое слово или оставьте быструю заявку — Ирина подберёт блюда.</p>';
       var grid = document.createElement("div"); grid.className = "grid";
       foundBoxes.forEach(function (b) { grid.appendChild(renderBoxSearchCard(b)); });
@@ -700,7 +700,7 @@
       var el = document.createElement("article");
       el.className = "box-card reveal"; el.style.setProperty("--rd", (i * 0.08) + "s");
       el.innerHTML = '<div class="box-media"><div class="box-tray n' + cells.length + '">' + cells.join("") + '</div><span class="box-num">' + esc(b.title.replace(/^Food box\s*/, "")) + "</span></div>" +
-        '<div class="box-body"><div class="box-title-row"><div><p class="box-kicker">' + esc(b.title) + "</p><h4>" + esc(b.tagline || "") + "</h4></div></div>" +
+        '<div class="box-body"><div class="box-title-row"><div><p class="box-kicker">' + esc(b.title) + "</p><h3>" + esc(b.tagline || "") + "</h3></div></div>" +
         '<ul class="box-list">' + (b.items || []).map(function (x) { return "<li>" + ICON("i-check") + "<span>" + esc(x) + "</span></li>"; }).join("") + "</ul>" +
         '<div class="box-foot-bar"><div class="box-price' + (pp ? "" : " is-req") + '"><b>' + (pp ? "от " + fmt(pp.from) + " ₽" : "Цена уточняется") + "</b><span>" + (b.guestsHint ? esc(b.guestsHint) : "под число гостей") + '</span></div>' +
         '<div class="box-actions"><div class="box-ctrl"></div><button class="btn btn-link" type="button" data-open-request data-req-item="' + esc(b.title + (b.tagline ? " (" + b.tagline + ")" : "")) + '">Запрос</button></div></div></div>';
@@ -1029,16 +1029,21 @@
     }
     $("#cartSummary").innerHTML = html;
     var sf = $("#cartStickyFoot");
-    if (sf) {
-      sf.hidden = empty;
-      if (!empty) {
-        $("#cartStickySum").textContent = t.sum ? "от " + fmt(t.sum) + " ₽" : "по запросу";
-        var note = t.count + " " + plural(t.count, ["позиция", "позиции", "позиций"]);
-        if (S.minOrder && t.sum < S.minOrder) note += t.req ? " · мин. " + fmt(S.minOrder) + " ₽" : " · ещё +" + fmt(S.minOrder - t.sum) + " ₽";
-        else if (S.freeDeliveryFrom && t.sum < S.freeDeliveryFrom) note += " · беспл. доставка от " + fmt(S.freeDeliveryFrom) + " ₽";
-        $("#cartStickyNote").textContent = note;
-      }
+    if (sf && !empty) {
+      $("#cartStickySum").textContent = t.sum ? "от " + fmt(t.sum) + " ₽" : "по запросу";
+      var note = t.count + " поз.";
+      if (S.minOrder && t.sum < S.minOrder) note += t.req ? " · мин. " + fmt(S.minOrder) + "\u00A0₽" : " · ещё +" + fmt(S.minOrder - t.sum) + "\u00A0₽";
+      else if (S.freeDeliveryFrom && t.sum < S.freeDeliveryFrom) note += " · от " + fmt(S.freeDeliveryFrom) + "\u00A0₽ беспл.";
+      $("#cartStickyNote").textContent = note;
     }
+    syncCartStickyFoot();
+  }
+  function syncCartStickyFoot() {
+    var sf = $("#cartStickyFoot"), step1 = $("#cartStep1"), form = $("#orderForm");
+    if (!sf || !step1 || !form) return;
+    if (!totals().count || step1.hidden) { sf.hidden = true; return; }
+    var sr = step1.getBoundingClientRect(), fr = form.getBoundingClientRect();
+    sf.hidden = sr.height > 0 && fr.top < sr.bottom - 90;
   }
   listeners.push(renderCart);
 
@@ -1116,10 +1121,14 @@
       if (location.protocol === "file:") {
         host.innerHTML = title + '<div class="form-missing">' + esc(fallbackNote || "На локальном диске форма открывается на отдельной странице — параметры уже заполнены.") + openBtn + "</div>" + note;
       } else {
-        host.innerHTML = title + '<iframe class="form-frame" title="Форма заявки" src="' + esc(src) + '" width="100%" height="' + (f.height || 820) + '" frameborder="0"></iframe>' +
+        host.innerHTML = title + '<div class="form-frame-wrap">' +
+          '<p class="form-loading" aria-live="polite">Загружаем форму заявки…</p>' +
+          '<iframe class="form-frame" title="Форма заявки" src="' + esc(src) + '" width="100%" height="' + (f.height || 820) + '" frameborder="0"></iframe>' +
+          '</div>' +
           '<div class="form-fallback" hidden><p>Форма не загрузилась внутри окна. Откройте её на отдельной странице — все данные уже подставлены.</p>' + openBtn + "</div>" + note;
-        var fr = $("iframe.form-frame", host);
-        setTimeout(function () { if (fr.isConnected && !fr.dataset.ok) { fr.hidden = true; $(".form-fallback", host).hidden = false; } }, 7000);
+        var fr = $("iframe.form-frame", host), ld = $(".form-loading", host);
+        fr.addEventListener("load", function () { if (ld) ld.hidden = true; });
+        setTimeout(function () { if (fr.isConnected && !fr.dataset.ok) { if (ld) ld.hidden = true; fr.hidden = true; $(".form-fallback", host).hidden = false; } }, 7000);
       }
     } else {
       host.innerHTML = '<div class="form-missing">Скопируйте готовый текст ниже и отправьте Ирине в ВК или продиктуйте по телефону.</div>';
@@ -1147,7 +1156,7 @@
     window.addEventListener("message", function (e) {
       if (!/(^|\.)yandex\.(ru|com|net)$/.test((e.origin || "").replace(/^https?:\/\//, ""))) return;
       var fr = $$("iframe.form-frame").filter(function (x) { return x.contentWindow === e.source; })[0]; if (!fr) return;
-      if (!fr.dataset.ok) { fr.dataset.ok = "1"; fr.hidden = false; var fb = fr.parentNode.querySelector(".form-fallback"); if (fb) fb.hidden = true; }
+      if (!fr.dataset.ok) { fr.dataset.ok = "1"; fr.hidden = false; var wrap = fr.parentNode; var ld = wrap && wrap.querySelector(".form-loading"); if (ld) ld.hidden = true; var fb = wrap && wrap.parentNode && wrap.parentNode.querySelector(".form-fallback"); if (fb) fb.hidden = true; }
       var d = e.data; if (typeof d === "string") { try { d = JSON.parse(d); } catch (err) { return; } }
       var h = d && (d["iframe-height"] || d.height); if (!h || isNaN(h)) return;
       fr.style.height = Math.max(300, Math.round(+h)) + "px";
@@ -1163,18 +1172,24 @@
   }
 
   var lastFocus = null, pastHero = false;
+  function syncBgInert() {
+    var modalOpen = ($("#cart") && $("#cart").classList.contains("open")) || ($("#mnav") && $("#mnav").classList.contains("open"));
+    $$(".site-header, #main, .site-footer, .bottom-bar, .fab, .order-pill, .to-top").forEach(function (el) {
+      if ("inert" in el) el.inert = modalOpen;
+    });
+  }
   function openCart() {
     var drawer = $("#cart"), back = $("#drawerBackdrop");
     closeNav(); hideAdded();
     lastFocus = document.activeElement; showStep(1); back.hidden = false; drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false");
     ovOpen("cart", function () { closeCart(true); });
-    document.documentElement.style.overflow = "hidden"; renderCart();
-    setTimeout(function () { drawer.focus(); }, 40);
+    document.documentElement.style.overflow = "hidden"; renderCart(); syncBgInert();
+    setTimeout(function () { drawer.focus(); syncCartStickyFoot(); }, 40);
   }
   function closeCart(silent) {
     var drawer = $("#cart"); if (!drawer.classList.contains("open")) return;
     drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); $("#drawerBackdrop").hidden = true; document.documentElement.style.overflow = "";
-    renderCart(); ovClose("cart"); if (!silent && lastFocus && lastFocus.focus) lastFocus.focus();
+    renderCart(); syncBgInert(); ovClose("cart"); if (!silent && lastFocus && lastFocus.focus) lastFocus.focus();
   }
   function setupCart() {
     var drawer = $("#cart");
@@ -1210,7 +1225,9 @@
       if (!fDate.value) { fDate.focus(); toast("Укажите дату праздника"); return; }
       cart.meta.orderId = newOrderId(cart.meta.date); store.set("wof-cart", cart); goContacts();
     });
-    $("#backToStep1").addEventListener("click", function () { showStep(1); });
+    $("#backToStep1").addEventListener("click", function () { showStep(1); syncCartStickyFoot(); });
+    $("#cartStep1").addEventListener("scroll", syncCartStickyFoot, { passive: true });
+    window.addEventListener("resize", syncCartStickyFoot, { passive: true });
     var sfGo = $("#cartStickyGo");
     if (sfGo) sfGo.addEventListener("click", function () {
       var form = $("#orderForm");
@@ -1223,13 +1240,13 @@
   }
 
   /* ================= Быстрая заявка на расчёт (без корзины) ================= */
-  var qrLastPayloadText = "";
+  var qrLastPayloadText = "", qrPrefilledItem = "";
   function openQuickRequest(opts) {
     opts = opts || {};
     var d = $("#quickRequest"); if (!d) return;
     closeCart(true); closeNav(); hideAdded();
     $("#qrStep1").hidden = false; $("#qrStep2").hidden = true;
-    var qDate = $("#qrDate"), qGuests = $("#qrGuests"), qBudget = $("#qrBudget"), qContact = $("#qrContact");
+    var qDate = $("#qrDate"), qGuests = $("#qrGuests"), qBudget = $("#qrBudget");
     qDate.min = iso(new Date());
     if (!qDate.value && cart.meta.date) qDate.value = cart.meta.date;
     if (opts.guests) qGuests.value = String(opts.guests);
@@ -1237,13 +1254,23 @@
     renderZonesInto($("#qrZones"), "qrZone", cart.meta.zone);
 
     var mode = opts.mode || "";
-    if (mode === "corp") $('input[name="qrFmt"][value="Офис / корпоратив"]', d).checked = true;
-    else if (mode === "home") $('input[name="qrFmt"][value="Домашний праздник / Новый год"]', d).checked = true;
-    else if (mode === "lunch") $('input[name="qrFmt"][value="Корпоративные обеды для сотрудников"]', d).checked = true;
+    var fmtVal = mode === "home" ? "Домашний праздник / Новый год"
+      : mode === "lunch" ? "Корпоративные обеды для сотрудников"
+      : "Офис / корпоратив";
+    var radio = $('input[name="qrFmt"][value="' + fmtVal + '"]', d);
+    if (radio) radio.checked = true;
 
-    if (opts.item && qBudget.value.indexOf(opts.item) < 0) {
-      qBudget.value = (opts.item + (qBudget.value ? " · " + qBudget.value : "")).trim();
+    var curBudget = qBudget.value.trim();
+    if (qrPrefilledItem) {
+      if (curBudget === qrPrefilledItem) curBudget = "";
+      else if (curBudget.indexOf(qrPrefilledItem + " · ") === 0) curBudget = curBudget.slice(qrPrefilledItem.length + 3);
     }
+    qrPrefilledItem = opts.item || "";
+    if (qrPrefilledItem && curBudget.indexOf(qrPrefilledItem) < 0) {
+      curBudget = (qrPrefilledItem + (curBudget ? " · " + curBudget : "")).trim();
+    }
+    qBudget.value = curBudget;
+
     var w = $("#qrDateWarn"); w.textContent = dateWarningFor(qDate.value); w.hidden = !w.textContent;
     if (!openDialog(d)) location.hash = "#contacts";
   }
@@ -1287,7 +1314,7 @@
 
       mountYandexForm($("#qrFormHost"), {
         order: qrLastPayloadText,
-        total: "расчёт сметы по запросу",
+        total: "расчёт стоимости по запросу",
         id: reqId,
         link: "",
         date: human(qDate.value),
@@ -1418,6 +1445,7 @@
     n.classList.add("open"); n.setAttribute("aria-hidden", "false"); $("#mnavBackdrop").hidden = false;
     document.documentElement.style.overflow = "hidden";
     $$("[data-open-nav]").forEach(function (b) { b.setAttribute("aria-expanded", "true"); });
+    syncBgInert();
     ovOpen("nav", closeNav);
     setTimeout(function () { n.focus(); }, 40);
   }
@@ -1426,6 +1454,7 @@
     n.classList.remove("open"); n.setAttribute("aria-hidden", "true"); $("#mnavBackdrop").hidden = true;
     if (!$("#cart").classList.contains("open") && !$$("dialog[open]").length) document.documentElement.style.overflow = "";
     $$("[data-open-nav]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    syncBgInert();
     ovClose("nav");
   }
   function setupNav() {
@@ -1482,8 +1511,18 @@
       var a = $(".faq-a", d);
       $("summary", d).addEventListener("click", function (e) {
         e.preventDefault();
-        if (d.open) { var h = a.offsetHeight; a.animate([{ height: h + "px", opacity: 1 }, { height: "0px", opacity: 0 }], { duration: 240, easing: "ease-in" }).onfinish = function () { d.open = false; }; }
-        else { d.open = true; var h2 = a.offsetHeight; a.animate([{ height: "0px", opacity: 0 }, { height: h2 + "px", opacity: 1 }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" }); }
+        if (a.getAnimations) a.getAnimations().forEach(function (an) { an.cancel(); });
+        if (d.open && d.dataset.closing !== "1") {
+          d.dataset.closing = "1";
+          var h = a.offsetHeight;
+          var anim = a.animate([{ height: h + "px", opacity: 1 }, { height: "0px", opacity: 0 }], { duration: 240, easing: "ease-in" });
+          anim.onfinish = function () { d.open = false; delete d.dataset.closing; };
+        } else {
+          delete d.dataset.closing;
+          d.open = true;
+          var h2 = a.offsetHeight;
+          a.animate([{ height: "0px", opacity: 0 }, { height: h2 + "px", opacity: 1 }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" });
+        }
       });
     });
   }

@@ -55,10 +55,10 @@ window.SETTINGS = {
 
   // Наборы на компанию: на Этапе 2B можно добавить price (число, ₽), guestsHint и weight без перевёрстки
   sets: [
-    { id: "salatov", title: "Набор салатов", img: "nabor-salatov", price: null, guestsHint: "", weight: "", text: "Четыре салата в одном боксе — классика и хиты праздничного стола." },
-    { id: "goryachego", title: "Набор горячего", img: "nabor-goryachego", menuCat: "hot", price: null, guestsHint: "", weight: "", text: "Куриные рулеты в беконе, фаршированные шампиньоны, картофель и люля в одном боксе." },
-    { id: "zakusok", title: "Набор закусок", img: "nabor-zakusok", price: null, guestsHint: "", weight: "", text: "Канапе, брускетты, тарталетки и профитроли — готовое фуршетное ассорти в крафт-боксах." },
-    { id: "tartaletok", title: "Набор сырных тарталеток", img: "nabor-tartaletok", price: null, guestsHint: "", weight: "", text: "Ассорти сырных тарталеток шести видов. Фиксированный бокс 36 шт есть в меню от 3 696 ₽ — или соберём объём под гостей." }
+    { id: "salatov", title: "Набор салатов", img: "nabor-salatov", price: null, guestsHint: "", weight: "", text: "Четыре классических салата к столу в одном крафт-боксе." },
+    { id: "goryachego", title: "Набор горячего", img: "nabor-goryachego", menuCat: "hot", price: null, guestsHint: "", weight: "", text: "Куриные рулеты в беконе, фаршированные шампиньоны, картофель и люля." },
+    { id: "zakusok", title: "Набор закусок", img: "nabor-zakusok", price: null, guestsHint: "", weight: "", text: "Канапе, брускетты, тарталетки и профитроли в крафт-боксах." },
+    { id: "tartaletok", title: "Набор сырных тарталеток", img: "nabor-tartaletok", price: null, guestsHint: "", weight: "", text: "Ассорти 6 видов — соберём объём под гостей (бокс 36 шт есть в меню от 3 696 ₽)." }
   ],
   setGuests: ["5–10", "10–20", "20–40", "больше 40"],
 
