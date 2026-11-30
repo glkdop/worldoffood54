@@ -265,58 +265,6 @@
     $("#addedClose").addEventListener("click", hideAdded);
   }
 
-  /* ================= Hero: переключатель сценариев ================= */
-  var heroMode = "all";
-  var HERO_MODES = {
-    all: {
-      lead: "Берём на себя весь стол — от фуршетных канапе, брускетт и салатов до горячих боксов. Блюда приезжают в крафт-боксах готовыми к подаче: вам остаётся только открыть коробки и встретить гостей.",
-      main: "img/menu/lg/brusketta-s-krasnoy-ryboy.webp",
-      mainSet: "img/menu/brusketta-s-krasnoy-ryboy.webp 600w, img/menu/lg/brusketta-s-krasnoy-ryboy.webp 1200w",
-      mainAlt: "Мини-брускетты с красной рыбой World of Food",
-      sub1: "img/menu/assorti-syrnoe.webp",
-      sub1Alt: "Сырное ассорти с виноградом, орехами и мёдом",
-      sub2: "img/menu/shashlychok-iz-krevetok-s-ananasom.webp",
-      sub2Alt: "Горячие шашлычки из тигровых креветок World of Food"
-    },
-    corp: {
-      lead: "Фуршет в офис, на переговоры или корпоратив — всё продумано без посуды и лишних хлопот. Привезём аккуратные канапе, брускетты и круассаны в крафт-боксах и поможем составить смету.",
-      main: "img/menu/lg/mini-kruassan-s-rostbifom.webp",
-      mainSet: "img/menu/mini-kruassan-s-rostbifom.webp 600w, img/menu/lg/mini-kruassan-s-rostbifom.webp 1200w",
-      mainAlt: "Мини-круассаны с ростбифом для офиса и фуршета",
-      sub1: "img/menu/kanape-s-syrom-bri-i-klubnikoy.webp",
-      sub1Alt: "Канапе с сыром Бри и клубникой",
-      sub2: "img/menu/mini-tartaletka-s-krasnoy-ikroy.webp",
-      sub2Alt: "Мини-тарталетка с красной икрой для фуршета"
-    },
-    home: {
-      lead: "Праздничный стол без часов у плиты — домашние и авторские салаты, закуски и горячие боксы уже готовы к подаче. Доставим по городу или подготовим самовывоз в Ленинском районе.",
-      main: "img/menu/lg/olive-s-govyadinoy.webp",
-      mainSet: "img/menu/olive-s-govyadinoy.webp 600w, img/menu/lg/olive-s-govyadinoy.webp 1200w",
-      mainAlt: "Салат Оливье с говядиной для домашнего стола",
-      sub1: "img/menu/mini-profitroli-s-ikroy.webp",
-      sub1Alt: "Мини-профитроли с икрой",
-      sub2: "img/menu/ruletiki-iz-baklazhanov-s-syrnym-mussom.webp",
-      sub2Alt: "Рулетики из баклажанов с сырным муссом"
-    }
-  };
-  function setupHeroSwitch() {
-    var btns = $$("[data-hero-mode]"); if (!btns.length) return;
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        heroMode = b.dataset.heroMode || "all";
-        btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        var m = HERO_MODES[heroMode] || HERO_MODES.all;
-        var lead = $("#heroLead"), im1 = $("#heroImgMain"), im2 = $("#heroImgSub1"), im3 = $("#heroImgSub2");
-        if (lead) lead.textContent = m.lead;
-        if (im1) { im1.src = m.main; im1.srcset = m.mainSet; im1.alt = m.mainAlt; }
-        if (im2) { im2.src = m.sub1; im2.alt = m.sub1Alt; }
-        if (im3) { im3.src = m.sub2; im3.alt = m.sub2Alt; }
-        var reqBtn = $("#heroReqBtn");
-        if (reqBtn) reqBtn.dataset.openRequest = heroMode === "all" ? "" : heroMode;
-      });
-    });
-  }
-
   /* ================= Карточка блюда ================= */
   var cardUpdaters = [];
   function badgesHTML(card) {
@@ -947,15 +895,12 @@
   function parseISO(s) { var p = String(s || "").split("-"); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; }
   function human(s) { var d = parseISO(s); return d ? d.getDate() + " " + MONTHS[d.getMonth()] : ""; }
   function mmdd(d) { return String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-  function inHoliday(d) { var k = mmdd(d); return (S.holidayPeriods || []).some(function (p) { return p[0] <= p[1] ? (k >= p[0] && k <= p[1]) : (k >= p[0] || k <= p[1]); }); }
   function minDate() { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + Math.ceil((S.leadTimeHours || 24) / 24)); return d; }
   function daysToDeadline() { var dl = parseISO(S.newYearDeadline); if (!dl) return -1; var t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((dl - t) / 864e5) + 1; }
   function dateWarningFor(dateStr) {
     var d = parseISO(dateStr), msg = "", today = new Date(); today.setHours(0, 0, 0, 0);
     if (d) {
-      var days = Math.round((d - today) / 864e5);
-      if (d < minDate()) msg = "Обычно заказ оформляют за " + (S.leadTimeHours || 24) + " часа. Ирина уточнит, получится ли раньше.";
-      else if (inHoliday(d) && days < (S.holidayLeadDays || 3)) msg = "В праздники заказ оформляют за " + S.holidayLeadDays + " дня — Ирина уточнит, успеем ли.";
+      if (d < minDate()) msg = "Заказ оформляют за " + (S.leadTimeHours || 24) + " часа. Ирина уточнит, получится ли раньше.";
       var dl = parseISO(S.newYearDeadline);
       if (dl && S.season === "newyear" && today > dl && (mmdd(d) >= "12-28" || mmdd(d) <= "01-08")) msg = "Новогодние заказы принимали до " + human(S.newYearDeadline) + ". Напишите Ирине — уточним возможность.";
     }
@@ -1291,9 +1236,10 @@
     else if (!qGuests.value && cart.meta.guests) qGuests.value = cart.meta.guests;
     renderZonesInto($("#qrZones"), "qrZone", cart.meta.zone);
 
-    var mode = opts.mode || (heroMode !== "all" ? heroMode : "");
+    var mode = opts.mode || "";
     if (mode === "corp") $('input[name="qrFmt"][value="Офис / корпоратив"]', d).checked = true;
     else if (mode === "home") $('input[name="qrFmt"][value="Домашний праздник / Новый год"]', d).checked = true;
+    else if (mode === "lunch") $('input[name="qrFmt"][value="Корпоративные обеды для сотрудников"]', d).checked = true;
 
     if (opts.item && qBudget.value.indexOf(opts.item) < 0) {
       qBudget.value = (opts.item + (qBudget.value ? " · " + qBudget.value : "")).trim();
@@ -1403,27 +1349,14 @@
 
   /* ================= Новогоднее меню (сезонная секция) ================= */
   function renderNYSection() {
-    var sec = $("#newyear"), grid = $("#nyGrid");
-    if (!sec || !grid || S.season !== "newyear") return;
+    var sec = $("#newyear");
+    if (!sec || S.season !== "newyear") return;
     var badge = $("#nyDeadlineBadge"), left = daysToDeadline();
     if (badge) {
       if (left > 0) badge.textContent = "До " + human(S.newYearDeadline) + " · осталось " + left + " " + plural(left, ["день", "дня", "дней"]);
       else if (left === 0) badge.textContent = "Последний день приёма заказов";
       else badge.textContent = "Приём до " + human(S.newYearDeadline);
     }
-    var hits = [];
-    M.categories.forEach(function (cat) {
-      cat.groups.forEach(function (g) {
-        g.cards.forEach(function (c) {
-          if (c.placeholder) return;
-          var v0 = c.variants ? c.variants[0] : c;
-          var hasNy = c.ny || (c.variants && c.variants.some(function (v) { return v.ny; }));
-          if (hasNy && effectivePrice(v0)) hits.push(c);
-        });
-      });
-    });
-    grid.innerHTML = "";
-    hits.slice(0, 6).forEach(function (c) { grid.appendChild(renderCard(c)); });
     var btn = $("#nyQuizBtn");
     if (btn) btn.addEventListener("click", function () { openQuiz({ occ: "ny" }); });
   }
@@ -1593,7 +1526,6 @@
 
   setupTheme();
   applySettings();
-  setupHeroSwitch();
   renderSets();
   renderBoxes();
   renderMenu();
