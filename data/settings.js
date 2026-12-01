@@ -24,9 +24,9 @@ window.SETTINGS = {
 
   zones: [
     { id: "nsk", title: "Новосибирск", note: "По тарифу Яндекс Доставки" },
-    { id: "akadem", title: "Академгородок", note: "Дальний район — доставка дороже" },
-    { id: "berdsk", title: "Бердск", note: "Дальний район — доставка дороже" },
-    { id: "pickup", title: "Самовывоз", note: "Ленинский район, адрес пришлёт Ирина" }
+    { id: "akadem", title: "Академгородок", note: "Яндекс Доставка — сумму уточним" },
+    { id: "berdsk", title: "Бердск", note: "Яндекс Доставка — сумму уточним" },
+    { id: "pickup", title: "Самовывоз", note: "Ленинский район, адрес после подтверждения" }
   ],
 
   // Онлайн-заявка через Яндекс Формы (пошаговая инструкция — «Инструкция_запуск_сайта», часть 1).
@@ -55,9 +55,9 @@ window.SETTINGS = {
 
   // Наборы на компанию: на Этапе 2B можно добавить price (число, ₽), guestsHint и weight без перевёрстки
   sets: [
-    { id: "salatov", title: "Набор салатов", img: "nabor-salatov", price: null, guestsHint: "", weight: "", text: "Четыре классических салата к столу в одном крафт-боксе." },
+    { id: "salatov", title: "Набор салатов", img: "nabor-salatov", price: null, guestsHint: "", weight: "", text: "Четыре классических салата к столу — готовы к подаче." },
     { id: "goryachego", title: "Набор горячего", img: "nabor-goryachego", menuCat: "hot", price: null, guestsHint: "", weight: "", text: "Куриные рулеты в беконе, фаршированные шампиньоны, картофель и люля." },
-    { id: "zakusok", title: "Набор закусок", img: "nabor-zakusok", price: null, guestsHint: "", weight: "", text: "Канапе, брускетты, тарталетки и профитроли в крафт-боксах." },
+    { id: "zakusok", title: "Набор закусок", img: "nabor-zakusok", price: null, guestsHint: "", weight: "", text: "Канапе, брускетты, тарталетки и профитроли на компанию." },
     { id: "tartaletok", title: "Набор сырных тарталеток", img: "nabor-tartaletok", price: null, guestsHint: "", weight: "", text: "Ассорти 6 видов — соберём объём под гостей (бокс 36 шт есть в меню от 3 696 ₽)." }
   ],
   setGuests: ["5–10", "10–20", "20–40", "больше 40"],

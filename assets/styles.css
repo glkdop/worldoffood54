@@ -195,6 +195,9 @@ body.season-none .nav a.ny-only{display:none}
 .header-phone{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink-strong);white-space:nowrap;flex-shrink:0;padding:6px 6px}
 .header-phone .ic{width:17px;height:17px;color:var(--accent-text)}
 .header-phone:hover{color:var(--accent-text)}
+.header-vk{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--accent-text);text-decoration:none;flex-shrink:0;transition:border-color .2s,background .2s,color .2s}
+.header-vk:hover{border-color:var(--gold);background:var(--surface-2);color:var(--ink-strong)}
+.header-vk .ic{width:19px;height:19px}
 .cart-btn{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:6px 13px 6px 11px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-strong);cursor:pointer;font-weight:700;white-space:nowrap;flex-shrink:0;transition:transform .2s var(--ease),border-color .2s,background .2s}
 .cart-btn:hover{border-color:var(--gold);background:var(--surface)}
 .cart-count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding-inline:6px;border-radius:11px;background:var(--gold);color:var(--ink-on-gold);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -204,12 +207,12 @@ body.season-none .nav a.ny-only{display:none}
 @keyframes bump{30%{transform:scale(1.1)}60%{transform:scale(.96)}}
 .nav-btn{display:none;align-items:center;gap:7px;min-height:42px;padding:6px 14px 6px 11px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-strong);font-weight:700;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s}
 .nav-btn:hover{border-color:var(--gold);background:var(--surface-2)}
-@media (max-width:1200px){.nav{display:none}.nav-btn{display:inline-flex}}
+@media (max-width:1240px){.nav{display:none}.nav-btn{display:inline-flex}}
 @media (max-width:760px){
   :root{--header-h:58px}
   .site-header .cart-btn{display:none}
   .header-row{gap:8px}
-  .site-header .theme-toggle{width:42px;min-height:42px}
+  .site-header .theme-toggle,.header-vk{width:42px;min-height:42px;height:42px}
   .nav-btn{width:42px;padding:0;justify-content:center}
   .nav-btn span{display:none}
   .logo{gap:9px}
@@ -218,6 +221,7 @@ body.season-none .nav a.ny-only{display:none}
   .site-header.scrolled .header-row{min-height:54px}
 }
 @media (max-width:640px){.header-phone,.cart-btn .cart-sum{display:none}.logo-mark{font-size:1.35rem}.logo-sub{letter-spacing:.14em}}
+@media (max-width:380px){.header-vk{display:none}}
 @media (max-width:340px){.logo-sub{display:none}.logo-mark{font-size:1.25rem}}
 
 /* ===================== Hero (объединено с опытом и галереей) ===================== */
@@ -232,7 +236,6 @@ body.season-none .nav a.ny-only{display:none}
 .hero-catering{display:block;font-weight:700;font-size:clamp(2.7rem,2rem + 2.4vw,4.15rem);line-height:.94;letter-spacing:-.022em;padding-bottom:4px;background:var(--hero-catering-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{margin-top:10px;font-size:clamp(.96rem,.92rem + .16vw,1.06rem);line-height:1.5;color:var(--muted);max-width:54ch}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px}
-.hero-vk-link{padding-inline:4px;gap:6px;white-space:nowrap}
 .trust{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px 18px}
 .trust li{display:flex;align-items:flex-start;gap:11px}
 .trust-ic{width:36px;height:36px;padding:7px;border-radius:10px;background:var(--surface);color:var(--accent-text);border:1px solid var(--line);flex:none}
@@ -276,7 +279,6 @@ body.season-none .nav a.ny-only{display:none}
   .lead{font-size:13.5px;line-height:1.42}
   .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .hero-cta .btn{min-height:42px;padding:8px;font-size:13.5px}
-  .hero-vk-link{grid-column:span 2;justify-self:start;min-height:40px;padding:6px 4px;font-size:13.5px}
   .hero-gallery{gap:8px}
   .hero-gallery .ag-card{padding:4px;border-radius:14px}
   .hero-gallery .ag-card.ag-tall{aspect-ratio:16/9}
@@ -296,7 +298,7 @@ body.season-none .nav a.ny-only{display:none}
   .hero-steps li>div span,.ts-item span{font-size:12.5px}
   .terms-strip-grid{gap:8px 10px}
 }
-@media (max-width:359px){.hero-cta{grid-template-columns:1fr}.hero-vk-link{grid-column:auto}.terms-strip-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:359px){.hero-cta{grid-template-columns:1fr}.terms-strip-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* ===================== Food box (1 линия до меню) ===================== */
 .boxes-sec{background:var(--bg);padding-block:clamp(26px,3.2vw,42px);border-bottom:1px solid var(--line)}

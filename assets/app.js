@@ -303,7 +303,7 @@
       var cp = $(".card-compo", el); cp.textContent = compo; cp.hidden = !compo;
       var meta = $(".card-meta", el); meta.textContent = it.unitNote || ""; meta.hidden = !it.unitNote;
       var pp = priceParts(it), pr = $(".card-price", el), perPcs = $(".card-per-pcs", el);
-      pr.innerHTML = pp ? esc(pp.main) + (pp.per ? "<small>" + esc(pp.per) + "</small>" : "") : "Цена уточняется";
+      pr.innerHTML = pp ? esc(pp.main) + (pp.per ? "<small>" + esc(pp.per) + "</small>" : "") : "Цена по запросу";
       pr.classList.toggle("req", !pp);
       var pNote = perPieceNote(it);
       perPcs.textContent = pNote; perPcs.hidden = !pNote;
@@ -339,7 +339,7 @@
     var guests = S.setGuests || [], chosen = cart.sets[s.id] || guests[1] || guests[0], src = "img/sets/" + s.img + ".webp";
     var el = document.createElement("article");
     el.className = "card card-set";
-    var priceHtml = s.price ? esc("от " + fmt(s.price) + " ₽") : "Цена уточняется";
+    var priceHtml = s.price ? esc("от " + fmt(s.price) + " ₽") : "Рассчитаем под гостей";
     el.innerHTML = '<div class="card-media"><img loading="lazy" decoding="async" width="600" height="600" alt="' + esc(s.title) + '" src="' + src + '"><span class="badges"><span class="badge badge-set">Набор</span></span></div>' +
       '<div class="card-body"><h4 class="card-name">' + esc(s.title) + '</h4><select class="variant-select" aria-label="Сколько гостей: ' + esc(s.title) + '">' +
       guests.map(function (g) { return '<option value="' + esc(g) + '">' + esc(g) + " гостей</option>"; }).join("") + "</select>" +
@@ -582,7 +582,7 @@
       ? '<a class="card-media" href="#boxes" aria-label="Перейти к ' + esc(b.title) + '"><img loading="lazy" decoding="async" width="600" height="600" alt="' + esc(b.title) + '" src="' + photo + '"><span class="badges"><span class="badge badge-set">Food box</span></span><span class="card-peek">К боксам</span></a>'
       : '<a class="card-media" href="#boxes" aria-label="Перейти к ' + esc(b.title) + '"><span class="placeholder">' + ICON("i-box") + "Food box</span></a>";
     var pp = effectivePrice(ITEMS[b.id]);
-    var priceHtml = pp ? "от " + fmt(pp.from) + " ₽ <small>за бокс</small>" : "Цена уточняется";
+    var priceHtml = pp ? "от " + fmt(pp.from) + " ₽ <small>за бокс</small>" : "Цена по запросу";
     el.innerHTML = media + '<div class="card-body"><h4 class="card-name"><a class="card-link" href="#boxes">' + esc(b.title + (b.tagline ? " — " + b.tagline : "")) + '</a></h4>' +
       '<p class="card-compo">' + esc((b.items || []).join(", ")) + '</p><div class="card-foot"><div class="card-price-wrap"><p class="card-price' + (pp ? "" : " req") + '">' + priceHtml + '</p></div><div class="card-ctrl"></div></div></div>';
     var ctrl = $(".card-ctrl", el), img = $(".card-media img", el);
@@ -623,7 +623,7 @@
       });
       var totalFound = found.length + foundSets.length + foundBoxes.length;
       out.innerHTML = '<h3 class="group-title">Найдено: ' + totalFound + "</h3>";
-      if (!totalFound) out.innerHTML += '<p class="search-empty">Ничего не нашли. Попробуйте другое слово или оставьте быструю заявку — Ирина подберёт блюда.</p>';
+      if (!totalFound) out.innerHTML += '<p class="search-empty">Ничего не нашли. Попробуйте другое слово или оставьте заявку — поможем подобрать блюда.</p>';
       var grid = document.createElement("div"); grid.className = "grid";
       foundBoxes.forEach(function (b) { grid.appendChild(renderBoxSearchCard(b)); });
       foundSets.forEach(function (s) { grid.appendChild(renderSetCard(s)); });
@@ -658,13 +658,13 @@
       var el = document.createElement("article");
       el.className = "set-card reveal"; el.style.setProperty("--rd", (i * 0.08) + "s");
       var chosen = cart.sets[s.id] || (S.setGuests || [])[1] || (S.setGuests || [])[0];
-      var priceTextSet = s.price ? "от " + fmt(s.price) + " ₽" : "Цена уточняется";
+      var priceTextSet = s.price ? "от " + fmt(s.price) + " ₽" : "Рассчитаем под гостей";
       el.innerHTML = '<div class="set-media"><img class="set-img" loading="lazy" src="img/sets/' + s.img + '.webp" alt="' + esc(s.title) + '" width="600" height="600"></div>' +
         '<div class="set-body"><h4>' + esc(s.title) + "</h4><p>" + esc(s.text) + '</p>' +
         '<p class="field-label">Гостей</p><div class="set-guests" role="group" aria-label="Сколько гостей"></div>' +
         '<div class="set-foot"><div class="set-price-row"><span class="set-price' + (s.price ? " is-fixed" : "") + '">' + esc(priceTextSet) + '</span>' +
         (s.guestsHint ? '<small class="card-meta">' + esc(s.guestsHint) + "</small>" : "") + '</div>' +
-        '<div class="set-btns"><button class="btn btn-sm" type="button" data-set-add></button><button class="btn btn-link" type="button" data-open-request data-req-item="' + esc(s.title) + '">Запрос</button></div></div></div>';
+        '<div class="set-btns"><button class="btn btn-sm" type="button" data-set-add></button><button class="btn btn-link" type="button" data-open-request data-req-item="' + esc(s.title) + '">Узнать цену</button></div></div></div>';
       var gBox = $(".set-guests", el), btn = $("[data-set-add]", el);
       (S.setGuests || []).forEach(function (g) {
         var b = document.createElement("button"); b.type = "button"; b.textContent = g; b.dataset.g = g;
@@ -702,8 +702,8 @@
       el.innerHTML = '<div class="box-media"><div class="box-tray n' + cells.length + '">' + cells.join("") + '</div><span class="box-num">' + esc(b.title.replace(/^Food box\s*/, "")) + "</span></div>" +
         '<div class="box-body"><div class="box-title-row"><div><p class="box-kicker">' + esc(b.title) + "</p><h3>" + esc(b.tagline || "") + "</h3></div></div>" +
         '<ul class="box-list">' + (b.items || []).map(function (x) { return "<li>" + ICON("i-check") + "<span>" + esc(x) + "</span></li>"; }).join("") + "</ul>" +
-        '<div class="box-foot-bar"><div class="box-price' + (pp ? "" : " is-req") + '"><b>' + (pp ? "от " + fmt(pp.from) + " ₽" : "Цена уточняется") + "</b><span>" + (b.guestsHint ? esc(b.guestsHint) : "под число гостей") + '</span></div>' +
-        '<div class="box-actions"><div class="box-ctrl"></div><button class="btn btn-link" type="button" data-open-request data-req-item="' + esc(b.title + (b.tagline ? " (" + b.tagline + ")" : "")) + '">Запрос</button></div></div></div>';
+        '<div class="box-foot-bar"><div class="box-price' + (pp ? "" : " is-req") + '"><b>' + (pp ? "от " + fmt(pp.from) + " ₽" : "Рассчитаем цену") + "</b><span>" + (b.guestsHint ? esc(b.guestsHint) : "под число гостей") + '</span></div>' +
+        '<div class="box-actions"><div class="box-ctrl"></div><button class="btn btn-link" type="button" data-open-request data-req-item="' + esc(b.title + (b.tagline ? " (" + b.tagline + ")" : "")) + '">Узнать цену</button></div></div></div>';
       var ctrl = $(".box-ctrl", el), firstImg = $(".box-cell img", el), photoSrc = photos.length ? imgSrc(photos[0]) : null;
       function upd() {
         var q = qtyOf(b.id);
@@ -755,7 +755,7 @@
     $("#qvCompo").textContent = isVar ? splitCompo(variantLabel(it))[1] : "";
     $("#qvPortion").textContent = it.unitNote || "—";
     var pStr = priceText(it), pPer = perPieceNote(it);
-    $("#qvPrice").textContent = pStr ? pStr + (pPer ? " (" + pPer + ")" : "") : "уточняется";
+    $("#qvPrice").textContent = pStr ? pStr + (pPer ? " (" + pPer + ")" : "") : "по запросу";
     updQVBuy();
     var more = CARDS.filter(function (e) { return e.cat === card.catRef && e.card !== card && !e.card.placeholder; })
       .sort(function (a, b) { return (b.card.hit ? 1 : 0) - (a.card.hit ? 1 : 0); }).slice(0, 4);
@@ -789,7 +789,7 @@
     });
   }
 
-  /* ================= Подбор меню (квиз) ================= */
+  /* ================= Подбор меню ================= */
   var quiz = { step: 1, occ: null, guests: 10, fmt: null, offset: 0, result: [] };
   var OCC = [{ id: "ny", t: "Новый год дома", i: "i-gift" }, { id: "corp", t: "Офис и корпоратив", i: "i-brief" }, { id: "bday", t: "День рождения", i: "i-spark" }, { id: "other", t: "Другой праздник", i: "i-chef" }];
   var FMT = [{ id: "buffet", t: "Фуршет", s: "Канапе, брускетты, тарталетки — удобно есть стоя" }, { id: "table", t: "Застолье", s: "Салаты и горячее за общим столом" }, { id: "mix", t: "Всего понемногу", s: "Салаты, закуски и ассорти" }];
@@ -900,9 +900,9 @@
   function dateWarningFor(dateStr) {
     var d = parseISO(dateStr), msg = "", today = new Date(); today.setHours(0, 0, 0, 0);
     if (d) {
-      if (d < minDate()) msg = "Заказ оформляют за " + (S.leadTimeHours || 24) + " часа. Ирина уточнит, получится ли раньше.";
+      if (d < minDate()) msg = "Заказ оформляют минимум за " + (S.leadTimeHours || 24) + " часа — уточним, получится ли успеть раньше.";
       var dl = parseISO(S.newYearDeadline);
-      if (dl && S.season === "newyear" && today > dl && (mmdd(d) >= "12-28" || mmdd(d) <= "01-08")) msg = "Новогодние заказы принимали до " + human(S.newYearDeadline) + ". Напишите Ирине — уточним возможность.";
+      if (dl && S.season === "newyear" && today > dl && (mmdd(d) >= "12-28" || mmdd(d) <= "01-08")) msg = "Новогодние заказы принимали до " + human(S.newYearDeadline) + ". Напишите нам — уточним возможность.";
     }
     return msg;
   }
@@ -989,7 +989,7 @@
       var li = document.createElement("li"); li.className = "cart-line";
       var thumb = (it.img ? imgSrc(it.img) : (BOXES[id] && BOXES[id].photos && BOXES[id].photos[0] ? imgSrc(BOXES[id].photos[0]) : null));
       li.innerHTML = (thumb ? '<img src="' + thumb + '" alt="">' : '<span class="ph" aria-hidden="true"></span>') +
-        '<div><p class="nm">' + esc(it.name) + '</p><p class="sub">' + esc(priceText(it) || "цена уточняется") + "</p></div>" +
+        '<div><p class="nm">' + esc(it.name) + '</p><p class="sub">' + esc(priceText(it) || "цена по запросу") + "</p></div>" +
         '<div class="ctrl"><div class="mini-stepper"><button type="button" data-d="-1" aria-label="Меньше">' + ICON("i-minus") + "</button><span>" + q + " " + unitLabel(it, q) + '</span><button type="button" data-d="1" aria-label="Больше">' + ICON("i-plus") + "</button></div>" +
         '<span class="line-sum">' + (s == null ? "уточняется" : "от " + fmt(s) + " ₽") + "</span></div>";
       li.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) inc(id, +b.dataset.d); });
@@ -1000,7 +1000,7 @@
       var sg = setWeightEstimate(sid);
       totalGrams += sg.g;
       if (!sg.exact) anyApprox = true;
-      li.innerHTML = '<img src="img/sets/' + s.img + '.webp" alt=""><div><p class="nm">' + esc(s.title) + '</p><p class="sub">' + esc(cart.sets[sid]) + ' гостей' + (s.price ? ' · от ' + fmt(s.price) + ' ₽' : ' · состав подберёт Ирина') + '</p></div><div class="ctrl"><button class="btn-link" type="button">Убрать</button><span class="line-sum">' + (s.price ? "от " + fmt(s.price) + " ₽" : "уточняется") + "</span></div>";
+      li.innerHTML = '<img src="img/sets/' + s.img + '.webp" alt=""><div><p class="nm">' + esc(s.title) + '</p><p class="sub">' + esc(cart.sets[sid]) + ' гостей' + (s.price ? ' · от ' + fmt(s.price) + ' ₽' : ' · состав согласуем') + '</p></div><div class="ctrl"><button class="btn-link" type="button">Убрать</button><span class="line-sum">' + (s.price ? "от " + fmt(s.price) + " ₽" : "уточняется") + "</span></div>";
       $("button", li).addEventListener("click", function () { delete cart.sets[sid]; saveCart(); });
       lines.appendChild(li);
     });
@@ -1014,12 +1014,12 @@
       var pcsG = totalPieces > 0 ? Math.round((totalPieces / gNum) * 10) / 10 : 0;
       var statusHint = perG < 300 ? "Маловато для застолья (норма 350–550 г/чел)" : perG <= 700 ? "Оптимально по нормам кейтеринга (350–550 г/чел)" : "Сытный объём с хорошим запасом";
       html += '<div class="guest-weight-box"><b>На 1 гостя (' + gNum + ' ' + plural(gNum, ["чел.", "чел.", "чел."]) + '): ~' + fmt(perG) + ' г' + (pcsG ? " · ≈ " + pcsG + " шт" : "") + "</b>" +
-        "<span>" + esc(statusHint) + ". " + (anyApprox ? "Салаты посчитаны по 600–850 г, закуски — ориентировочно; точный выход уточнит Ирина." : "Расчёт по данным меню.") + "</span></div>";
+        "<span>" + esc(statusHint) + ". " + (anyApprox ? "Салаты посчитаны по 600–850 г, закуски — ориентировочно; точный выход подтвердим при согласовании." : "Расчёт по данным меню.") + "</span></div>";
     }
     if (t.req) html += '<p class="sum-note">+ ' + t.req + " " + plural(t.req, ["позиция", "позиции", "позиций"]) + " с уточнением цены</p>";
     if (S.minOrder && t.sum < S.minOrder) {
       html += t.req
-        ? '<p class="warn">Сумма по фиксированным позициям меньше ' + fmt(S.minOrder) + " ₽ — итоговую стоимость с учётом позиций по запросу уточнит Ирина.</p>"
+        ? '<p class="warn">Сумма по фиксированным позициям меньше ' + fmt(S.minOrder) + " ₽ — итоговую стоимость с учётом позиций по запросу уточним при подтверждении.</p>"
         : '<p class="warn">Минимальный заказ — ' + fmt(S.minOrder) + " ₽. Добавьте ещё на " + fmt(S.minOrder - t.sum) + " ₽.</p>";
     }
     if (S.freeDeliveryFrom) {
@@ -1077,7 +1077,7 @@
   function orderLines() {
     var out = Object.keys(cart.lines).map(function (id) {
       var it = ITEMS[id], q = cart.lines[id], s = lineSum(it, q);
-      return "• " + it.name + " — " + q + " " + unitLabel(it, q) + " — " + (s == null ? "цена уточняется" : "от " + fmt(s) + " ₽");
+      return "• " + it.name + " — " + q + " " + unitLabel(it, q) + " — " + (s == null ? "цена по запросу" : "от " + fmt(s) + " ₽");
     });
     Object.keys(cart.sets).forEach(function (sid) {
       var st = SETS[sid];
@@ -1117,7 +1117,7 @@
       var base = f.url + (f.url.indexOf("?") >= 0 ? "&" : "?"), direct = base + p.join("&"), src = base + "iframe=1&" + p.join("&");
       var title = '<p class="alt-title">Контакты для подтверждения — данные заказа уже переданы</p>';
       var openBtn = '<a class="btn btn-primary btn-wide" href="' + esc(direct) + '" target="_blank" rel="noopener">Открыть форму заявки ' + ICON("i-arrow") + "</a>";
-      var note = '<p class="sum-note">После отправки Ирина свяжется с вами ' + esc(S.replyTime || "") + " (" + esc(S.hours || "") + ").</p>";
+      var note = '<p class="sum-note">После отправки свяжемся с вами ' + esc(S.replyTime || "") + " (" + esc(S.hours || "") + ").</p>";
       if (location.protocol === "file:") {
         host.innerHTML = title + '<div class="form-missing">' + esc(fallbackNote || "На локальном диске форма открывается на отдельной странице — параметры уже заполнены.") + openBtn + "</div>" + note;
       } else {
@@ -1131,7 +1131,7 @@
         setTimeout(function () { if (fr.isConnected && !fr.dataset.ok) { if (ld) ld.hidden = true; fr.hidden = true; $(".form-fallback", host).hidden = false; } }, 7000);
       }
     } else {
-      host.innerHTML = '<div class="form-missing">Скопируйте готовый текст ниже и отправьте Ирине в ВК или продиктуйте по телефону.</div>';
+      host.innerHTML = '<div class="form-missing">Скопируйте готовый текст ниже и отправьте нам в ВК или продиктуйте по телефону.</div>';
     }
   }
 
