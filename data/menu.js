@@ -1,6 +1,6 @@
 /* Сгенерировано из Прайс_для_сайта.xlsx скриптом tools/build_menu.mjs — правьте прайс, а не этот файл */
 window.MENU = {
- "generated": "2026-11-30",
+ "generated": "2026-12-02",
  "categories": [
   {
    "id": "salads",
@@ -968,11 +968,17 @@ window.MENU = {
        "id": "mini-profitroli-s-krevetkoy",
        "name": "Мини-профитроли с креветкой",
        "img": "mini-profitroli-s-krevetkoy",
-       "price": null,
+       "price": {
+        "from": 4599,
+        "to": null,
+        "per": "box",
+        "perCount": null
+       },
        "unit": "бокс",
        "min": 1,
        "step": 1,
-       "unitNote": "бокс 49 шт",
+       "unitNote": "бокс 49 шт · ~1,96 кг",
+       "weightG": 1960,
        "hit": false,
        "ny": false
       }
@@ -1262,11 +1268,17 @@ window.MENU = {
        "id": "konvertiki-s-vetchinoy-i-syrom",
        "name": "Конвертики с ветчиной и сыром",
        "img": "konvertiki-s-vetchinoy-i-syrom",
-       "price": null,
+       "price": {
+        "from": 130,
+        "to": null,
+        "per": "pcs",
+        "perCount": null
+       },
        "unit": "шт",
        "min": 8,
        "step": 1,
-       "unitNote": "от 8 шт",
+       "unitNote": "70 г · от 8 шт",
+       "weightG": 70,
        "hit": false,
        "ny": false
       },
@@ -1505,11 +1517,17 @@ window.MENU = {
        "id": "shashlychok-s-krevetkoy-i-ananasom",
        "name": "Шашлычок с креветкой и ананасом",
        "img": "shashlychok-iz-krevetok-s-ananasom",
-       "price": null,
+       "price": {
+        "from": 220,
+        "to": null,
+        "per": "pcs",
+        "perCount": null
+       },
        "unit": "шт",
-       "min": 1,
+       "min": 8,
        "step": 1,
-       "unitNote": null,
+       "unitNote": "100 г · от 8 шт",
+       "weightG": 100,
        "hit": false,
        "ny": false
       },
@@ -1517,11 +1535,17 @@ window.MENU = {
        "id": "shashlychok-iz-tsyplenka-s-tomatom",
        "name": "Шашлычок из цыплёнка с томатом",
        "img": "shashlychok-iz-tsyplenka-s-tomatami",
-       "price": null,
+       "price": {
+        "from": 220,
+        "to": null,
+        "per": "pcs",
+        "perCount": null
+       },
        "unit": "шт",
-       "min": 1,
+       "min": 8,
        "step": 1,
-       "unitNote": null,
+       "unitNote": "100 г · от 8 шт",
+       "weightG": 100,
        "hit": false,
        "ny": false
       },
@@ -1529,11 +1553,17 @@ window.MENU = {
        "id": "zapechennye-kartofelnye-dolki",
        "name": "Запечённые картофельные дольки",
        "img": "zapechennye-kartofelnye-dolki",
-       "price": null,
-       "unit": "шт",
-       "min": 1,
+       "price": {
+        "from": 180,
+        "to": null,
+        "per": "portion_single",
+        "perCount": null
+       },
+       "unit": "порц.",
+       "min": 4,
        "step": 1,
-       "unitNote": null,
+       "unitNote": "250 г · от 4 порц.",
+       "weightG": 250,
        "hit": false,
        "ny": false
       },
@@ -1541,11 +1571,17 @@ window.MENU = {
        "id": "mini-lyulya-kebab",
        "name": "Мини люля-кебаб",
        "img": "mini-lyulya-kebab",
-       "price": null,
+       "price": {
+        "from": 250,
+        "to": null,
+        "per": "pcs",
+        "perCount": null
+       },
        "unit": "шт",
-       "min": 1,
+       "min": 8,
        "step": 1,
-       "unitNote": null,
+       "unitNote": "80 г · от 8 шт",
+       "weightG": 80,
        "hit": false,
        "ny": false
       },
@@ -1553,11 +1589,17 @@ window.MENU = {
        "id": "shashlychok-iz-svininy",
        "name": "Шашлычок из свинины",
        "img": "mini-shashlychok-iz-svininy",
-       "price": null,
+       "price": {
+        "from": 200,
+        "to": null,
+        "per": "pcs",
+        "perCount": null
+       },
        "unit": "шт",
-       "min": 1,
+       "min": 8,
        "step": 1,
-       "unitNote": null,
+       "unitNote": "100 г · от 8 шт",
+       "weightG": 100,
        "hit": false,
        "ny": false
       },
@@ -1565,11 +1607,17 @@ window.MENU = {
        "id": "shampinony-farshirovannye",
        "name": "Шампиньоны фаршированные",
        "img": "farshirovannye-shampinony",
-       "price": null,
+       "price": {
+        "from": 100,
+        "to": null,
+        "per": "pcs",
+        "perCount": null
+       },
        "unit": "шт",
-       "min": 1,
+       "min": 8,
        "step": 1,
-       "unitNote": null,
+       "unitNote": "40 г · от 8 шт",
+       "weightG": 40,
        "hit": false,
        "ny": false
       },
@@ -1577,11 +1625,17 @@ window.MENU = {
        "id": "kurinye-rulety-s-syrom-v-bekone",
        "name": "Куриные рулеты с сыром в беконе",
        "img": "kurinye-rulety-s-syrom-v-bekone",
-       "price": null,
+       "price": {
+        "from": 240,
+        "to": null,
+        "per": "pcs",
+        "perCount": null
+       },
        "unit": "шт",
-       "min": 1,
+       "min": 8,
        "step": 1,
-       "unitNote": null,
+       "unitNote": "90 г · от 8 шт",
+       "weightG": 90,
        "hit": false,
        "ny": false
       },
@@ -1589,11 +1643,17 @@ window.MENU = {
        "id": "kurinye-rulety-s-gribami",
        "name": "Куриные рулеты с грибами",
        "img": "kurinye-rulety-s-gribami",
-       "price": null,
+       "price": {
+        "from": 200,
+        "to": null,
+        "per": "pcs",
+        "perCount": null
+       },
        "unit": "шт",
-       "min": 1,
+       "min": 8,
        "step": 1,
-       "unitNote": null,
+       "unitNote": "90 г · от 8 шт",
+       "weightG": 90,
        "hit": false,
        "ny": false
       },
@@ -1606,11 +1666,17 @@ window.MENU = {
          "id": "food-box-1-lyulya-shashlychki-dolki-luk",
          "name": "Food box №1 — люля, шашлычки, дольки, лук, салат, соусы",
          "img": null,
-         "price": null,
+         "price": {
+          "from": 3200,
+          "to": null,
+          "per": "box",
+          "perCount": null
+         },
          "unit": "бокс",
          "min": 1,
          "step": 1,
-         "unitNote": "бокс",
+         "unitNote": "бокс · 2 кг",
+         "weightG": 2000,
          "hit": false,
          "ny": false,
          "variant": "Food box №1 — люля, шашлычки, дольки, лук, салат, соусы"
@@ -1619,11 +1685,17 @@ window.MENU = {
          "id": "food-box-2-kupaty-shashlyki-shampinony-s",
          "name": "Food box №2 — купаты, шашлыки, шампиньоны, салат, соусы",
          "img": null,
-         "price": null,
+         "price": {
+          "from": 3500,
+          "to": null,
+          "per": "box",
+          "perCount": null
+         },
          "unit": "бокс",
          "min": 1,
          "step": 1,
-         "unitNote": "бокс",
+         "unitNote": "бокс · 2 кг",
+         "weightG": 2000,
          "hit": false,
          "ny": false,
          "variant": "Food box №2 — купаты, шашлыки, шампиньоны, салат, соусы"
@@ -1632,11 +1704,17 @@ window.MENU = {
          "id": "food-box-3-ovoschi-gril",
          "name": "Food box №3 «Овощи гриль»",
          "img": null,
-         "price": null,
+         "price": {
+          "from": 2800,
+          "to": null,
+          "per": "box",
+          "perCount": null
+         },
          "unit": "бокс",
          "min": 1,
          "step": 1,
-         "unitNote": "бокс",
+         "unitNote": "бокс · 2 кг",
+         "weightG": 2000,
          "hit": false,
          "ny": false,
          "variant": "Food box №3 «Овощи гриль»"
@@ -1664,13 +1742,14 @@ window.MENU = {
        "price": {
         "from": 180,
         "to": null,
-        "per": null,
+        "per": "pcs",
         "perCount": null
        },
        "unit": "шт",
-       "min": 1,
+       "min": 8,
        "step": 1,
-       "unitNote": null,
+       "unitNote": "150 г · от 8 шт",
+       "weightG": 150,
        "hit": false,
        "ny": false
       }

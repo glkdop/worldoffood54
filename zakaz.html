@@ -101,16 +101,16 @@
   var h=new URLSearchParams(location.hash.slice(1)),lines=[],edit=false;
   (h.get("o")||"").split(",").filter(Boolean).forEach(function(p){
     var a=p.split("*"),id=a[0],q=+a[1];
-    if(id.indexOf("set-")===0){var s=SETS[id.slice(4)];if(s)lines.push({set:s,guests:(S.setGuests||[])[q]||"?"});}
+    if(id.indexOf("set-")===0){var s=SETS[id.slice(4)];if(s)lines.push({set:s,q:Math.max(1,q||1)});}
     else if(ITEMS[id]&&q>0)lines.push({it:ITEMS[id],q:q});
   });
   var meta={d:h.get("d"),t:h.get("t"),g:h.get("g"),z:h.get("z"),n:h.get("n")};
   function toast(m){var t=document.getElementById("toast");t.textContent=m;t.hidden=false;setTimeout(function(){t.hidden=true;},2400);}
-  function link(){var parts=lines.map(function(l){return l.set?"set-"+l.set.id+"*"+(S.setGuests||[]).indexOf(l.guests):l.it.id+"*"+l.q;});
+  function link(){var parts=lines.map(function(l){return l.set?"set-"+l.set.id+"*"+l.q:l.it.id+"*"+l.q;});
     return (/^https?:$/.test(location.protocol)?location.href.split(/[?#]/)[0].replace(/[^\/]*$/,""):(S.siteUrl||"").replace(/\/$/,"")+"/")+"zakaz.html#o="+encodeURIComponent(parts.join(","))+"&d="+encodeURIComponent(meta.d||"")+"&t="+encodeURIComponent(meta.t||"")+"&g="+encodeURIComponent(meta.g||"")+"&z="+encodeURIComponent(meta.z||"")+"&n="+encodeURIComponent(meta.n||"");}
-  function total(){var s=0,r=0;lines.forEach(function(l){if(l.set){if(l.set.price)s+=l.set.price;else r++;}else{var p=itemPrice(l.it);if(p==null)r++;else s+=p*l.q;}});return{s:s,r:r};}
+  function total(){var s=0,r=0;lines.forEach(function(l){if(l.set){if(l.set.price)s+=l.set.price*l.q;else r++;}else{var p=itemPrice(l.it);if(p==null)r++;else s+=p*l.q;}});return{s:s,r:r};}
   function text(){var t=total();return ["Заказ № "+(meta.n||"—")].concat(lines.map(function(l){
-    if(l.set)return "• "+l.set.title+" — "+l.guests+" гостей — "+(l.set.price?"от "+fmt(l.set.price)+" ₽":"уточняется");
+    if(l.set)return "• "+l.set.title+" — "+l.q+" "+plural(l.q,["набор","набора","наборов"])+" — "+(l.set.price?"от "+fmt(l.set.price*l.q)+" ₽":"уточняется");
     var p=itemPrice(l.it);
     return "• "+l.it.name+" — "+l.q+" "+unit(l.it,l.q)+" — "+(p!=null?"от "+fmt(p*l.q)+" ₽":"цена по запросу");
   }),["Предварительно: "+(t.s?"от "+fmt(t.s)+" ₽":"—")+(t.r?" + "+t.r+" поз. по запросу":""),"Ссылка: "+link()]).join("\n");}
@@ -120,7 +120,10 @@
     if(!lines.length){z.innerHTML='<div class="z-empty"><h1>Заказ не найден</h1><p>Ссылка неполная или заказ пуст. <a href="index.html">Перейти в меню</a></p></div>';return;}
     var t=total();
     var rows=lines.map(function(l,i){
-      if(l.set)return '<tr><td><img src="img/sets/'+l.set.img+'.webp" alt=""></td><td>'+esc(l.set.title)+'<br><small>'+esc(l.guests)+' гостей</small></td><td class="num">—</td><td class="num">'+(l.set.price?"от "+fmt(l.set.price)+" ₽":"уточняется")+'</td></tr>';
+      if(l.set){
+        var sq=edit?'<span class="mini-stepper" style="display:inline-flex"><button type="button" data-i="'+i+'" data-d="-1">−</button><span>'+l.q+" "+plural(l.q,["набор","набора","наборов"])+'</span><button type="button" data-i="'+i+'" data-d="1">+</button></span>':l.q+" "+plural(l.q,["набор","набора","наборов"]);
+        return '<tr><td><img src="img/sets/'+l.set.img+'.webp" alt=""></td><td>'+esc(l.set.title)+(l.set.guestsHint?'<br><small>'+esc(l.set.guestsHint)+'</small>':'')+'</td><td class="num">'+sq+'</td><td class="num">'+(l.set.price?"от "+fmt(l.set.price*l.q)+" ₽":"уточняется")+'</td></tr>';
+      }
       var it=l.it,p=itemPrice(it),q=edit?'<span class="mini-stepper" style="display:inline-flex"><button type="button" data-i="'+i+'" data-d="-1">−</button><span>'+l.q+" "+unit(it,l.q)+'</span><button type="button" data-i="'+i+'" data-d="1">+</button></span>':l.q+" "+unit(it,l.q);
       var boxPhoto=BOXES[it.id]&&BOXES[it.id].photos&&BOXES[it.id].photos[0]?BOXES[it.id].photos[0]:it.img;
       return '<tr><td>'+(boxPhoto?'<img src="img/menu/'+boxPhoto+'.webp" alt="">':"")+'</td><td>'+esc(it.name)+'</td><td class="num">'+q+'</td><td class="num">'+(p!=null?"от "+fmt(p*l.q)+" ₽":"уточняется")+"</td></tr>";
@@ -134,8 +137,9 @@
     document.getElementById("bText").onclick=function(){copy(text(),"Текст заказа скопирован");};
     document.getElementById("bLink").onclick=function(){copy(link(),"Ссылка на заказ скопирована");};
     document.getElementById("bPrint").onclick=function(){window.print();};
-    Array.prototype.forEach.call(z.querySelectorAll("[data-i]"),function(b){b.onclick=function(){var l=lines[+b.dataset.i],it=l.it,d=+b.dataset.d;
-      l.q=d>0?l.q+it.step:l.q-it.step;if(l.q<it.min){lines.splice(+b.dataset.i,1);}render();};});
+    Array.prototype.forEach.call(z.querySelectorAll("[data-i]"),function(b){b.onclick=function(){var l=lines[+b.dataset.i],d=+b.dataset.d;
+      if(l.set){l.q+=d;if(l.q<1)lines.splice(+b.dataset.i,1);}
+      else{var it=l.it;l.q=d>0?l.q+it.step:l.q-it.step;if(l.q<it.min){lines.splice(+b.dataset.i,1);}}render();};});
   }
   render();
 })();

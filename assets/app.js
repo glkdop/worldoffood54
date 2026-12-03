@@ -80,7 +80,7 @@
   function priceParts(it) {
     var p = effectivePrice(it); if (!p) return null;
     var main = p.to ? fmt(p.from) + "–" + fmt(p.to) + " ₽" : "от " + fmt(p.from) + " ₽";
-    var per = p.per === "pcs" ? "/шт" : p.per === "portion" ? "за " + p.perCount + " шт" : p.per === "box" ? "за бокс" : "";
+    var per = p.per === "pcs" ? "/шт" : p.per === "portion_single" ? "/порц." : p.per === "portion" ? "за " + p.perCount + " шт" : p.per === "box" ? "за бокс" : "";
     return { main: main, per: per };
   }
   function perPieceNote(it) {
@@ -146,7 +146,7 @@
     var n = norm(it.name || "");
     if (it.id && BOXES[it.id]) return { g: 2000, exact: false };
     if (it.cat === "assorti") return { g: 1000, exact: false };
-    if (it.cat === "desserts") return { g: 80, exact: false };
+    if (it.cat === "desserts") return { g: 150, exact: false };
     if (it.cat === "kanape") return { g: n.indexOf("брускетт") >= 0 ? 60 : 35, exact: false };
     if (it.cat === "tart") {
       if (it.unit === "бокс") {
@@ -176,7 +176,7 @@
     if (it.unit === "шт") return 1;
     if (it.unit === "порц.") {
       var pm = String(it.unitNote || "").match(/(\d+)\s*шт/);
-      return pm ? +pm[1] : 8;
+      return pm ? +pm[1] : 0;
     }
     if (it.unit === "бокс") {
       var bm = String(it.unitNote || "").match(/(\d+)\s*шт/);
@@ -187,9 +187,10 @@
   function setWeightEstimate(sid) {
     var s = SETS[sid];
     if (s && typeof s.weight === "number" && s.weight > 0) return { g: s.weight, exact: true };
-    if (sid === "salatov") return { g: 800, exact: false };
+    if (sid === "salatov") return { g: 3200, exact: false };
     if (sid === "goryachego") return { g: 1600, exact: false };
-    if (sid === "zakusok") return { g: 1320, exact: false };
+    if (sid === "zakusok") return { g: 1300, exact: false };
+    if (sid === "tartaletok") return { g: 1260, exact: false };
     return { g: 1200, exact: false };
   }
 
@@ -197,10 +198,14 @@
   var cart = store.get("wof-cart", null) || { lines: {}, sets: {}, meta: {} };
   cart.lines = cart.lines || {}; cart.sets = cart.sets || {}; cart.meta = cart.meta || {};
   Object.keys(cart.lines).forEach(function (id) { if (!ITEMS[id]) delete cart.lines[id]; });
-  Object.keys(cart.sets).forEach(function (id) { if (!SETS[id]) delete cart.sets[id]; });
+  Object.keys(cart.sets).forEach(function (id) {
+    if (!SETS[id]) delete cart.sets[id];
+    else if (typeof cart.sets[id] !== "number" || !isFinite(cart.sets[id]) || cart.sets[id] < 1) cart.sets[id] = 1;
+  });
   var listeners = [];
   function saveCart() { store.set("wof-cart", cart); listeners.forEach(function (fn) { fn(); }); }
   function qtyOf(id) { return cart.lines[id] || 0; }
+  function setQtyOf(sid) { var v = cart.sets[sid]; return typeof v === "number" && v > 0 ? v : 0; }
   function setQty(id, q) { if (!ITEMS[id]) return; if (q <= 0) delete cart.lines[id]; else cart.lines[id] = q; saveCart(); }
   function inc(id, dir, fromEl) {
     var it = ITEMS[id], q = qtyOf(id);
@@ -208,13 +213,25 @@
     else setQty(id, q - it.step < it.min ? 0 : q - it.step);
     if (dir > 0 && !q) { flyToCart(fromEl, it.img ? imgSrc(it.img) : null); showAdded(it); }
   }
+  function incSet(sid, dir, fromEl, thumbSrc) {
+    var s = SETS[sid]; if (!s) return;
+    var q = setQtyOf(sid), next = q + dir;
+    if (next <= 0) delete cart.sets[sid];
+    else cart.sets[sid] = next;
+    saveCart();
+    if (dir > 0 && !q) {
+      flyToCart(fromEl, thumbSrc);
+      showAdded({ imgSrc: thumbSrc, name: s.title }, s.title + (s.guestsHint ? " · " + s.guestsHint : ""));
+    }
+  }
   function totals() {
     var sum = 0, req = 0, count = 0;
     Object.keys(cart.lines).forEach(function (id) { var s = lineSum(ITEMS[id], cart.lines[id]); count++; if (s == null) req++; else sum += s; });
     Object.keys(cart.sets).forEach(function (sid) {
+      var sq = setQtyOf(sid); if (!sq) return;
       count++;
       var sp = SETS[sid] && SETS[sid].price;
-      if (sp) sum += sp; else req++;
+      if (sp) sum += sp * sq; else req++;
     });
     return { sum: sum, req: req, count: count };
   }
@@ -336,26 +353,27 @@
   /* ================= Набор на компанию — карточкой в меню ================= */
   function setsFor(catId) { return (S.sets || []).filter(function (s) { return s.menuCat === catId; }); }
   function renderSetCard(s) {
-    var guests = S.setGuests || [], chosen = cart.sets[s.id] || guests[1] || guests[0], src = "img/sets/" + s.img + ".webp";
+    var src = "img/sets/" + s.img + ".webp";
     var el = document.createElement("article");
     el.className = "card card-set";
     var priceHtml = s.price ? esc("от " + fmt(s.price) + " ₽") : "Рассчитаем под гостей";
     el.innerHTML = '<div class="card-media"><img loading="lazy" decoding="async" width="600" height="600" alt="' + esc(s.title) + '" src="' + src + '"><span class="badges"><span class="badge badge-set">Набор</span></span></div>' +
-      '<div class="card-body"><h4 class="card-name">' + esc(s.title) + '</h4><select class="variant-select" aria-label="Сколько гостей: ' + esc(s.title) + '">' +
-      guests.map(function (g) { return '<option value="' + esc(g) + '">' + esc(g) + " гостей</option>"; }).join("") + "</select>" +
-      '<p class="card-compo">' + esc(s.text) + '</p><div class="card-foot"><div class="card-price-wrap"><p class="card-price' + (s.price ? "" : " req") + '">' + priceHtml + '</p></div><div class="card-ctrl"></div></div></div>';
-    var sel = $("select", el), ctrl = $(".card-ctrl", el), img = $(".card-media img", el);
+      '<div class="card-body"><h4 class="card-name">' + esc(s.title) + '</h4>' +
+      '<p class="card-compo">' + esc(s.text) + '</p>' +
+      (s.guestsHint ? '<p class="card-meta">' + esc(s.guestsHint) + "</p>" : "") +
+      '<div class="card-foot"><div class="card-price-wrap"><p class="card-price' + (s.price ? "" : " req") + '">' + priceHtml + '</p></div><div class="card-ctrl"></div></div></div>';
+    var ctrl = $(".card-ctrl", el), img = $(".card-media img", el);
     function upd() {
-      if (cart.sets[s.id]) chosen = cart.sets[s.id];
-      sel.value = chosen;
-      var on = !!cart.sets[s.id];
-      ctrl.innerHTML = '<button class="plus-btn' + (on ? " is-on" : "") + '" type="button" aria-pressed="' + on + '" aria-label="' + (on ? "Убрать из заказа: " : "Добавить в заказ: ") + esc(s.title) + '">' + ICON(on ? "i-check" : "i-plus") + "</button>";
+      var q = setQtyOf(s.id);
+      var html = q ? '<div class="stepper"><button type="button" data-d="-1" aria-label="Меньше">' + ICON("i-minus") + '</button><span class="q" aria-live="polite">' + q + ' наб.</span><button type="button" data-d="1" aria-label="Больше">' + ICON("i-plus") + "</button></div>"
+        : '<button class="plus-btn" type="button" aria-label="Добавить в заказ: ' + esc(s.title) + '">' + ICON("i-plus") + "</button>";
+      if (ctrl.dataset.state !== (q ? "s" : "p")) { ctrl.innerHTML = html; ctrl.dataset.state = q ? "s" : "p"; }
+      else if (q) $(".q", ctrl).textContent = q + " наб.";
     }
-    sel.addEventListener("change", function () { chosen = sel.value; if (cart.sets[s.id]) { cart.sets[s.id] = chosen; saveCart(); } });
     ctrl.addEventListener("click", function (e) {
-      if (!e.target.closest("button")) return;
-      if (cart.sets[s.id]) { delete cart.sets[s.id]; saveCart(); }
-      else { cart.sets[s.id] = chosen; saveCart(); flyToCart(img, src); showAdded({ imgSrc: src, name: s.title }, s.title + " · " + chosen + " гостей"); }
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.classList.contains("plus-btn")) incSet(s.id, 1, img, src);
+      else incSet(s.id, +b.dataset.d, img, src);
     });
     listeners.push(upd); upd();
     return el;
@@ -655,32 +673,26 @@
   function renderSets() {
     var grid = $("#setsGrid"); if (!grid) return;
     (S.sets || []).forEach(function (s, i) {
+      var src = "img/sets/" + s.img + ".webp";
       var el = document.createElement("article");
       el.className = "set-card reveal"; el.style.setProperty("--rd", (i * 0.08) + "s");
-      var chosen = cart.sets[s.id] || (S.setGuests || [])[1] || (S.setGuests || [])[0];
       var priceTextSet = s.price ? "от " + fmt(s.price) + " ₽" : "Рассчитаем под гостей";
-      el.innerHTML = '<div class="set-media"><img class="set-img" loading="lazy" src="img/sets/' + s.img + '.webp" alt="' + esc(s.title) + '" width="600" height="600"></div>' +
+      el.innerHTML = '<div class="set-media"><img class="set-img" loading="lazy" src="' + src + '" alt="' + esc(s.title) + '" width="600" height="600"></div>' +
         '<div class="set-body"><h4>' + esc(s.title) + "</h4><p>" + esc(s.text) + '</p>' +
-        '<p class="field-label">Гостей</p><div class="set-guests" role="group" aria-label="Сколько гостей"></div>' +
         '<div class="set-foot"><div class="set-price-row"><span class="set-price' + (s.price ? " is-fixed" : "") + '">' + esc(priceTextSet) + '</span>' +
         (s.guestsHint ? '<small class="card-meta">' + esc(s.guestsHint) + "</small>" : "") + '</div>' +
-        '<div class="set-btns"><button class="btn btn-sm" type="button" data-set-add></button><button class="btn btn-link" type="button" data-open-request data-req-item="' + esc(s.title) + '">Узнать цену</button></div></div></div>';
-      var gBox = $(".set-guests", el), btn = $("[data-set-add]", el);
-      (S.setGuests || []).forEach(function (g) {
-        var b = document.createElement("button"); b.type = "button"; b.textContent = g; b.dataset.g = g;
-        b.addEventListener("click", function () { chosen = g; if (cart.sets[s.id]) { cart.sets[s.id] = g; saveCart(); } upd(); });
-        gBox.appendChild(b);
-      });
+        '<div class="set-btns"><div class="set-ctrl"></div><button class="btn btn-link" type="button" data-open-request data-req-item="' + esc(s.title) + '">Другой объём</button></div></div></div>';
+      var ctrl = $(".set-ctrl", el), img = $(".set-img", el);
       function upd() {
-        if (cart.sets[s.id]) chosen = cart.sets[s.id];
-        $$("button", gBox).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.g === chosen ? "true" : "false"); });
-        var inCart = !!cart.sets[s.id];
-        btn.innerHTML = inCart ? ICON("i-check") + " В заказе" : ICON("i-plus") + " В корзину";
-        btn.className = "btn btn-sm " + (inCart ? "btn-ghost-dark" : "btn-primary btn-shine");
+        var q = setQtyOf(s.id);
+        ctrl.innerHTML = q
+          ? '<div class="stepper" role="group" aria-label="Количество наборов"><button type="button" data-d="-1" aria-label="Меньше">' + ICON("i-minus") + '</button><span class="q">' + q + " " + plural(q, ["набор", "набора", "наборов"]) + '</span><button type="button" data-d="1" aria-label="Больше">' + ICON("i-plus") + "</button></div>"
+          : '<button class="btn btn-primary btn-sm btn-shine" type="button" data-set-add>' + ICON("i-plus") + " В корзину</button>";
       }
-      btn.addEventListener("click", function () {
-        if (cart.sets[s.id]) { delete cart.sets[s.id]; saveCart(); }
-        else { cart.sets[s.id] = chosen; saveCart(); flyToCart($(".set-img", el), "img/sets/" + s.img + ".webp"); showAdded({ imgSrc: "img/sets/" + s.img + ".webp", name: s.title }, s.title + " · " + chosen + " гостей"); }
+      ctrl.addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        if (b.hasAttribute("data-set-add")) incSet(s.id, 1, img, src);
+        else incSet(s.id, +b.dataset.d, img, src);
       });
       listeners.push(upd); upd();
       grid.appendChild(el);
@@ -703,7 +715,7 @@
         '<div class="box-body"><div class="box-title-row"><div><p class="box-kicker">' + esc(b.title) + "</p><h3>" + esc(b.tagline || "") + "</h3></div></div>" +
         '<ul class="box-list">' + (b.items || []).map(function (x) { return "<li>" + ICON("i-check") + "<span>" + esc(x) + "</span></li>"; }).join("") + "</ul>" +
         '<div class="box-foot-bar"><div class="box-price' + (pp ? "" : " is-req") + '"><b>' + (pp ? "от " + fmt(pp.from) + " ₽" : "Рассчитаем цену") + "</b><span>" + (b.guestsHint ? esc(b.guestsHint) : "под число гостей") + '</span></div>' +
-        '<div class="box-actions"><div class="box-ctrl"></div><button class="btn btn-link" type="button" data-open-request data-req-item="' + esc(b.title + (b.tagline ? " (" + b.tagline + ")" : "")) + '">Узнать цену</button></div></div></div>';
+        '<div class="box-actions"><div class="box-ctrl"></div>' + (pp ? "" : '<button class="btn btn-link" type="button" data-open-request data-req-item="' + esc(b.title + (b.tagline ? " (" + b.tagline + ")" : "")) + '">Узнать цену</button>') + "</div></div></div>";
       var ctrl = $(".box-ctrl", el), firstImg = $(".box-cell img", el), photoSrc = photos.length ? imgSrc(photos[0]) : null;
       function upd() {
         var q = qtyOf(b.id);
@@ -752,7 +764,7 @@
       b.addEventListener("click", function () { qv.item = v; qv.qty = qtyOf(v.id) || v.min; fillQV(); });
       vb.appendChild(b);
     });
-    $("#qvCompo").textContent = isVar ? splitCompo(variantLabel(it))[1] : "";
+    $("#qvCompo").textContent = isVar ? splitCompo(variantLabel(it))[1] : (it.unit === "бокс" && /49\s*шт/.test(it.unitNote || "") ? "Можно собрать ассорти из нескольких вкусов внутри одного бокса 49 шт." : "");
     $("#qvPortion").textContent = it.unitNote || "—";
     var pStr = priceText(it), pPer = perPieceNote(it);
     $("#qvPrice").textContent = pStr ? pStr + (pPer ? " (" + pPer + ")" : "") : "по запросу";
@@ -900,7 +912,7 @@
   function dateWarningFor(dateStr) {
     var d = parseISO(dateStr), msg = "", today = new Date(); today.setHours(0, 0, 0, 0);
     if (d) {
-      if (d < minDate()) msg = "Заказ оформляют минимум за " + (S.leadTimeHours || 24) + " часа — уточним, получится ли успеть раньше.";
+      if (d < minDate()) msg = "Заказ оформляют минимум за " + (S.leadTimeHours || 24) + " часа (к праздникам — за 3 дня). Уточним, получится ли успеть раньше.";
       var dl = parseISO(S.newYearDeadline);
       if (dl && S.season === "newyear" && today > dl && (mmdd(d) >= "12-28" || mmdd(d) <= "01-08")) msg = "Новогодние заказы принимали до " + human(S.newYearDeadline) + ". Напишите нам — уточним возможность.";
     }
@@ -922,7 +934,7 @@
       picks.push({ type: "item", it: it, note: note || priceText(it) || "уточняется" });
     }
     if (!hasAssorti) pushItem("assorti-syrnoe", "от 2 700 ₽ · бокс");
-    if (!hasDessert) pushItem("medovoe-pirozhnoe", "от 180 ₽/шт");
+    if (!hasDessert) pushItem("medovoe-pirozhnoe", "от 180 ₽/шт · от 8 шт");
     if (!hasSet && !cart.sets.zakusok) {
       var sz = SETS.zakusok;
       if (sz) picks.push({ type: "set", set: sz, note: sz.price ? "от " + fmt(sz.price) + " ₽" : "на компанию" });
@@ -949,9 +961,7 @@
       b.addEventListener("click", function () {
         var p = picks[+b.dataset.up]; if (!p) return;
         if (p.type === "set") {
-          var g = +cart.meta.guests || 10;
-          var br = g <= 10 ? "5–10" : g <= 20 ? "10–20" : g <= 40 ? "20–40" : "больше 40";
-          cart.sets[p.set.id] = br; saveCart(); bump();
+          incSet(p.set.id, 1); bump();
         } else {
           inc(p.it.id, 1, b);
         }
@@ -996,12 +1006,16 @@
       lines.appendChild(li);
     });
     Object.keys(cart.sets).forEach(function (sid) {
-      var s = SETS[sid], li = document.createElement("li"); li.className = "cart-line";
-      var sg = setWeightEstimate(sid);
-      totalGrams += sg.g;
+      var s = SETS[sid], sq = setQtyOf(sid); if (!s || !sq) return;
+      var li = document.createElement("li"); li.className = "cart-line";
+      var sg = setWeightEstimate(sid), sumS = s.price ? s.price * sq : null;
+      totalGrams += sg.g * sq;
       if (!sg.exact) anyApprox = true;
-      li.innerHTML = '<img src="img/sets/' + s.img + '.webp" alt=""><div><p class="nm">' + esc(s.title) + '</p><p class="sub">' + esc(cart.sets[sid]) + ' гостей' + (s.price ? ' · от ' + fmt(s.price) + ' ₽' : ' · состав согласуем') + '</p></div><div class="ctrl"><button class="btn-link" type="button">Убрать</button><span class="line-sum">' + (s.price ? "от " + fmt(s.price) + " ₽" : "уточняется") + "</span></div>";
-      $("button", li).addEventListener("click", function () { delete cart.sets[sid]; saveCart(); });
+      var subText = [s.guestsHint, s.price ? "от " + fmt(s.price) + " ₽" : "состав согласуем"].filter(Boolean).join(" · ");
+      li.innerHTML = '<img src="img/sets/' + s.img + '.webp" alt=""><div><p class="nm">' + esc(s.title) + '</p><p class="sub">' + esc(subText) + '</p></div>' +
+        '<div class="ctrl"><div class="mini-stepper"><button type="button" data-d="-1" aria-label="Меньше">' + ICON("i-minus") + "</button><span>" + sq + " " + plural(sq, ["набор", "набора", "наборов"]) + '</span><button type="button" data-d="1" aria-label="Больше">' + ICON("i-plus") + "</button></div>" +
+        '<span class="line-sum">' + (sumS != null ? "от " + fmt(sumS) + " ₽" : "уточняется") + "</span></div>";
+      li.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) incSet(sid, +b.dataset.d); });
       lines.appendChild(li);
     });
 
@@ -1069,7 +1083,7 @@
   function siteBase() { return /^https?:$/.test(location.protocol) ? location.href.split(/[?#]/)[0].replace(/[^\/]*$/, "") : (S.siteUrl || "").replace(/\/$/, "") + "/"; }
   function orderLink() {
     var parts = Object.keys(cart.lines).map(function (id) { return id + "*" + cart.lines[id]; });
-    Object.keys(cart.sets).forEach(function (sid) { parts.push("set-" + sid + "*" + (S.setGuests || []).indexOf(cart.sets[sid])); });
+    Object.keys(cart.sets).forEach(function (sid) { parts.push("set-" + sid + "*" + setQtyOf(sid)); });
     var q = "o=" + encodeURIComponent(parts.join(",")) + "&d=" + encodeURIComponent(cart.meta.date || "") + "&t=" + encodeURIComponent(cart.meta.time || "") +
       "&g=" + encodeURIComponent(cart.meta.guests || "") + "&z=" + encodeURIComponent(cart.meta.zone || "") + "&n=" + encodeURIComponent(cart.meta.orderId || "");
     return siteBase() + "zakaz.html#" + q;
@@ -1080,8 +1094,8 @@
       return "• " + it.name + " — " + q + " " + unitLabel(it, q) + " — " + (s == null ? "цена по запросу" : "от " + fmt(s) + " ₽");
     });
     Object.keys(cart.sets).forEach(function (sid) {
-      var st = SETS[sid];
-      out.push("• " + st.title + " — " + cart.sets[sid] + " гостей — " + (st.price ? "от " + fmt(st.price) + " ₽" : "уточняется"));
+      var st = SETS[sid], sq = setQtyOf(sid); if (!st || !sq) return;
+      out.push("• " + st.title + " — " + sq + " " + plural(sq, ["набор", "набора", "наборов"]) + " — " + (st.price ? "от " + fmt(st.price * sq) + " ₽" : "уточняется"));
     });
     return out;
   }

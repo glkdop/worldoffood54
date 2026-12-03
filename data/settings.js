@@ -20,12 +20,12 @@ window.SETTINGS = {
 
   minOrder: 3600,          // минимальный заказ, ₽
   freeDeliveryFrom: 25000, // бесплатная доставка от, ₽
-  leadTimeHours: 24,       // предзаказ за 24 часа
+  leadTimeHours: 24,       // предзаказ обычно за 24 часа, к праздникам — за 3 дня
 
   zones: [
     { id: "nsk", title: "Новосибирск", note: "По тарифу Яндекс Доставки" },
-    { id: "akadem", title: "Академгородок", note: "Яндекс Доставка — сумму уточним" },
-    { id: "berdsk", title: "Бердск", note: "Яндекс Доставка — сумму уточним" },
+    { id: "akadem", title: "Академгородок", note: "Условия и стоимость согласуем отдельно" },
+    { id: "berdsk", title: "Бердск", note: "Условия и стоимость согласуем отдельно" },
     { id: "pickup", title: "Самовывоз", note: "Ленинский район, адрес после подтверждения" }
   ],
 
@@ -53,25 +53,25 @@ window.SETTINGS = {
     { id: "long", title: "3–4 часа", gFrom: 600, gTo: 800, pFrom: 12, pTo: 15 }
   ],
 
-  // Наборы на компанию: на Этапе 2B можно добавить price (число, ₽), guestsHint и weight без перевёрстки
+  // Наборы на компанию: фиксированный базовый бокс с ценой и ориентиром по гостям
   sets: [
-    { id: "salatov", title: "Набор салатов", img: "nabor-salatov", price: null, guestsHint: "", weight: "", text: "Четыре классических салата к столу — готовы к подаче." },
-    { id: "goryachego", title: "Набор горячего", img: "nabor-goryachego", menuCat: "hot", price: null, guestsHint: "", weight: "", text: "Куриные рулеты в беконе, фаршированные шампиньоны, картофель и люля." },
-    { id: "zakusok", title: "Набор закусок", img: "nabor-zakusok", price: null, guestsHint: "", weight: "", text: "Канапе, брускетты, тарталетки и профитроли на компанию." },
-    { id: "tartaletok", title: "Набор сырных тарталеток", img: "nabor-tartaletok", price: null, guestsHint: "", weight: "", text: "Ассорти 6 видов — соберём объём под гостей (бокс 36 шт есть в меню от 3 696 ₽)." }
+    { id: "salatov", title: "Набор салатов", img: "nabor-salatov", price: 4800, guestsHint: "3,2 кг · 8–10 чел.", weight: 3200, text: "4 вида классических салатов по 800 г каждый — готовы к подаче." },
+    { id: "goryachego", title: "Набор горячего", img: "nabor-goryachego", menuCat: "hot", price: 7560, guestsHint: "от 8 чел.", weight: "", text: "8 куриных рулетов с сыром в беконе, 8 с грибами, 16 фаршированных шампиньонов и картофель на 8 человек." },
+    { id: "zakusok", title: "Набор закусок", img: "nabor-zakusok", price: 6000, guestsHint: "32 шт / ~1,3 кг · 5–8 чел.", weight: 1300, text: "Канапе, брускетты, тарталетки и профитроли на компанию." },
+    { id: "tartaletok", title: "Набор сырных тарталеток", img: "nabor-tartaletok", price: 3696, guestsHint: "36 шт · 6–8 чел.", weight: 1260, text: "Ассорти сырных тарталеток 6 видов (36 шт в боксе, бокс 3 696 ₽ есть также в меню)." }
   ],
   setGuests: ["5–10", "10–20", "20–40", "больше 40"],
 
   // Food box — отдельный блок под наборами. id не меняйте (он из прайса).
   // На Этапе 2B при появлении цены в Прайс_для_сайта.xlsx или здесь — подставится автоматически.
   boxes: [
-    { id: "food-box-1-lyulya-shashlychki-dolki-luk", title: "Food box №1", tagline: "Люля и шашлычки", price: null, weight: "", guestsHint: "",
+    { id: "food-box-1-lyulya-shashlychki-dolki-luk", title: "Food box №1", tagline: "Люля и шашлычки", price: 3200, weight: 2000, guestsHint: "2 кг · 5–6 чел.",
       items: ["Люля-кебаб", "Шашлычки из свинины и курицы", "Картофельные дольки", "Маринованный лук", "Салат «Витаминный»", "Соусы"],
       photos: ["mini-lyulya-kebab", "mini-shashlychok-iz-svininy", "zapechennye-kartofelnye-dolki", "vitaminnyy"] },
-    { id: "food-box-2-kupaty-shashlyki-shampinony-s", title: "Food box №2", tagline: "Купаты и шашлыки", price: null, weight: "", guestsHint: "",
+    { id: "food-box-2-kupaty-shashlyki-shampinony-s", title: "Food box №2", tagline: "Купаты и шашлыки", price: 3500, weight: 2000, guestsHint: "2 кг · 5–6 чел.",
       items: ["Купаты", "Шашлыки из свинины и курицы", "Шампиньоны", "Салат «Витаминный»", "Соусы"],
       photos: ["shashlychok-iz-tsyplenka-s-tomatami", "mini-shashlychok-iz-svininy", "farshirovannye-shampinony", "vitaminnyy"] },
-    { id: "food-box-3-ovoschi-gril", title: "Food box №3", tagline: "Овощи гриль", price: null, weight: "", guestsHint: "",
+    { id: "food-box-3-ovoschi-gril", title: "Food box №3", tagline: "Овощи гриль", price: 2800, weight: 2000, guestsHint: "2 кг · 6–8 чел. (гарнир)",
       items: ["Шампиньоны", "Кабачок", "Кукуруза", "Картофель", "Болгарский перец", "Соусы"],
       photos: ["kukuruza-gril", "ovoschi-gril", "farshirovannye-shampinony", "zapechennye-kartofelnye-dolki"] }
   ]
